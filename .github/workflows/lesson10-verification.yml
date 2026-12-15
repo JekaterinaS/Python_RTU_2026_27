@@ -8,6 +8,7 @@ on:
       - 'exercises/10_sqlite/**'
       - 'docs/lessons/10-sqlite/**'
       - 'docs/assets/js/lesson10*.js'
+      - 'docs/assets/css/style.css'
       - 'docs/assets/img/lesson10-sqlite-riga.svg'
       - 'datasets/api_todos_sample.json'
       - 'docs/datasets/api_todos_sample.json'
@@ -36,11 +37,14 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_lesson10_integration.py' -v
           python -m unittest discover -s tests -p 'test_lesson10_extended.py' -v
+          python -m unittest discover -s tests -p 'test_lesson10_bonus.py' -v
           python -m unittest discover -s tests -p 'test_docs_code_blocks.py' -v
       - name: Execute notebooks with Jupyter kernel
         run: python lessons/10_sqlite/verify_notebooks.py
       - name: Browser simulation tests
-        run: node tests/test_lesson10_ui.js
+        run: |
+          node tests/test_lesson10_ui.js
+          node tests/test_lesson10_bonus.js
       - name: Real SQLite playground and controller
         run: |
           npm install --prefix "$RUNNER_TEMP/lesson10-sql" --no-save --no-package-lock sql.js@1.13.0

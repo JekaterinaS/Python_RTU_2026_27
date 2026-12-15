@@ -113,3 +113,21 @@
 
 /* 8. nodarbība — datu plūsma un selektoru laboratorija */
 .lesson8 .l8-flow{display:grid;gap:.45rem;margin:1.2rem 0;text-align:center}.lesson8 .l8-flow>div{border:1px solid var(--border);border-left:4px solid var(--blue);border-radius:8px;padding:.7rem;background:#edf4fb}.lesson8 .l8-flow small{display:block;color:var(--muted)}.lesson8 .l8-flow>span{color:var(--blue)}.lesson8 figcaption{font-size:.9rem;color:var(--muted)}.lesson8 .l8-tree{margin:1rem 0}.lesson8 .l8-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.lesson8 .l8-preview{padding:.5rem;border:1px solid var(--border);border-radius:8px;background:#fff;margin:.6rem 0;overflow-wrap:anywhere}.lesson8 .l8-node{padding:.3rem .4rem;margin:.2rem 0 .2rem .4rem;border-left:2px solid #cbd5e1;font: .9rem monospace}.lesson8 .l8-match{background:#d9f4e8;border-left:3px solid #087f5b}.lesson8 .l8-match>span{font-weight:bold}.lesson8 .l8-preview .l8-node .l8-node:not(.l8-match){background:#fff}.lesson8 #l8-selector{max-width:100%;font:inherit}
+
+/* Optional course material: native details, scoped styling and responsive code pairs. */
+.lesson-content .advanced-topic{margin:1rem 0;border:1px solid #c8d8e9;border-left:4px solid var(--blue);border-radius:10px;background:#f7faff;padding:0;scroll-margin-top:1rem}
+.lesson-content .advanced-topic>summary{padding:.85rem 1rem;color:#172b49;line-height:1.45;overflow-wrap:anywhere}
+.lesson-content .advanced-topic>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.lesson-content .advanced-topic[open]>summary{border-bottom:1px solid #c8d8e9}
+.advanced-kicker{display:block;color:var(--muted);font-size:.77rem;font-weight:650;margin-bottom:.3rem}
+.advanced-body{padding:.3rem 1rem 1rem;min-width:0}
+.advanced-body h3{margin-top:1.5rem}
+.advanced-body .advanced-figure{margin:1rem 0;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:#fff}
+.advanced-figure svg{width:100%;height:auto;display:block}
+.advanced-figure figcaption,.advanced-sources{font-size:.86rem;color:var(--muted)}
+.advanced-code-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}
+.advanced-code-pair>.code-box{min-width:0;margin:.4rem 0}
+.advanced-intro{padding:.8rem 1rem;background:#edf4fb;border-radius:8px}
+.lesson-content .advanced-body input[type=checkbox]{display:inline-block;width:1.1rem;height:1.1rem;flex:none}
+@media(max-width:1000px){.advanced-code-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.advanced-body{padding:.2rem .65rem .65rem}.lesson-content .advanced-topic>summary{padding:.75rem}}
