@@ -22,7 +22,8 @@ assert.equal(pick("mean",false,"Latvian"),null);
 assert.equal(pick("distinct",false,"Latvian"),0);
 assert.equal(pick("size",false,null),1);
 assert.equal(pick("size",true,null),undefined);
-assert.equal(pick("mean",false,"Italian"),4.7);
+// IEEE 754 arithmetic can differ by one representable step.
+assert.ok(Math.abs(pick("mean",false,"Italian")-4.7)<1e-12);
 assert.equal(target.open,true);
 const n=id=>nodes.get("l10-bonus-"+id);
 n("page-size").value="65536";n("page-size").events.change();
