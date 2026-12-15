@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'lessons/10_sqlite/**'
+      - 'lessons/09_rest_apis/recipes.csv'
+      - 'instructor/*lesson10*'
       - 'exercises/10_sqlite/**'
       - 'docs/lessons/10-sqlite/**'
       - 'docs/assets/js/lesson10.js'
@@ -25,11 +27,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install notebook verification dependencies
+        run: python -m pip install -r lessons/10_sqlite/requirements-verification.txt
       - name: SQLite unit tests
         run: python -m unittest discover -s lessons/10_sqlite -p 'test_*.py' -v
       - name: Integration and HTML tests
         run: |
           python -m unittest discover -s tests -p 'test_lesson10_integration.py' -v
+          python -m unittest discover -s tests -p 'test_lesson10_extended.py' -v
           python -m unittest discover -s tests -p 'test_docs_code_blocks.py' -v
+      - name: Execute notebooks with Jupyter kernel
+        run: python lessons/10_sqlite/verify_notebooks.py
       - name: Browser simulation tests
         run: node tests/test_lesson10_ui.js

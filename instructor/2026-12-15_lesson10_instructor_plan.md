@@ -1,23 +1,29 @@
-# 10. nodarbība — Datu bāzes un SQL
+# 10. nodarbība — Datu bāzes un SQL (paplašināts plāns)
 
-2026-12-15, 17:45–21:40. [Studentu lapa](https://valrcs.github.io/Python_RTU_2026_27/lessons/10-sqlite/) · [Skripti](../lessons/10_sqlite/README.md) · [Dzīvā programmēšana](../lessons/10_sqlite/live_coding/README.md).
-Pirms nodarbības: pārbaudi python -c "import sqlite3; print(sqlite3.sqlite_version)", izpildi unittest un abus notebook. Nav ārēju pakotņu. Izmanto fiktīvus datus.
+2026-12-15, 17:45–21:40. [Studentu lapa](https://valrcs.github.io/Python_RTU_2026_27/lessons/10-sqlite/) · [Materiāli](../lessons/10_sqlite/README.md) · [Dzīvā programmēšana](../lessons/10_sqlite/live_coding/README.md).
+- [Galvenā lekcijas pamācība](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/03_sqlite_complete_tutorial.ipynb)
+- [API → Pandas → SQLite](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/04_api_json_pandas_sqlite.ipynb)
+- [Relācijas, JOIN un indeksi](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/05_relational_databases.ipynb)
+- [Patstāvīgais darbs ar pašpārbaudi](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/06_lesson10_independent_practice.ipynb)
+
+Pirms nodarbības: pārbaudi `python -c "import sqlite3; print(sqlite3.sqlite_version)"`, izvēlies pareizo Jupyter kodolu, pārbaudi 03 un 04 Run All, palaid 01–03 skriptus ar tīru demonstrācijas failu. Ja Pandas nav pieejams, izmanto standarta bibliotēku un 02 notebook. Visi pamata dati bez tīkla; recepšu momentuzņēmums no 9. nodarbības CSV. Nepieprasi API atslēgas.
 
 | Laiks | Darbs |
 |---|---|
-| 17:45–18:00 | CSV/JSON/API atkārtojums, datu noturība |
-| 18:00–18:25 | Tabula, ieraksts, shēma, atslēga, 01–02 |
-| 18:25–18:50 | 03–04 INSERT/SELECT, cursor, tuple |
+| 17:45–18:00 | CSV/JSON/API/Pandas atkārtojums; kāpēc datubāze? |
+| 18:00–18:25 | Lokālais fails 01–03; 03 notebook 1–5, shēma, cursor, tuple |
+| 18:25–18:50 | 03 notebook 6–10; SELECT/WHERE/ORDER BY/GROUP BY laboratorijas |
 | 18:50–19:00 | Pārtraukums |
-| 19:00–19:25 | 05–06 filtrēšana, kārtošana, COUNT, GROUP BY |
-| 19:25–19:40 | 07–08 UPDATE/DELETE, WHERE un parametri |
-| 19:40–19:50 | Pārtraukums |
-| 19:50–20:05 | 09 transakcijas un kļūdu laboratorija |
-| 20:05–20:20 | 10 JSON → SQL, dublikāti |
-| 20:20–21:05 | A1–A4; B/C ātrākajiem |
-| 21:05–21:20 | Risinājumi, testi, jautājumi |
-| 21:20–21:40 | 11 JOIN un 12 indeksi; CLI/Flask saikne |
+| 19:00–19:30 | 04 notebook: 50 receptes, DataFrame → SQL → DataFrame, salīdzinājums |
+| 19:30–19:50 | 03 notebook 11–16; parametri, CRUD, transakcijas, kļūdas |
+| 19:50–20:00 | Pārtraukums |
+| 20:00–20:25 | JOIN un indeksi; 05 notebook 2–5, 9; pēc tempa |
+| 20:25–21:10 | A1–A4 patstāvīgi: 06 notebook vai skripti; B/C ātrākajiem |
+| 21:10–21:30 | Risinājumi, pašpārbaude, jautājumi |
+| 21:30–21:40 | Pastāvīgais CLI, saikne ar Flask un nākamo nodarbību |
 
-Kontrolpunkti: 5 uzdevumi; nepabeigtie ID 1,4; grupas (0,2),(1,3); lietotājs 1 — 3 uzdevumi, 2 pabeigti; atkārtots imports 5; pēc id 4 pabeigšanas 4 pabeigti.
-Kļūdas: OperationalError → SQL sintakse/tabulas nosaukums; ProgrammingError → parametru skaits; IntegrityError → constraints; aizmirsts commit → atver vēlreiz; nepareizs faila ceļš → Path.resolve. UPDATE bez WHERE skar visas rindas — demonstrē tikai atmiņā un rollback. with db pārvalda transakciju, neaizver savienojumu. Primārās atslēgas nav saraksta indeksi.
-Ja grupa atpaliek, JOIN un indeksus demonstrē īsi, nepārvēršot tos par obligāto patstāvīgo uzdevumu. Nākamreiz Flask var izmantot database_tools funkcijas, bet tīmekļa serveri nelieto šajā nodarbībā. No 2024/25 sql_lite.ipynb saglabāta savienojumu un kortežu ideja; uzlabota atkārtojamība un drošība.
+**Minimums:** CREATE TABLE, INSERT, SELECT, WHERE, ORDER BY, GROUP BY, parametri, commit un rollback; JOIN un indeksa koncepts jāpaskaidro, pat ja patstāvīgais relāciju uzdevums jāatliek. Ja grupa atpaliek, samazini 04. notebook līdz vienam filtram un vienai apkopošanai. 05 pilnais piemērs ir papildus, nevis priekšnoteikums.
+Kontrolpunkti: 5 uzdevumi, nepabeigtie 1,4, grupas (0,2),(1,3), pēc id 4 pabeigšanas 4 pabeigti; receptes 50, SQL/Pandas atlasītie ID un grupas sakrīt. 05 FK pārbaude tukša, indekss nemaina rezultātu. 06 tukšs TODO rāda mājienu, nevis izpildītu uzdevumu.
+Kļūdas: OperationalError — sintakse vai nepareizs fails/tabula; ProgrammingError — parametru skaits; IntegrityError — PK/FK/CHECK; aizmirsts commit — atver failu vēlreiz. with db pārvalda darījumu, neaizver savienojumu; closing vai close aizver. UPDATE bez WHERE demonstrē tikai mācību failā un atcel. 
+[Instruktora vaicājumu un demonstrāciju špikeris](lesson10_sqlite_cheatsheet.md).
+11. nodarbības saikne: lasīšanas Flask maršruts var izmantot database_tools.list_tasks; neatver serveri šīs nodarbības obligātajā daļā.

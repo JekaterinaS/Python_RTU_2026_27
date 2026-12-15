@@ -2,7 +2,7 @@
 
 [Sākuma kods](starter.py) · [Risinājumi](solutions.py) · [Papildu uzdevumi](bonus.md).
 
-Izmanto SQLite standarta bibliotēku. Sākuma kodā ir 5 fiktīvi uzdevumi; nav nepieciešams internets. Katru reizi sāk ar jaunu atmiņas datubāzi.
+Izmanto SQLite standarta bibliotēku. Sākuma kodā ir 5 fiktīvi uzdevumi; nav nepieciešams internets. Katru reizi starter.py sāk ar jaunu pagaidu faila datubāzi; notebook A1–A3 izmanto atmiņu, A4 — pagaidu failu.
 
 | Nr. | Uzdevums | Laiks | Pārbaude |
 |---|---|---|---|
@@ -14,3 +14,7 @@ Izmanto SQLite standarta bibliotēku. Sākuma kodā ir 5 fiktīvi uzdevumi; nav 
 Mājieni: CREATE TABLE IF NOT EXISTS; VALUES (?,?,?,?); WHERE completed=0; GROUP BY completed; UPDATE ... WHERE id=?; vienas vērtības kortežs (4,). A4 lieto pagaidu failu vai savu atsevišķo practice.db, nevis iepriekšējo datubāzi.
 
 Ja pietrūkst laika, pabeidz A1–A3 ar pasniedzēja palīdzību. Ātrākajiem — B un C.
+
+## Notebook ceļš
+[Patstāvīgais darbs ar pašpārbaudi](../../lessons/10_sqlite/06_lesson10_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/06_lesson10_independent_practice.ipynb)
+B: izmanto 50 receptes no 9. nodarbības; atlasi līdz 30 min un rating vismaz 4.5, grupē pa virtuvēm, eksportē ar Pandas. C: relācijas un indeksi. Esošie A–C uzdevumi paliek spēkā.
