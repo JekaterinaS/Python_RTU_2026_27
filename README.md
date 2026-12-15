@@ -6,7 +6,7 @@ Praktisks **12 nodarbību Python kurss iesācējiem**. Priekšzināšanas progra
 
 > Šis repozitorijs ir **studentiem paredzētā 2026/27 kursa darba vide**. 12 lekciju plāns ir pamats; uzdevumi un papildu materiāli tiks papildināti kursa gaitā. Nākamā gada kursam laika grafiks būs atsevišķs, neatkarīgi no kopīgajiem mācību materiāliem.
 
-**Interaktīvā mācību vietne (GitHub Pages):** https://valrcs.github.io/Python_RTU_2026_27/ — 1.–10. nodarbības skaidrojumi, demonstrācijas un pašpārbaude; vēlākajām nodarbībām pagaidām pieejama navigācija un materiālu saites. Publicēšanai jāieslēdz GitHub Pages no `main` / `docs`.
+**Interaktīvā mācību vietne (GitHub Pages):** https://valrcs.github.io/Python_RTU_2026_27/ — 1.–11. nodarbības skaidrojumi, demonstrācijas un pašpārbaude; vēlākajām nodarbībām pagaidām pieejama navigācija un materiālu saites. Publicēšanai jāieslēdz GitHub Pages no `main` / `docs`.
 
 ## Sāc šeit
 
@@ -63,3 +63,4 @@ Praktisks **12 nodarbību Python kurss iesācējiem**. Priekšzināšanas progra
 Sāc ar [troubleshooting.md](setup/troubleshooting.md). Kursa laikā ir normāli saņemt `SyntaxError`, `NameError` un `ValueError`: mācāmies izlasīt kļūdas paziņojumu un to labot.
 
 Materiāli paredzēti mācībām; nepublicē repozitorijā paroles, API atslēgas vai personas datus. Skatīt [CONTRIBUTING.md](CONTRIBUTING.md) un [LICENSE](LICENSE).
+

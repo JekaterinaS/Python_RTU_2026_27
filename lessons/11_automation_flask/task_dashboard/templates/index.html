@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzdevumu pārvaldnieks</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main><h1>Uzdevumu pārvaldnieks</h1><p>Python · Flask · SQLite</p>
+<p>Kopā: {{ total }} · Pabeigti: {{ done }} · Aktīvi: {{ total - done }}</p>
+<nav><a href="/">Visi</a> <a href="/?completed=0">Aktīvie</a> <a href="/?completed=1">Pabeigtie</a> <a href="/api/tasks">JSON API</a></nav>
+<ul>{% for task in tasks %}<li>{{ task.id }}. {{ task.title }} — {{ "Pabeigts" if task.completed else "Aktīvs" }}</li>{% else %}<li>Nav uzdevumu</li>{% endfor %}</ul>
+</main></body></html>

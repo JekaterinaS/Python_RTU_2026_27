@@ -1,0 +1,24 @@
+name: Lesson 11 verification
+on:
+  push:
+    paths:
+      - 'lessons/11_automation_flask/**'
+      - 'datasets/lesson11/**'
+      - 'docs/lessons/11-automation-flask/**'
+      - 'docs/assets/js/lesson11.js'
+      - '.github/workflows/lesson11.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r lessons/11_automation_flask/requirements.txt -r lessons/11_automation_flask/requirements-analysis.txt nbformat nbclient ipykernel
+      - run: python -m unittest discover -s lessons/11_automation_flask -p test_automation.py -v
+      - run: python -m unittest discover -s lessons/11_automation_flask/task_dashboard -p test_app.py -v
+      - run: python lessons/11_automation_flask/verify_notebooks.py
+      - run: node --check docs/assets/js/lesson11.js
+      - run: python lessons/11_automation_flask/verify_page.py

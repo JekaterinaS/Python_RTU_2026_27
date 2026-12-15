@@ -51,3 +51,5 @@
 - [9. nodarbības plāns (2026-12-10)](2026-12-10_lesson09_instructor_plan.md) · [Dzīvā programmēšana](../lessons/09_rest_apis/live_coding/README.md)
 
 - [10. nodarbības plāns (2026-12-15)](2026-12-15_lesson10_instructor_plan.md) · [Dzīvā programmēšana](../lessons/10_sqlite/live_coding/README.md)
+
+- [11. nodarbības plāns (2026-12-17)](2026-12-17_lesson11_instructor_plan.md) · [Dzīvā programmēšana](../lessons/11_automation_flask/live_coding/README.md)
