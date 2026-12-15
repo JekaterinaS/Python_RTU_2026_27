@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Izdevumu panelis</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main><h1>Izdevumu panelis</h1><p>Mācību dati · tikai lasīšana</p>
+<form method="get"><label for="category">Kategorija</label> <select id="category" name="category"><option value="">Visas</option>{% for row in categories %}<option value="{{ row.category }}"{% if row.category == report.category %} selected{% endif %}>{{ row.category }}</option>{% endfor %}</select> <button>Atlasīt</button></form>
+<p><strong>{{ "%.2f"|format(report.total_cents / 100) }} EUR</strong> · {{ report.count }} ieraksti</p>
+<table><thead><tr><th>Kategorija</th><th>EUR</th><th>Skaits</th></tr></thead><tbody>{% for row in report.rows %}<tr><td>{{ row.category }}</td><td>{{ "%.2f"|format(row.amount_cents / 100) }}</td><td>{{ row.count }}</td></tr>{% else %}<tr><td colspan="3">Nav datu</td></tr>{% endfor %}</tbody></table>
+<p><a href="{{ url_for('api_summary', category=report.category) }}">JSON atbilde</a></p></main></body></html>
+

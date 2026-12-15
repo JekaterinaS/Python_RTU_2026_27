@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
+<title id="title">Noslēguma projekti — no datiem līdz risinājumam</title><desc id="desc">Stilizēta Vecrīgas panorāma, Daugava un četri datu plūsmas posmi.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172b49"/><stop offset="1" stop-color="#c99d71"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#42657f"/><stop offset="1" stop-color="#172b49"/></linearGradient></defs>
+<rect width="1100" height="440" fill="url(#sky)"/>
+<path d="M0 238H40V205H72V220H104V190H136V225H170V182H185L195 92L205 182H221V230H260V193H294V217H326V170H341L352 79L363 170H379V222H413V195H442V210H480V185H510V232H548V208H574V171H589L600 69L611 171H625V230H666V195H706V219H738V190H774V230H806V186H822L834 140L846 186H863V228H900V202H934V227H974V196H1010V224H1050V205H1100V257H0Z" fill="#263949"/>
+<rect y="257" width="1100" height="183" fill="url(#river)"/>
+<g stroke="#d7e5ef" opacity=".22" stroke-width="2"><path d="M20 276H1050M70 291H1090M30 401H1070M100 420H1060"/></g>
+<rect x="36" y="24" width="1028" height="83" rx="14" fill="#101d2e" fill-opacity=".92"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#fff"><text x="550" y="59" font-size="29" font-weight="700">12. nodarbība — Noslēguma projekti</text><text x="550" y="87" font-size="19">No pirmās programmas līdz savam risinājumam</text></g>
+<g fill="#13243a" stroke="#a9c5d8" stroke-width="2"><rect x="42" y="306" width="220" height="80" rx="10"/><rect x="307" y="306" width="220" height="80" rx="10"/><rect x="572" y="306" width="220" height="80" rx="10"/><rect x="837" y="306" width="220" height="80" rx="10"/></g>
+<g fill="#ffd343" font-family="system-ui,sans-serif" font-size="20" font-weight="700" text-anchor="middle"><text x="152" y="336">DATI</text><text x="417" y="336">PYTHON</text><text x="682" y="336">GLABĀŠANA</text><text x="947" y="336">REZULTĀTS</text></g>
+<g fill="#fff" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle"><text x="152" y="364">CSV · JSON · API</text><text x="417" y="364">Funkcijas · Pandas</text><text x="682" y="364">Faili · SQLite</text><text x="947" y="364">CLI · Excel · Flask</text><text x="550" y="415" font-size="19">Testēšana · Dokumentācija · Patstāvība</text></g><g stroke="#ffd343" stroke-width="3" fill="none"><path d="M270 345h28l-8-7m8 7l-8 7M535 345h28l-8-7m8 7l-8 7M800 345h28l-8-7m8 7l-8 7"/></g></svg>

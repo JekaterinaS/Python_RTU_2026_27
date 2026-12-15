@@ -1,29 +1,33 @@
 # Noslēguma mini-projekts
+**Mērķis:** izveidot nelielu, patstāvīgi palaižamu Python programmu, kas atrisina saprotamu praktisku problēmu. Skaidrs rezultāts, nevis obligāti daudz koda vai ārējās bibliotēkas.
 
-**Mērķis:** izveidot nelielu, patstāvīgi palaižamu Python programmu, kas atrisina saprotamu praktisku problēmu. Nepieciešams **skaidrs rezultāts**, nevis obligāti daudz koda vai ārējās bibliotēkas.
+## Izvēlies savu projektu
+| Projekts | Līmenis | Minimālais rezultāts | Paplašinājums |
+|---|---|---|---|
+| Izdevumu analizators | A | CSV kopsumma un kategorijas | Filtrs, Excel |
+| Tekstu analizators | A | Rindas, vārdi, biežumi | CSV eksports |
+| Uzdevumu saraksts | A–B | Pievieno, apskata, saglabā JSON/SQLite | Pabeigto atlase |
+| Excel atskaite | B | Apvieno 3 CSV, grupē, eksportē | Diagramma |
+| Latvijas laikapstākļi | B | Salīdzina 2 pilsētas no kursa parauga | Dzīvs API ar timeout |
+| Tīmekļa datu apkopotājs | B | Atlasa datus no lokāla HTML parauga | Atļauts tiešsaistes avots |
+| Recepšu datubāze | B–C | Importē JSON, grupē SQL | Parametrizēts filtrs |
+| Flask datu panelis | C | HTML un JSON no vieniem datiem | Filtrs, HTTP testi |
 
-## Ieteiktie varianti
+A — pamati; B — papildu dati vai bibliotēkas; C — vairāku komponentu integrācija. Līmenis nav atzīme; pabeigts A ir labāks par nepabeigtu C. Flask, Pandas, SQLite un GitHub konts nav obligāti visiem. Var izvēlēties savu ideju, ja to iespējams droši demonstrēt.
 
-1. **Izdevumu kopsavilkums.** Nolasa [expenses.csv](../datasets/expenses.csv), aprēķina kopējo summu un summas pa kategorijām.
-2. **Tekstu analizators.** Nolasa UTF-8 teksta failu un saskaita rindas, vārdus vai biežākos vārdus.
-3. **Uzdevumu saraksts.** Pievieno un apskata uzdevumus, saglabā tos JSON vai SQLite (atkarībā no apgūtā līmeņa).
-
-Var izvēlēties savu ideju, ja to iespējams droši demonstrēt bez paroļu vai privātu datu atklāšanas.
+Datu avoti: [expenses.csv](../datasets/expenses.csv), [rainis.txt](../datasets/rainis.txt), [uzdevumu JSON](../datasets/api_todos_sample.json), [mēnešu CSV](../datasets/lesson11), [laikapstākļu JSON](../datasets/api_weather_sample.json), [grāmatu HTML](../datasets/book_catalog.html), [recepšu JSON](../datasets/api_recipes_sample.json). [12. nodarbība](../lessons/12_final_project/README.md) piedāvā vienu projektu četrās versijās.
 
 ## Ieteiktā gaita
-
-- Līdz 5. nodarbībai: izvēlies problēmu un izdomā, kāda būs ievade/izvade.
-- 6.–9. nodarbība: uzbūvē mazāko strādājošo versiju, pēc vēlēšanās papildini ar datnēm/API.
-- 10.–11. nodarbība: pārbaudi kļūdas gadījumus, sakārto programmu un sagatavo demonstrāciju.
-- 12. nodarbība: parādi programmu un izskaidro galvenos lēmumus.
+- Līdz 5. nodarbībai: izvēlies problēmu, ievadi/izvadi.
+- 6.–9. nodarbība: izveido mazāko strādājošo versiju, pēc vēlēšanās papildini ar failiem/API.
+- 10.–11. nodarbība: pārbaudi kļūdas, sakārto programmu, sagatavo demonstrāciju.
+- 12. nodarbība: pabeidz, pārbaudi, parādi un izskaidro lēmumus. Ja vēl neesi sācis, izvēlies A starteri.
 
 ## Demonstrācijas kontrolsaraksts
+Kādu problēmu programma risina? Kā to palaist? Kādu ievadi pieņem? Parādi divus rezultātus un vienu kļūdas/robežgadījumu. Paskaidro galvenās koda daļas, ko pārveidoji un ko uzlabotu. Neatklāj paroles, API atslēgas, personas datus vai privātus dokumentus. Norādi izmantotos avotus un MI palīdzību atbilstoši kursa nosacījumiem.
 
-- Kādu problēmu programma risina?
-- Kā to palaist ar komandu?
-- Kādu ievadi tā pieņem?
-- Kāds ir rezultāts? Parādi vismaz divus piemērus.
-- Kādu kļūdas gadījumu tu pārbaudīji?
-- Kuru vienu lietu tu uzlabotu nākamajā versijā?
+## Ieteikta pašvērtējuma skala
+Funkcionalitāte 30%, izpratne 25%, struktūra 15%, testi/kļūdas 15%, dokumentācija 10%, demonstrācija 5%. **Nav oficiāli apstiprināta punktu skala**; vērtēšana jāsaskaņo ar kursa organizatoru.
 
-[Projekta README paraugs](TEMPLATE.md) · Vērtēšana jāsaskaņo ar oficiālajiem kursa nosacījumiem; šie ir ieteikumi, nevis oficiāli apstiprināta punktu skala.
+[README paraugs](TEMPLATE.md) · [Patstāvīgais darbs](../exercises/12_final_project/README.md).
+

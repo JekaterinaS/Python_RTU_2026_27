@@ -1,0 +1,38 @@
+name: Lesson 12 verification
+on:
+  push:
+    paths:
+      - 'lessons/12_final_project/**'
+      - 'exercises/12_final_project/**'
+      - 'datasets/expenses*.csv'
+      - 'docs/lessons/12-final-project/**'
+      - 'docs/assets/js/lesson12.js'
+      - 'docs/assets/css/lesson12.css'
+      - 'docs/assets/img/lesson12-final-project-riga.svg'
+      - 'tests/test_lesson12*'
+      - '.github/workflows/lesson12.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r lessons/12_final_project/requirements-analysis.txt -r lessons/12_final_project/requirements-verification.txt -r lessons/12_final_project/expense_dashboard/requirements.txt
+      - run: python -m unittest discover -s lessons/12_final_project -p 'test_*.py' -v
+      - run: python lessons/12_final_project/01_expense_summary.py
+      - run: python lessons/12_final_project/02_expense_report.py
+      - run: python lessons/12_final_project/03_expense_database.py
+      - run: python lessons/12_final_project/verify_notebooks.py
+      - run: python lessons/12_final_project/verify_page.py
+      - run: node --check docs/assets/js/lesson12.js
+      - run: node --test tests/test_lesson12.js
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/test_lesson12_browser.js
+

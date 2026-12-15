@@ -53,3 +53,6 @@
 - [10. nodarbības plāns (2026-12-15)](2026-12-15_lesson10_instructor_plan.md) · [Dzīvā programmēšana](../lessons/10_sqlite/live_coding/README.md)
 
 - [11. nodarbības plāns (2026-12-17)](2026-12-17_lesson11_instructor_plan.md) · [Dzīvā programmēšana](../lessons/11_automation_flask/live_coding/README.md)
+
+- [12. nodarbības plāns (2026-12-22)](2026-12-22_lesson12_instructor_plan.md) · [Špikeris](lesson12_project_cheatsheet.md) · [Dzīvā programmēšana](../lessons/12_final_project/live_coding/README.md)
+

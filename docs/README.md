@@ -15,3 +15,6 @@ Atveriet `docs/index.html` lokāli vai izmantojiet `python -m http.server 8000 -
 **6.–7. nodarbība:** pilnas interaktīvas lapas, 26 un 25 pašpārbaudes jautājumi, kopēšana, progress, četri un trīs JavaScript modeļi, četrus pamatuzdevumus katrai nodarbībai. Modeļi atrodas assets/js/lesson06.js un lesson07.js. Python skripti un notebook atrodas ../lessons/; dati ../datasets/.
 
 **10. nodarbība:** SQLite, 12 sadaļas, 30 jautājumi, seši JavaScript modeļi (assets/js/lesson10.js). Īstos SQL vaicājumus izpilda Python; pārlūka modeļi izmanto fiktīvus datus.
+
+**12. nodarbība:** 12 sadaļas un viktorīnas; zināšanu karte, projektu filtrs, arhitektūras modelis, izdevumu panelis, kļūdu un testu laboratorijas, lokāli saglabāts projekta kontrolsaraksts. JavaScript ir simulācija; Python piemēri, notebook un Flask atrodas `../lessons/12_final_project/`.
+

@@ -1,0 +1,19 @@
+/* Lesson 12 — papildina kopīgo stilu, nemaina citas lapas. */
+.lesson12 .lesson-hero{margin:0 0 1.4rem}
+.lesson12 .lesson-hero img{display:block;width:100%;height:auto;border-radius:14px}
+.lesson12 select{display:block;width:100%;font:inherit;padding:.45rem;border:1px solid #8d9bad;border-radius:7px;background:white;color:#17263a}
+.lesson12 progress{width:100%;accent-color:#0d9488}
+.lesson12 .l12-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
+.lesson12 .l12-flow strong{border:1px solid #aac3d7;background:#eef5fa;border-radius:8px;padding:.5rem .65rem}
+.lesson12 .l12-pre{padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson12 .l12-bars{display:grid;gap:.5rem}
+.lesson12 .l12-bar{background:#e5edf5;border-radius:5px;height:.8rem;overflow:hidden}
+.lesson12 .l12-bar span{display:block;background:#3776ab;height:100%}
+.lesson12 .l12-table{width:100%;border-collapse:collapse}
+.lesson12 .l12-table th,.lesson12 .l12-table td{padding:.5rem;border-bottom:1px solid #dce3eb;text-align:left}
+.lesson12 .l12-road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.lesson12 .l12-project[hidden]{display:none}
+.lesson12 .output{overflow-wrap:anywhere}
+.lesson12 select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:600px){.lesson12 .l12-road{grid-template-columns:1fr}}
+

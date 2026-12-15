@@ -1,6 +1,6 @@
 # Praktiskie uzdevumi
 
-Sāc ar [1. nodarbības uzdevumiem](01_getting_started/README.md), tad turpini ar [2. nodarbības uzdevumiem](02_types_conditions/README.md) un [3. nodarbības uzdevumiem](03_loops_strings/README.md). 12. nodarbības uzdevumi tiks papildināti kursa gaitā.
+Sāc ar [1. nodarbības uzdevumiem](01_getting_started/README.md), tad turpini ar [2. nodarbības uzdevumiem](02_types_conditions/README.md) un [3. nodarbības uzdevumiem](03_loops_strings/README.md).
 
 **Darba princips:** katru uzdevumu vispirms izpildi pats, tad izmēģini vēl vismaz vienu ievadi, kas atšķiras no piemēra. Saglabā savu risinājumu `.py` failā.
 
@@ -31,3 +31,5 @@ Sāc ar [1. nodarbības uzdevumiem](01_getting_started/README.md), tad turpini a
 - [10. nodarbība — Datu bāzes un SQL](10_sqlite/README.md)
 
 - [11. nodarbība — Automatizācija un Flask](11_automation_flask/README.md)
+- [12. nodarbība — Noslēguma mini-projekti](12_final_project/README.md)
+
