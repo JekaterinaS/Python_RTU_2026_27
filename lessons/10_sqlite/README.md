@@ -48,3 +48,6 @@ Run All izmanto iegultus datus un standarta bibliotēku. Colab darba vide ir īs
 
 ## Atsauces
 [Python sqlite3](https://docs.python.org/3/library/sqlite3.html) · [SQLite SQL](https://sqlite.org/lang.html) · [2024/25 notebook](https://github.com/ValRCS/Python_RTU_2024_25/blob/main/topic_16_road_ahead/sql_lite.ipynb).
+
+## SQL darbnīca pārlūkā
+[Īsts SQLite (sql.js 1.13.0)](https://valrcs.github.io/Python_RTU_2026_27/lessons/10-sqlite/#sql-playground) ar 5 uzdevumiem, 3 lietotājiem un 50 receptēm. Izpilde izolētā Web Worker; CDN ielādējas tikai pēc pogas nospiešanas. Ja CDN nav pieejams, sešas līdzšinējās laboratorijas un notebook turpina darboties. Neko nesaglabā serverī.

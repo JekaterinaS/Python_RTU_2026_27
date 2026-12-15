@@ -28,7 +28,20 @@
   on("groupby","change",group);group();
   let saved=0,pending=0;function tx(){write("tx-out","ID 4 | apstiprināts: "+saved+" | darba stāvoklis: "+pending+"\n"+(saved===pending?"Nav atšķirību":"Ir neapstiprinātas izmaiņas"));}
   on("tx-change","click",()=>{pending=1-pending;tx();});on("tx-commit","click",()=>{saved=pending;tx();});on("tx-rollback","click",()=>{pending=saved;tx();});on("tx-reset","click",()=>{saved=pending=0;tx();});tx();
-  function compare(){const choice=value("compare");const m={filter:["[r for r in rows if r[3] == 0]","SELECT * FROM tasks WHERE completed=0 ORDER BY id;",show(seed.filter(r=>r[3]===0))],sort:["sorted(rows, key=lambda r: r[0], reverse=True)","SELECT * FROM tasks ORDER BY id DESC;",show(clone().reverse())],count:["sum(r[3] == 1 for r in rows)","SELECT COUNT(*) FROM tasks WHERE completed=1;",String(seed.filter(r=>r[3]===1).length)]};write("compare-out","Python: "+m[choice][0]+"\nSQL: "+m[choice][1]+"\nRezultāts:\n"+m[choice][2]);}
+  function compare() {
+    const choice=value("compare");
+    const counts=new Map();
+    for(const r of seed) counts.set(r[1],(counts.get(r[1])||0)+1);
+    const m={
+      filter:["[r for r in rows if r[3] == 0]","df.loc[df.completed == 0].sort_values('id')","SELECT * FROM tasks WHERE completed=0 ORDER BY id;",show(seed.filter(r=>r[3]===0))],
+      sort:["sorted(rows, key=lambda r: r[0], reverse=True)","df.sort_values('id', ascending=False)","SELECT * FROM tasks ORDER BY id DESC;",show(clone().reverse())],
+      count:["sum(r[3] == 1 for r in rows)","len(df.loc[df.completed == 1])","SELECT COUNT(*) FROM tasks WHERE completed=1;",String(seed.filter(r=>r[3]===1).length)],
+      group:["Counter(r[1] for r in rows)","df.groupby('user_id').size()","SELECT user_id, COUNT(*) FROM tasks GROUP BY user_id ORDER BY user_id;",show([...counts].sort((a,b)=>a[0]-b[0]))],
+      avg:["sum(r[3] for r in rows) / len(rows)","df.completed.mean()","SELECT AVG(completed) FROM tasks;",String(seed.reduce((sum,r)=>sum+r[3],0)/seed.length)]
+    };
+    const [python,pandas,sql,result]=m[choice];
+    write("compare-out","Python: "+python+"\nPandas: "+pandas+"\nSQL: "+sql+"\nRezultāts:\n"+result);
+  }
   on("compare","change",compare);compare();
   const users=[[1,"Anna"],[2,"Jānis"],[3,"Līga"]];
   function join(){const u=value("join-user"),left=value("join-type")==="left";const result=[];for(const [id,name] of users){if(u!=="all"&&id!==Number(u))continue;const matches=seed.filter(r=>r[1]===id);for(const r of matches)result.push([name,r[2]]);if(left&&!matches.length)result.push([name,"NULL"]);}write("join-out","SELECT users.name,tasks.title FROM users "+(left?"LEFT":"INNER")+" JOIN tasks ON users.id=tasks.user_id"+(u==="all"?"":" WHERE users.id="+u)+" ORDER BY users.id,tasks.id;\n"+show(result));}

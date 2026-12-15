@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+<title id="title">10. nodarbība — Python, SQLite un SQL</title>
+<desc id="desc">Oriģināla vektoru ilustrācija ar stilizētu Vecrīgas panorāmu pāri Daugavai un datu apstrādes plūsmu.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172b49"/><stop offset="1" stop-color="#4f7691"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#244969"/><stop offset="1" stop-color="#10263e"/></linearGradient></defs>
+<rect width="1200" height="530" fill="url(#sky)"/>
+<circle cx="1000" cy="98" r="52" fill="#ffd343" opacity=".8"/>
+<path d="M0 271H55V229L82 200 109 229V271H138V217L164 190 190 217V271H232V235L258 202 284 235V271H309V191H325V163H337V129L347 91 357 129V163H369V191H385V271H418V224L448 193 478 224V271H502V240L535 210 568 240V271H599V189H619V155L632 102 645 155V189H665V271H698V233L727 201 756 233V271H789V218L816 186 843 218V271H877V239L904 206 931 239V271H963V221L991 190 1019 221V271H1049V240L1078 212 1107 240V271H1142V233L1171 204 1200 233V287H0Z" fill="#142b42"/>
+<rect y="287" width="1200" height="243" fill="url(#water)"/>
+<g stroke="#b6d2e3" stroke-opacity=".20" stroke-width="3"><path d="M0 307H1200M49 334H395M710 334H1170M95 368H580M631 394H1128M0 460H1200M207 491H1120"/></g>
+<rect x="35" y="30" width="1130" height="168" rx="20" fill="#10243a" opacity=".91"/>
+<g font-family="system-ui,Arial,sans-serif"><text x="67" y="72" font-size="24" font-weight="700" fill="#ffd343">PYTHON PAMATI · RTU · 10. NODARBĪBA</text><text x="67" y="132" font-size="56" font-weight="750" fill="#fff">Datu bāzes un SQL</text><text x="70" y="174" font-size="25" fill="#cfe0ee">SQLite · tabulas · vaicājumi · noturība</text></g>
+<g font-family="system-ui,Arial,sans-serif" text-anchor="middle" fill="#fff">
+<g stroke="#9bb9d2" stroke-width="2" fill="#17344f"><rect x="40" y="340" width="250" height="120" rx="14"/><rect x="330" y="340" width="250" height="120" rx="14"/><rect x="620" y="340" width="250" height="120" rx="14"/><rect x="910" y="340" width="250" height="120" rx="14"/></g>
+<g font-size="28" font-weight="700"><text x="165" y="382">JSON / CSV</text><text x="455" y="382">Python</text><text x="745" y="382">SQLite</text><text x="1035" y="382">SQL</text></g>
+<g font-size="18" fill="#dbe8f3"><text x="165" y="414">Datu avoti</text><text x="455" y="414">Pandas · imports</text><text x="745" y="414">PK · FK · tabulas</text><text x="1035" y="414">SELECT · JOIN</text></g><g font-size="17" fill="#ffd343"><text x="165" y="440">IEGŪSTI</text><text x="455" y="440">PĀRBAUDI</text><text x="745" y="440">SAGLABĀ</text><text x="1035" y="440">ANALIZĒ</text></g>
+</g><g stroke="#ffd343" stroke-width="4" fill="none"><path d="M298 400h24l-8-8m8 8-8 8M588 400h24l-8-8m8 8-8 8M878 400h24l-8-8m8 8-8 8"/></g>
+<text x="600" y="503" fill="#c7d9e8" font-family="system-ui,Arial,sans-serif" font-size="19" text-anchor="middle">CREATE TABLE · INSERT · WHERE · GROUP BY · UPDATE · COMMIT · ROLLBACK</text>
+</svg>

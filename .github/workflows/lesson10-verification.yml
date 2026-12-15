@@ -7,7 +7,8 @@ on:
       - 'instructor/*lesson10*'
       - 'exercises/10_sqlite/**'
       - 'docs/lessons/10-sqlite/**'
-      - 'docs/assets/js/lesson10.js'
+      - 'docs/assets/js/lesson10*.js'
+      - 'docs/assets/img/lesson10-sqlite-riga.svg'
       - 'datasets/api_todos_sample.json'
       - 'docs/datasets/api_todos_sample.json'
       - 'tests/test_lesson10*'
@@ -40,3 +41,9 @@ jobs:
         run: python lessons/10_sqlite/verify_notebooks.py
       - name: Browser simulation tests
         run: node tests/test_lesson10_ui.js
+      - name: Real SQLite playground and controller
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lesson10-sql" --no-save --no-package-lock sql.js@1.13.0
+          NODE_PATH="$RUNNER_TEMP/lesson10-sql/node_modules" node tests/test_lesson10_sql_playground.js
+          node tests/test_lesson10_playground_ui.js
+          node --check docs/assets/js/lesson10-sql-worker.js
