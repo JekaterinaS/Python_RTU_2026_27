@@ -31,14 +31,15 @@ Dati: [api_todos_sample.json](../../datasets/api_todos_sample.json), [expenses.c
 - [test_database_tools.py](test_database_tools.py) — deterministiski testi.
 
 ## Galvenais mācību ceļš — lekcija un praktiskais darbs
+- [00 — No CSV uz SQLite un atpakaļ](00_csv_to_sqlite_quickstart.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/00_csv_to_sqlite_quickstart.ipynb) — 5–10 minūšu ievads pirms shēmām; [vietne](https://valrcs.github.io/Python_RTU_2026_27/lessons/10-sqlite/#csv-sqlite-quickstart).
 - [Galvenā lekcijas pamācība](03_sqlite_complete_tutorial.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/03_sqlite_complete_tutorial.ipynb)
 - [API → Pandas → SQLite](04_api_json_pandas_sqlite.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/04_api_json_pandas_sqlite.ipynb)
 - [Relācijas, JOIN un indeksi](05_relational_databases.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/05_relational_databases.ipynb)
 - [Patstāvīgais darbs ar pašpārbaudi](06_lesson10_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/10_sqlite/06_lesson10_independent_practice.ipynb)
 
-Sāc ar 03 (pamatam tikai standarta bibliotēka), tad 04 izmanto 50 receptes no 9. nodarbības. 05 ir papildu relāciju piemērs, 06 — patstāvīgais darbs. Run All ir atkārtojams bez tīkla; izveidotie faili atrodas pagaidu mapēs. Atsevišķās INSERT šūnas nav obligāti atkārtojamas.
+Sāc ar 00 (Pandas, bez pašrocīgi definētas shēmas), tad 03 (pamatam tikai standarta bibliotēka) un 04 izmanto 50 receptes no 9. nodarbības. 05 ir papildu relāciju piemērs, 06 — patstāvīgais darbs. Run All ir atkārtojams bez tīkla, ja 00 notebook pieejams lokālais recipes.csv (citādi GitHub momentuzņēmums). 00 saglabā recipes_demo.db darba mapē, pārējie galvenie notebook izmanto pagaidu mapes. Atsevišķās INSERT šūnas nav obligāti atkārtojamas.
 
-04 notebook un 09_pandas_sql_live.py lokāli: `python -m pip install -r lessons/10_sqlite/requirements-analysis.txt`. Colab parasti pakotnes jau pieejamas. 
+00, 04 notebook un 09_pandas_sql_live.py lokāli: `python -m pip install -r lessons/10_sqlite/requirements-analysis.txt`. Colab parasti pakotnes jau pieejamas. 
 Paplašināta pārbaude: `python -m pip install -r lessons/10_sqlite/requirements-verification.txt` un `python lessons/10_sqlite/verify_notebooks.py`.
 
 ## Īsie atsauces notebook

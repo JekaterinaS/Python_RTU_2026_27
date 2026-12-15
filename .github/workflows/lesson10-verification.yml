@@ -38,6 +38,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_lesson10_integration.py' -v
           python -m unittest discover -s tests -p 'test_lesson10_extended.py' -v
           python -m unittest discover -s tests -p 'test_lesson10_bonus.py' -v
+          python -m unittest discover -s tests -p 'test_lesson10_quickstart.py' -v
           python -m unittest discover -s tests -p 'test_docs_code_blocks.py' -v
       - name: Execute notebooks with Jupyter kernel
         run: python lessons/10_sqlite/verify_notebooks.py

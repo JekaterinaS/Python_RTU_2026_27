@@ -1,5 +1,6 @@
 """Pārbauda notebook ar īstu Jupyter kodolu izolētā mapē."""
 import os
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -14,6 +15,8 @@ def main():
         with TemporaryDirectory() as work:
             notebook = nbformat.read(path, as_version=4)
             nbformat.validate(notebook)
+            if path.name.startswith("00_"):
+                shutil.copyfile(LESSON.parent / "09_rest_apis/recipes.csv", Path(work) / "recipes.csv")
             if path.name == "04_api_json_pandas_sqlite.ipynb":
                 for cell in notebook.cells:
                     if cell.cell_type == "code":

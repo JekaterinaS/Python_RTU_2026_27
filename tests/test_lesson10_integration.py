@@ -1,5 +1,7 @@
 """Offline integration checks for lesson 10 (standard library only)."""
 import json
+import os
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -46,14 +48,21 @@ class Lesson10Integration(unittest.TestCase):
 
     def test_notebooks_run_all_twice(self):
         for path in sorted(LESSON.glob("*.ipynb")):
-            with self.subTest(path=path.name):
+            with self.subTest(path=path.name), tempfile.TemporaryDirectory() as work:
                 notebook=json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(notebook["nbformat"],4)
                 namespace={}
-                for _ in range(2):
-                    for i,cell in enumerate(notebook["cells"]):
-                        if cell["cell_type"]=="code":
-                            exec(compile("".join(cell["source"]),f"{path.name}:{i}","exec"),namespace)
+                if path.name.startswith("00_"):
+                    shutil.copyfile(ROOT/"lessons/09_rest_apis/recipes.csv", Path(work)/"recipes.csv")
+                previous=Path.cwd()
+                try:
+                    os.chdir(work)
+                    for _ in range(2):
+                        for i,cell in enumerate(notebook["cells"]):
+                            if cell["cell_type"]=="code":
+                                exec(compile("".join(cell["source"]),f"{path.name}:{i}","exec"),namespace)
+                finally:
+                    os.chdir(previous)
 
     def test_page(self):
         path=ROOT/"docs/lessons/10-sqlite/index.html"
