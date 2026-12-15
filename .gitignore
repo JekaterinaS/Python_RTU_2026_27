@@ -234,3 +234,7 @@ __marimo__/
 lessons/01_getting_started/hello copy.py
 lessons/01_getting_started/mansfails.py
 lessons/09_rest_apis/.config
+lessons/10_sqlite/cuisine_avg_rating_count_rounded.csv
+lessons/10_sqlite/cuisine_avg_rating_count.csv
+lessons/10_sqlite/cuisine_prep_cook_rating_calories.csv
+lessons/10_sqlite/cuisine_prep_cook_rating_calories.xlsx
