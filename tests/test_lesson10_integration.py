@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSON = ROOT / "lessons/10_sqlite"
@@ -76,7 +77,7 @@ class Lesson10Integration(unittest.TestCase):
             if link.startswith("#"):
                 self.assertIn(link[1:],parser.ids)
             elif not link.startswith(("http:","https:","mailto:")):
-                self.assertTrue((path.parent/link.split("#")[0]).exists(),link)
+                self.assertTrue((path.parent/unquote(link.split("#")[0])).exists(),link)
 
     def test_fixture_consistency(self):
         rows=json.loads((ROOT/"datasets/api_todos_sample.json").read_text(encoding="utf-8"))
