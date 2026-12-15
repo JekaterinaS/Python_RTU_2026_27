@@ -38,12 +38,22 @@ class BonusTests(unittest.TestCase):
     def test_closed_sections(self):
         parser = parsed()
         expected = {"sqlite-scale","database-choice","file-internals","typing",
-                    "fts","groupby","windows","security","acid-wal","json","indexes","backup"}
+                    "fts","groupby","windows","security","acid-wal","json","indexes","backup","viewers"}
         self.assertEqual(set(parser.bonus), {"bonus-" + x for x in expected})
         self.assertTrue(all("open" not in a for a in parser.bonus.values()))
+    def test_viewer_placement(self):
+        page = PAGE.read_text(encoding="utf-8")
+        self.assertLess(page.index('id="csv-sqlite-quickstart"'), page.index('id="bonus-viewers"'))
+        self.assertLess(page.index('id="bonus-viewers"'), page.index('<section id="schema">'))
+        for url in ("https://sqliteviewer.app/", "https://sqlitelab.com/workspace/",
+                    "https://sqlitebrowser.org/", "https://dbeaver.io/"):
+            self.assertIn(url, page)
+        self.assertIn('id="viewer-flow-title"', page)
+        self.assertIn('id="viewer-ui-title"', page)
+        self.assertIn('id="l10-viewer-generated"', page)
     def test_sql_snippets(self):
         parser = parsed()
-        self.assertEqual(len(parser.sql), 8)
+        self.assertEqual(len(parser.sql), 11)
         with (ROOT / "lessons/09_rest_apis/recipes.csv").open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
         with closing(sqlite3.connect(":memory:")) as db:

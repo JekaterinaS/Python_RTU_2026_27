@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const initSqlJs = require("sql.js");
 const core = require("../docs/assets/js/lesson10-sql-core.js");
+const {buildViewerQuery,viewerColumns,viewerCuisines,viewerSorts}=require("../docs/assets/js/lesson10-bonus.js");
 
 (async () => {
   const SQL = await initSqlJs();
@@ -23,6 +24,28 @@ const core = require("../docs/assets/js/lesson10-sql-core.js");
     assert.equal(many.values.length,100);
     db.close(); db=core.createDatabase(SQL);
     assert.deepEqual(run("SELECT SUM(completed) FROM tasks")[0].values,[[3]]);
+    // Exercise every cuisine and sort, four limits and varied projections.
+    let generated=0;
+    for(const cuisine of viewerCuisines)for(const sort of viewerSorts)for(const limit of [5,10,20,50]){
+      const columns=generated%2?viewerColumns:["name","cuisine","rating"];
+      const rating=generated%3===0?4.8:0;
+      const sql=buildViewerQuery({columns,cuisine,rating,sort,limit});
+      const result=run(sql)[0];
+      if(result){
+        assert.ok(result.total<=limit);
+        assert.deepEqual(result.columns,columns);
+        for(const row of result.values){
+          assert.ok(row[columns.indexOf("rating")]>=rating);
+          if(cuisine!=="all")assert.equal(row[columns.indexOf("cuisine")],cuisine);
+        }
+      }
+      generated++;
+    }
+    const emptyProjection=run(buildViewerQuery({columns:[],cuisine:"all",rating:0,sort:"id ASC",limit:5}))[0];
+    assert.deepEqual(emptyProjection.columns,viewerColumns);
+    assert.deepEqual(emptyProjection.values.map(r=>r[0]),[1,2,3,4,5]);
+    assert.deepEqual(run("SELECT COUNT(*) FROM recipes")[0].values,[[50]]);
+    console.log("Viewer query builder: "+generated+" generated SELECT queries executed in real SQLite/WASM");
     console.log("Real SQLite/WASM: queries, JOIN, constraints, transactions, output cap and reset OK");
   } finally { db.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});
