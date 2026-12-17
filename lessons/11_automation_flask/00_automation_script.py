@@ -7,8 +7,18 @@
 
 # sākam ar skeletu:
 
-import argparse
+import argparse # standarta bibliotēka argumentu apstrādei
 from pathlib import Path
+# laiku
+from datetime import datetime
+
+# tagad ārejās bibliotekas
+import pandas as pd # datu apstrādei
+# matplotlib un seaborn vizualizācijai
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
 
 
 # izveidojam main guard
@@ -41,7 +51,7 @@ if __name__ == "__main__":
 
     # šini vieta uzskatam ka ievada mape ir - mēs gan nepārdijām vai eksistē arī faili :)
     # to arī varētu darīt
-    
+
     # ja output_dir neeksistē tad izveidojam to
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -50,3 +60,15 @@ if __name__ == "__main__":
     print(f"Output directory: {output_dir}")
 
     # tagad varam apstrādāt csv failus input_dir un saglabāt rezultātu output_dir
+
+    # nolasam visus csv failus input_dir
+    csv_files = list(input_dir.glob("*.csv"))
+    print(f"Found {len(csv_files)} CSV files in {input_dir}")
+
+    # apstrādājam katru csv failu
+    for csv_file in csv_files:
+        # nolasam csv failu
+        df = pd.read_csv(csv_file)
+        print(f"Processing {csv_file}...")
+        # veicam kādu apstrādi, piemēram, izvadam informāciju par datiem
+        print(df.head())
