@@ -14,8 +14,21 @@ class Page(HTMLParser):
         self.links = []
         self.progress = []
         self.copies = []
+        self.labels = []
+        self.steps = []
+        self.buttons = []
+        self.diagrams = 0
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "svg":
+            self.diagrams += 1
+            assert a.get("role") == "img" and a.get("aria-labelledby")
+        for key in ("for", "aria-labelledby", "aria-controls"):
+            self.labels.extend(a.get(key, "").split())
+        if "data-step" in a:
+            self.steps.append(a["data-step"])
+        if "data-lab-step" in a:
+            self.buttons.append(a["data-lab-step"])
         if "id" in a:
             self.ids.append(a["id"])
         for attr in ("href", "src"):
@@ -31,6 +44,9 @@ p.feed(page.read_text(encoding="utf-8"))
 assert not [x for x,c in Counter(p.ids).items() if c>1]
 assert len(p.progress) == len(set(p.progress)) == 12
 assert set(p.copies) <= set(p.ids)
+assert set(p.labels) <= set(p.ids), set(p.labels) - set(p.ids)
+assert p.diagrams == 6
+assert p.steps == p.buttons == ["request", "filter", "sql", "response"]
 for link in p.links:
     if link.startswith("#"):
         assert link[1:] in p.ids, link
@@ -43,4 +59,4 @@ for link in p.links:
 js = (root / "docs/assets/js/lesson11.js").read_text(encoding="utf-8")
 for id in re.findall(r'\$\("([\w-]+)"\)', js):
     assert id in p.ids, id
-print("OK: 12 progress sections, IDs, code-copy targets, links, JS references")
+print("OK: 6 diagrams, dashboard steps, 12 progress sections, IDs, code-copy targets, links, JS references")

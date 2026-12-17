@@ -1,1 +1,103 @@
-.lesson11 .lesson-hero{margin:0 0 1.2rem}.lesson11 .lesson-hero img{display:block;width:100%;height:auto;border-radius:12px}.l11-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.l11-flow strong{border:1px solid #b5cce0;background:#eef5fb;padding:.5rem .7rem;border-radius:8px}.l11-flow span{font-weight:bold;color:#185b92}.l11-lab select,.l11-lab input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #8d9bad;border-radius:7px}.l11-lab input[type=number]{width:8rem}.lesson11 pre{overflow-wrap:anywhere}.lesson11 .code-box pre{overflow-wrap:normal}.lesson11 .toc{max-height:85vh;overflow:auto}@media(max-width:600px){.l11-flow strong{font-size:.9rem}.lesson11 section{padding:1rem}}
+.l11-layout .toc {max-height:calc(100vh - 2rem); overflow:auto}
+.lesson11 {overflow-wrap:anywhere}
+.lesson11 .lesson-hero {margin:0 0 1.2rem}
+.lesson11 .lesson-hero img {display:block;width:100%;height:auto;border-radius:12px}
+.lesson11 .l11-goals a {color:var(--ink);text-decoration:none;border-top:4px solid var(--blue)}
+.lesson11 .l11-goals a:last-child {border-top-color:#167364}
+.lesson11 .l11-goals h2 {font-size:1.16rem;line-height:1.35;margin:.5rem 0}
+.lesson11 .l11-goals a:hover h2 {text-decoration:underline}
+.lesson11 .l11-map dt {font-weight:700;margin-top:1rem}
+.lesson11 .l11-map dd {margin:.3rem 0;padding-left:1rem;border-left:3px solid #b5cce0}
+.lesson11 .l11-more {border:1px solid #c8d8e9;border-left:4px solid var(--blue);padding:.8rem 1rem;background:#f7faff;scroll-margin-top:1rem}
+.lesson11 .l11-more summary::marker {color:var(--blue)}
+.lesson11 .l11-more .advanced-kicker {display:inline}
+.lesson11 .l11-more .advanced-kicker + span {display:block}
+.lesson11 summary:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+.l11-run {border-left:4px solid #167364;padding:.8rem 1rem;background:#f1f8f6;border-radius:6px}
+.l11-run h3, .lesson11 .panel h3 {margin-top:0}
+.l11-run p:last-child {margin-bottom:0}
+.l11-lab select,.l11-lab input {font:inherit;max-width:100%;padding:.4rem;border:1px solid #8d9bad;border-radius:7px}
+.l11-lab input[type=number] {width:8rem}
+.lesson11 .code-box pre {overflow-wrap:normal}
+.lesson11 #route-out,.lesson11 #dashboard-out {max-height:22rem;overflow:auto}
+.lesson11 .checkline input {flex:none}
+@media(max-width:850px) {
+  .l11-layout .toc {max-height:none}
+  .l11-layout {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px) {
+  .lesson11 section {padding:1rem}
+  .lesson11 .panel {padding:.85rem}
+}
+
+.l11-figure {
+  container-type: inline-size;
+  margin: 1.25rem 0;
+  padding: clamp(.65rem, 2vw, 1.25rem);
+  border: 1px solid #b5cce0;
+  border-radius: 12px;
+  background: #f7fbff;
+  color: #172f46;
+}
+
+.l11-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: system-ui, sans-serif;
+  fill: #172f46;
+}
+
+.l11-figure svg rect { stroke-width: 1.5; }
+.l11-figure .input { fill: #e7effc; stroke: #6587b1; }
+.l11-figure .work { fill: #edf4fb; stroke: #7198bc; }
+.l11-figure .data { fill: #f3ecfb; stroke: #9c79b6; }
+.l11-figure .output { fill: #e5f5ee; stroke: #60977e; }
+.l11-figure .label { font-size: 17px; font-weight: 700; }
+.l11-figure .small { font-size: 15px; }
+.l11-figure .code {
+  font: 15px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.l11-figure .edge {
+  fill: none;
+  stroke: #435e79;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.l11-figure .guide { stroke: #9aafc3; stroke-dasharray: 3 6; }
+.l11-figure .return { stroke-dasharray: 7 4; }
+.l11-figure [data-step].is-active text { font-weight: 700; fill: #103f79; }
+.l11-figure [data-step].is-active .edge { stroke: #185b92; stroke-width: 4; }
+.l11-figure figcaption { margin-top: .55rem; }
+.l11-figure-text { display: none; }
+@container (max-width: 575px) {
+  .l11-figure svg { display: none; }
+  .l11-figure-text { display: block; padding-inline-start: 1.35rem; }
+  .l11-figure-text li + li { margin-top: .45rem; }
+}
+
+.l11-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.l11-results > div {
+  min-width: 0;
+}
+
+.l11-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.l11-steps button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.l11-steps button:focus-visible {
+  outline: 3px solid #185b92;
+  outline-offset: 2px;
+}

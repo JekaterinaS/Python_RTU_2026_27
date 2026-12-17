@@ -1,45 +1,827 @@
-<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Python automatizācija, Flask, Excel un SQLite"><title>11. nodarbība — Automatizācija un Flask ievads | Python pamati · RTU</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/lesson11.css"></head><body><header class="site-header"><div class="shell nav"><a class="brand" href="../../index.html">⌘ Python pamati <small>RTU · 2026/27</small></a><button class="menu-toggle" aria-expanded="false" aria-controls="site-menu">☰ Izvēlne</button><nav id="site-menu" aria-label="Galvenā navigācija"><a href="../../index.html">Sākums</a><a href="../../index.html#nodarbibas">Nodarbības</a><a href="../../resources/index.html">Resursi</a><a href="../../resources/git-vscode.html">Git ceļvedis</a></nav></div></header><main id="main"><div class="shell lesson-layout"><aside class="toc" aria-label="Nodarbības saturs"><strong>11. nodarbība</strong><p id="progress-count" class="muted">0 / 12 sadaļas atzīmētas</p><a href="#automation">1. Kas ir procesu automatizācija?</a><a href="#files">2. Vairāku failu apstrāde</a><a href="#excel">3. Excel un automātiskas atskaites</a><a href="#cli">4. Komandrindas argumenti</a><a href="#schedule">5. Uzdevumu plānošana un uzticamība</a><a href="#client">6. No klienta līdz serverim</a><a href="#hello">7. Pirmā Flask lietotne</a><a href="#routes">8. Maršruti, URL parametri un HTTP statusi</a><a href="#jinja">9. HTML veidnes un Jinja</a><a href="#api">10. Izveido savu JSON API</a><a href="#sqlite">11. Flask un SQLite</a><a href="#practice">12. Patstāvīgais darbs un noslēguma projekts</a><a href="#bonus">Papildu tēmas</a></aside><article class="lesson-content lesson11 data-lesson"><figure class="lesson-hero"><a href="../../assets/img/lesson11-automation-flask-riga.svg"><img src="../../assets/img/lesson11-automation-flask-riga.svg" alt="Stilizēta Vecrīgas un Daugavas panorāma ar automatizācijas un Flask darbplūsmu"></a></figure><span class="eyebrow">2026. gada 17. decembris · 17:45–21:40</span><h1>Automatizācija un Flask ievads</h1><p class="lead">No Python skripta līdz automatizētam procesam un savai tīmekļa lietotnei.</p><div class="panel"><strong>Sasniedzamais rezultāts:</strong> atlasīt failus, veidot atskaiti, palaist Flask lokāli, izveidot HTML un JSON atbildi un nolasīt SQLite datus.</div><p class="notice">Pārlūka laboratorijas ir JavaScript simulācijas. Īstu Flask palaid lokāli; Colab izmanto test client bez tīkla servera.</p><div class="panel"><h2>Materiāli nodarbībai</h2><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/README.md">Python piemēri un instalācija</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/live_coding/README.md">Dzīvā programmēšana</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/11_automation_flask/README.md">Uzdevumi</a></p><ol><li>CSV quickstart — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">Colab</a></li><li>Excel atskaite — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_excel_report_automation.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_excel_report_automation.ipynb">Colab</a></li><li>Flask test client — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">Colab</a></li><li>Patstāvīgais darbs — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_lesson11_independent_practice.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_lesson11_independent_practice.ipynb">Colab</a></li><li>Excel formatēšana (papildu) — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_office_automation_bonus.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_office_automation_bonus.ipynb">Colab</a></li></ol><p>Lokāli: <code>python -m pip install flask</code>; Excel: <code>python -m pip install pandas openpyxl</code>. Standarta bibliotēkas automatizācijas piemēriem nekas papildus nav vajadzīgs.</p></div><section id="automation"><h2>1. Kas ir procesu automatizācija?</h2><p>Automatizācija nozīmē atkārtojamu darbību nodošanu programmai. Ieguvums nav tikai ātrums: rezultāts ir reproducējams, pārbaudāms un mazāk atkarīgs no manuālas kopēšanas. Vispirms definē ievadi, rezultātu un kļūdas gadījumus.</p><div class="l11-flow" role="img" aria-label="Ievade → Python funkcijas → Pārbaude → Rezultāts"><strong>Ievade</strong><span aria-hidden="true">→</span><strong>Python funkcijas</strong><span aria-hidden="true">→</span><strong>Pārbaude</strong><span aria-hidden="true">→</span><strong>Rezultāts</strong></div><div class="exercise l11-lab" id="roi"><h3>Vai automatizācija atmaksājas?</h3><label for="manual">Manuāli (min)</label><input id="manual" type="number" min="0" max="600" value="15"><label for="auto">Automātiski (min cilvēka laika)</label><input id="auto" type="number" min="0" max="600" value="1"><label for="freq">Reizes mēnesī</label><input id="freq" type="number" min="1" max="1000" value="20"><label for="dev">Izstrāde (h)</label><input id="dev" type="number" min="0" max="1000" value="3"><pre class="output" id="roi-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><p>Modelis neietver uzturēšanu. Ja automatizācija neietaupa laiku, atmaksāšanās laiku neaprēķina.</p><div class="exercise l11-quiz" data-answer="0" data-explanation="Vispirms saprotam procesu."><strong>Kas jādefinē pirms automatizēšanas?</strong><label class="checkline"><input type="radio" name="l11q0" value="0"> Ievade, rezultāts un pārbaudes</label><label class="checkline"><input type="radio" name="l11q0" value="1"> Tikai faila nosaukums</label><label class="checkline"><input type="radio" name="l11q0" value="2"> Servera ports</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-automation"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="files"><h2>2. Vairāku failu apstrāde</h2><p>6. nodarbībā lasījām vienu failu; tagad atlasām vairākus. glob meklē pēc parauga; rglob arī apakšmapēs. sorted nodrošina paredzamu secību.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-files">Kopēt</button></div><pre><code id="c-files">from pathlib import Path
-for path in sorted(Path(&quot;data&quot;).glob(&quot;*.csv&quot;)):
+<!doctype html><html lang="lv">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Python automatizācija, Flask, Excel un SQLite"><title>11. nodarbība — Automatizācija un Flask ievads | Python pamati · RTU</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/lesson11.css"></head>
+<body>
+<header class="site-header">
+<div class="shell nav"><a class="brand" href="../../index.html">⌘ Python pamati <small>RTU · 2026/27</small></a><button class="menu-toggle" aria-expanded="false" aria-controls="site-menu">☰ Izvēlne</button>
+<nav id="site-menu" aria-label="Galvenā navigācija"><a href="../../index.html">Sākums</a><a href="../../index.html#nodarbibas">Nodarbības</a><a href="../../resources/index.html">Resursi</a><a href="../../resources/git-vscode.html">Git ceļvedis</a></nav></div></header>
+<main id="main">
+<div class="shell lesson-layout l11-layout">
+<aside class="toc" aria-label="Nodarbības saturs"><strong>11. nodarbība</strong>
+<p id="progress-count" class="muted">0 / 12 sadaļas atzīmētas</p><a href="#automation">1. Kas ir procesu automatizācija?</a><a href="#files">2. Vairāku failu apstrāde</a><a href="#excel">3. Excel un automātiskas atskaites</a><a href="#cli">4. Komandrindas argumenti</a><a href="#schedule">5. Uzdevumu plānošana un uzticamība</a><a href="#client">6. No klienta līdz serverim</a><a href="#hello">7. Pirmā Flask lietotne</a><a href="#routes">8. Maršruti, URL parametri un HTTP statusi</a><a href="#jinja">9. HTML veidnes un Jinja</a><a href="#api">10. Izveido savu JSON API</a><a href="#sqlite">11. Flask un SQLite</a><a href="#practice">12. Patstāvīgais darbs un noslēguma projekts</a><a href="#bonus">Papildu tēmas</a></aside>
+<article class="lesson-content lesson11 data-lesson">
+<figure class="lesson-hero"><a href="../../assets/img/lesson11-automation-flask-riga.svg"><img src="../../assets/img/lesson11-automation-flask-riga.svg" alt="Stilizēta Vecrīgas un Daugavas panorāma ar automatizācijas un Flask darbplūsmu"></a></figure><span class="eyebrow">2026. gada 17. decembris · 17:45–21:40</span>
+<h1>Automatizācija un Flask ievads</h1>
+<p class="lead">Kas sāk darbu, ko dara Python un kur nonāk rezultāts?</p>
+<div class="grid-two l11-goals">
+<a href="#automation" class="panel"><span class="eyebrow">01–05 · Atskaites skripts</span>
+<h2>“Katru pirmdienu sagatavo izdevumu atskaiti.”</h2>Apvienosim trīs CSV failus. Pārbaudīsim, kā no deviņām rindām iegūstam 70 EUR kopsummu.</a>
+<a href="#client" class="panel"><span class="eyebrow">06–11 · Tīmekļa lietotne</span>
+<h2>“Parādi, kas vēl jāpaveic.”</h2>Pārlūkā atlasīsim divus aktīvos uzdevumus un tos pašus datus saņemsim JSON formātā.</a>
+</div>
+<p>Abos piemēros pārbaudīsim ievadi, apstrādāsim datus un pārbaudīsim rezultātu. Atskaitē izmantosim izdevumus, bet panelī atgriezīsimies pie 10. nodarbības uzdevumiem. <a href="#practice">Patstāvīgajam darbam izvēlies vienu piemēru.</a></p>
+<p class="notice"><strong>Kur darbojas kods?</strong> Šīs lapas laboratorijas ir JavaScript simulācijas. Īstu Flask serveri palaid savā datorā. Colab vari izmantot Flask testa klientu bez tīkla porta.</p>
+<div class="panel">
+<h2>Materiāli nodarbībai</h2>
+<p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/README.md">Python piemēri un instalācija</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/live_coding/README.md">Dzīvā programmēšana</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/11_automation_flask/README.md">Uzdevumi</a></p>
+<ol>
+<li>CSV pirmie soļi — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">Colab</a></li>
+<li>Excel atskaite — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_excel_report_automation.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_excel_report_automation.ipynb">Colab</a></li>
+<li>Flask testa klients — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">Colab</a></li>
+<li>Patstāvīgais darbs A · CSV — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_lesson11_independent_practice.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_lesson11_independent_practice.ipynb">Colab</a></li>
+<li>Excel formatēšana (papildu) — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_office_automation_bonus.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_office_automation_bonus.ipynb">Colab</a></li></ol>
+<p>Flask instalē ar <code>python -m pip install flask</code>. Excel piemēram izpildi <code>python -m pip install pandas openpyxl</code>. Standarta bibliotēkas automatizācijas piemēriem nekas papildus nav vajadzīgs.</p></div>
+<section id="automation">
+<h2>1. Kas ir procesu automatizācija?</h2>
+<p>Katru mēnesi atveram tabulu, pārbaudām kolonnas, kopējam rindas un summējam izdevumus. Kuras darbības varam precīzi aprakstīt un uzticēt programmai? Sākumā vienojamies, kā atpazīt pareizu rezultātu un ko darīt, ja trūkst datu.</p>
+<p><strong>Izmēģini.</strong> Maini atkārtojumu skaitu no 20 uz 1. Cik ilgi jāgaida, lai atgūtu programmēšanai veltītās trīs stundas?</p>
+<div class="exercise l11-lab" id="roi">
+<h3>Vai automatizācija atmaksājas?</h3>
+<label for="manual">Manuāli (min)</label><input id="manual" type="number" min="0" max="600" value="15">
+<label for="auto">Automātiski (min cilvēka laika)</label><input id="auto" type="number" min="0" max="600" value="1">
+<label for="freq">Reizes mēnesī</label><input id="freq" type="number" min="1" max="1000" value="20">
+<label for="dev">Izstrāde (h)</label><input id="dev" type="number" min="0" max="1000" value="3">
+<pre class="output" id="roi-out" role="status" aria-live="polite"></pre>
+<p class="muted">Simulācija ar mācību datiem. Tā nemaina failus tavā datorā.</p></div>
+<p>Modelis neietver uzturēšanu. Ja automatizācija neietaupa laiku, atmaksāšanās laiku neaprēķina.</p>
+<p>Ja darbs atmaksājas, sākam ar pirmo soli. Kā Python atradīs vajadzīgos failus?</p>
+<div class="exercise l11-quiz" data-answer="0" data-explanation="Vispirms saprotam procesu."><strong>Kas jādefinē pirms automatizēšanas?</strong>
+<label class="checkline"><input type="radio" name="l11q0" value="0"> Ievade, rezultāts un pārbaudes</label>
+<label class="checkline"><input type="radio" name="l11q0" value="1"> Tikai faila nosaukums</label>
+<label class="checkline"><input type="radio" name="l11q0" value="2"> Servera ports</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-automation"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="files">
+<h2>2. Vairāku failu apstrāde</h2>
+<p>6. nodarbībā atvērām vienu failu. Tagad <code>glob</code> atlasīs visus CSV vienā mapē, bet <code>sorted</code> sakārtos ceļus pēc nosaukuma. Tā ir alfabētiska secība, tāpēc februāris būs pirms janvāra.</p>
+<p>Atver <a href="https://github.com/ValRCS/Python_RTU_2026_27/tree/main/datasets/lesson11">trīs mācību failus</a>. Ja tev vēl nav repozitorija, <a href="https://github.com/ValRCS/Python_RTU_2026_27/archive/refs/heads/main.zip">lejupielādē ZIP</a>, atpako un atver projekta saknes mapi, kurā redzamas <code>datasets</code> un <code>lessons</code>. Tur izpildi piemēru.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-files">Kopēt</button></div>
+<pre><code id="c-files">from pathlib import Path
+for path in sorted(Path(&quot;datasets/lesson11&quot;).glob(&quot;*.csv&quot;)):
     if path.is_file():
-        print(path.name)</code></pre></div><div class="exercise l11-lab" id="glob"><h3>Virtuālā failu sistēma</h3><label for="pattern">Paraugs</label><select id="pattern"><option value="*.csv">*.csv</option><option value="**/*.csv">**/*.csv</option><option value="*.xlsx">*.xlsx</option><option value="**/*.txt">**/*.txt</option></select><pre class="output" id="glob-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><p>Reālā skriptā vienmēr pārbaudi mapi un neiekļauj rezultāta failus ievadē.</p><div class="exercise l11-quiz" data-answer="1" data-explanation="** ļauj šķērsot apakšmapes."><strong>Ko nozīmē **/*.csv?</strong><label class="checkline"><input type="radio" name="l11q1" value="0"> Tikai saknes failus</label><label class="checkline"><input type="radio" name="l11q1" value="1"> CSV arī apakšmapēs</label><label class="checkline"><input type="radio" name="l11q1" value="2"> Visus failus</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-files"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="excel"><h2>3. Excel un automātiskas atskaites</h2><p>Izmantojam trīs fiktīvus mēnešu CSV. Pandas apvieno tabulas ar concat, groupby apkopo, openpyxl raksta XLSX. Pirmās divas pakotnes jāinstalē tikai šim darbam.</p><div class="l11-flow" role="img" aria-label="jan/feb/mar CSV → Pandas concat → groupby → Excel / CSV"><strong>jan/feb/mar CSV</strong><span aria-hidden="true">→</span><strong>Pandas concat</strong><span aria-hidden="true">→</span><strong>groupby</strong><span aria-hidden="true">→</span><strong>Excel / CSV</strong></div><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-excel">Kopēt</button></div><pre><code id="c-excel">import pandas as pd
+        print(path.name)</code></pre></div>
+<p>Jāparādās <code>feb.csv</code>, <code>jan.csv</code> un <code>mar.csv</code>. To pašu pārbauda <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_batch_files.py">01_batch_files.py</a>. Ja rezultāts tukšs, pārbaudi darba mapi ar <code>print(Path.cwd())</code>.</p>
+<p>Simulācijā esam pievienojuši izdomātu arhīvu. Salīdzini <code>*.csv</code> ar <code>**/*.csv</code>. Otrais paraugs meklē arī apakšmapēs, tāpat kā <code>rglob("*.csv")</code>. Kurš liekais mēnesis nonāktu atskaitē?</p>
+<div class="exercise l11-lab" id="glob">
+<h3>Virtuālā failu sistēma</h3>
+<label for="pattern">Paraugs</label><select id="pattern"><option value="*.csv">*.csv</option><option value="**/*.csv">**/*.csv</option><option value="*.xlsx">*.xlsx</option><option value="**/*.txt">**/*.txt</option></select>
+<pre class="output" id="glob-out" role="status" aria-live="polite"></pre>
+<p class="muted">Simulācija ar mācību datiem. Tā nemaina failus tavā datorā.</p></div>
+<p>Rezultātu glabāsim citā mapē, lai nākamreiz to nejauši nepieskaitītu ievadei. Tagad failu nosaukumu vietā vajadzīgas pašas rindas.</p>
+<div class="exercise l11-quiz" data-answer="1" data-explanation="** ļauj šķērsot apakšmapes."><strong>Ko nozīmē **/*.csv?</strong>
+<label class="checkline"><input type="radio" name="l11q1" value="0"> Tikai saknes failus</label>
+<label class="checkline"><input type="radio" name="l11q1" value="1"> CSV arī apakšmapēs</label>
+<label class="checkline"><input type="radio" name="l11q1" value="2"> Visus failus</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-files"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="excel">
+<h2>3. Excel un automātiskas atskaites</h2>
+<p>Visos trīs failos ir kolonnas <code>category</code> un <code>amount</code>. Grāmatām janvārī iztērēti 10 EUR, februārī 15 EUR un martā 5 EUR. Pirms koda palaišanas pārbaudi šo summu ar galvas rēķinu.</p>
+<figure class="l11-figure">
+  <svg viewBox="0 0 800 390" role="img" aria-labelledby="l11-fig1-title l11-fig1-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="l11-fig1-title">Trīs mēneši, viena atskaite.</title>
+    <desc id="l11-fig1-desc">Trīs mēnešu CSV ieplūst kopīgā datu pārbaudē. Deviņas rindas apkopo trīs kategorijās un izmanto atšķirīgos atskaites režīmos.</desc>
+    <defs><marker id="l11-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0l10 5-10 5z" fill="#435e79"/></marker></defs>
+    <path class="edge " d="M140 68V88H400 M660 68V88H400 M400 68V106" marker-end="url(#l11-arrow-1)"/>
+<path class="edge " d="M400 175V195" marker-end="url(#l11-arrow-1)"/>
+<path class="edge " d="M400 264V283H140V304" marker-end="url(#l11-arrow-1)"/>
+<path class="edge " d="M400 264V304" marker-end="url(#l11-arrow-1)"/>
+<path class="edge " d="M400 283H660V304" marker-end="url(#l11-arrow-1)"/>
+<rect class="input" x="20" y="15" width="240" height="53" rx="12"/>
+<text class="label" x="140.0" y="35.5" text-anchor="middle">Pirmais mēnesis</text>
+<text class="small" x="140.0" y="57.5" text-anchor="middle">CSV fails</text>
+<rect class="input" x="280" y="15" width="240" height="53" rx="12"/>
+<text class="label" x="400.0" y="35.5" text-anchor="middle">Otrais mēnesis</text>
+<text class="small" x="400.0" y="57.5" text-anchor="middle">CSV fails</text>
+<rect class="input" x="540" y="15" width="240" height="53" rx="12"/>
+<text class="label" x="660.0" y="35.5" text-anchor="middle">Trešais mēnesis</text>
+<text class="small" x="660.0" y="57.5" text-anchor="middle">CSV fails</text>
+<rect class="work" x="225" y="106" width="350" height="69" rx="12"/>
+<text class="label" x="400.0" y="134.5" text-anchor="middle">Nolasa un pārbauda datus</text>
+<text class="small" x="400.0" y="156.5" text-anchor="middle">Kategorija un summa · 9 rindas</text>
+<rect class="work" x="225" y="195" width="350" height="69" rx="12"/>
+<text class="label" x="400.0" y="223.5" text-anchor="middle">Apkopo trīs kategorijās</text>
+<text class="small" x="400.0" y="245.5" text-anchor="middle">30 + 30 + 10 = 70 EUR</text>
+<rect class="output" x="20" y="304" width="240" height="70" rx="12"/>
+<text class="label" x="140.0" y="333.0" text-anchor="middle">Excel · report.xlsx</text>
+<text class="small" x="140.0" y="355.0" text-anchor="middle">Dati un Kopsavilkums</text>
+<rect class="output" x="280" y="304" width="240" height="70" rx="12"/>
+<text class="label" x="400.0" y="333.0" text-anchor="middle">CSV atskaite</text>
+<text class="small" x="400.0" y="355.0" text-anchor="middle">Saglabā failu</text>
+<rect class="output" x="540" y="304" width="240" height="70" rx="12"/>
+<text class="code" x="660.0" y="333.0" text-anchor="middle">--dry-run</text>
+<text class="small" x="660.0" y="355.0" text-anchor="middle">Parāda, failu neraksta</text>
+  </svg>
+  <figcaption><strong>Trīs mēneši, viena atskaite.</strong> Kopsummās ir iekļautas visas deviņas ievades rindas.</figcaption>
+  <ol class="l11-figure-text">
+<li>Atlasa trīs mēnešu CSV failus. Nolasa kategoriju un summu, pārbauda ievadi un iegūst 9 rindas.</li>
+<li>Grupē rindas pēc kategorijas. Trīs summas ir 30, 30 un 10 EUR, kopā 70 EUR.</li>
+<li>Excel skripts saglabā report.xlsx ar lapām “Dati” un “Kopsavilkums”. Automatizētais skripts raksta CSV. Ar --dry-run tas tikai parāda kopsavilkumu.</li></ol>
+</figure>
+
+<p>Vispirms izmēģini <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_merge_csv.py">summēšanu ar standarta bibliotēku</a> vai <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">Colab 00</a>. Pandas variantā <code>concat</code> savieno rindas un <code>groupby</code> tās grupē tāpat kā SQL <code>GROUP BY</code>. Šis piemērs izdrukā rezultātu.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-excel">Kopēt</button></div>
+<pre><code id="c-excel">import pandas as pd
 from pathlib import Path
-paths = sorted(Path(&quot;datasets/lesson11&quot;).glob(&quot;*.csv&quot;))
+paths = sorted(Path("datasets/lesson11").glob("*.csv"))
 df = pd.concat([pd.read_csv(p) for p in paths], ignore_index=True)
-summary = df.groupby(&quot;category&quot;, as_index=False)[&quot;amount&quot;].sum()
-print(summary)</code></pre></div><p><a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">00 Colab</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_excel_report_automation.ipynb">01 Excel Colab</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_excel_report.py">Excel skripts</a>. Sagaidāms: 9 rindas, 70 EUR.</p><div class="exercise l11-lab" id="report"><h3>Atskaite no izvēlētajiem mēnešiem</h3><label for="months">Mēneši</label><select id="months"><option value="1">Janvāris</option><option value="2">Janvāris + februāris</option><option value="3">Visi trīs</option></select><pre class="output" id="report-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><div class="exercise l11-quiz" data-answer="1" data-explanation="concat savieno rindas."><strong>Kura funkcija apvieno tabulas?</strong><label class="checkline"><input type="radio" name="l11q2" value="0"> groupby</label><label class="checkline"><input type="radio" name="l11q2" value="1"> concat</label><label class="checkline"><input type="radio" name="l11q2" value="2"> glob</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-excel"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="cli"><h2>4. Komandrindas argumenti</h2><p>Ar argumentiem viena programma apstrādā dažādas mapes. argparse izveido --help un pārbauda argumentu veidus. Dry-run parāda rezultātu, neko nerakstot.</p><div class="code-box"><div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-cli">Kopēt</button></div><pre><code id="c-cli">python lessons/11_automation_flask/05_automated_report.py --dry-run
-python lessons/11_automation_flask/05_automated_report.py --output output/lesson11/report.csv</code></pre></div><div class="exercise l11-lab" id="cli-builder"><h3>Izveido komandu</h3><label for="cli-out">Rezultāta fails</label><select id="cli-out"><option value="report.csv">report.csv</option><option value="monthly.csv">monthly.csv</option></select><label><input type="checkbox" id="dry" checked> --dry-run</label><pre class="output" id="cli-builder-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><div class="exercise l11-quiz" data-answer="2" data-explanation="Dry-run aprēķina, bet nemaina failus."><strong>Ko dara --dry-run?</strong><label class="checkline"><input type="radio" name="l11q3" value="0"> Dzēš avotu</label><label class="checkline"><input type="radio" name="l11q3" value="1"> Izveido datubāzi</label><label class="checkline"><input type="radio" name="l11q3" value="2"> Pārbauda bez rakstīšanas</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-cli"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="schedule"><h2>5. Uzdevumu plānošana un uzticamība</h2><p>Plānotājs palaiž jau strādājošu skriptu noteiktā laikā. Vispirms pārbaudi komandu manuāli. Norādi absolūto Python un skripta ceļu, darba mapi, žurnālu un kļūdas kodu. Neizmanto nezināmu avotu vai produkcijas datus.</p><div class="exercise l11-lab" id="scheduler"><h3>Nākamās izpildes piemēri</h3><label for="cadence">Grafiks</label><select id="cadence"><option value="daily">Katru dienu 08:00</option><option value="weekly">Pirmdien 08:00</option><option value="hourly">Katru stundu</option></select><pre class="output" id="scheduler-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><details><summary>Windows Task Scheduler / Linux cron / macOS launchd</summary><p>Task Scheduler: Create Basic Task → trigger → Start a program → absolūts .venv Python ceļš; argumentos skripts; Start in: repo sakne. Linux: crontab -e, piem. 0 8 * * * /abs/python /abs/report.py --dry-run. macOS: launchd ar ProgramArguments un StartCalendarInterval. Pārbaudi žurnālu un atļaujas; dators var būt izslēgts. Laiki ir sistēmas lokālie.</p></details><details><summary>Drošība un idempotence</summary><p>Atkārtota palaišana nedrīkst radīt dublikātus. Lieto atsevišķu output mapi, dry-run, rezerves kopiju un skaidru overwrite izvēli. logging ziņo par kļūdām; neatstāj paroles žurnālā.</p></details><div class="exercise l11-quiz" data-answer="0" data-explanation="Vispirms pārbaudi komandu."><strong>Kas jāpārbauda pirms grafika?</strong><label class="checkline"><input type="radio" name="l11q4" value="0"> Skripts darbojas manuāli</label><label class="checkline"><input type="radio" name="l11q4" value="1"> Jāatver interneta ports</label><label class="checkline"><input type="radio" name="l11q4" value="2"> Jāizdzēš avoti</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-schedule"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="client"><h2>6. No klienta līdz serverim</h2><p>8. nodarbībā nolasījām HTML, 9. patērējām API; tagad Python pats veido atbildi. Pārlūks nosūta HTTP pieprasījumu. Serveris izvēlas funkciju, nolasa datus un atgriež statusu, galvenes un saturu.</p><div class="l11-flow" role="img" aria-label="Pārlūks → HTTP GET → Flask / Python → SQLite"><strong>Pārlūks</strong><span aria-hidden="true">→</span><strong>HTTP GET</strong><span aria-hidden="true">→</span><strong>Flask / Python</strong><span aria-hidden="true">→</span><strong>SQLite</strong></div><p><code>127.0.0.1:5000</code> ir tavs dators un lokāls ports. GitHub Pages ir statiska vietne; Flask tajā nedarbojas kā serveris.</p><div class="exercise l11-quiz" data-answer="1" data-explanation="Flask ir servera Python ietvars."><strong>Kur darbojas Flask?</strong><label class="checkline"><input type="radio" name="l11q5" value="0"> Pārlūka HTML</label><label class="checkline"><input type="radio" name="l11q5" value="1"> Python procesā</label><label class="checkline"><input type="radio" name="l11q5" value="2"> SQLite failā</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-client"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="hello"><h2>7. Pirmā Flask lietotne</h2><p>Atver repo sakni un izvēlies to pašu virtuālo vidi, kuru lieto VS Code. Instalē Flask ar python -m pip install flask.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-hello">Kopēt</button></div><pre><code id="c-hello">from flask import Flask
+summary = df.groupby("category", as_index=False)["amount"].sum()
+print(summary)</code></pre></div>
+<p><strong>Kā rodas Excel fails?</strong> Pilnajā skriptā katrai rindai pievienojam avota faila nosaukumu un pārbaudām datus. Šajā fragmentā <code>output</code> ir ceļš uz jauno darbgrāmatu. Rakstīšanai izmantojam <code>openpyxl</code>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Fragments · 03_excel_report.py</span><button type="button" data-copy="c-writer">Kopēt</button></div>
+<pre><code id="c-writer">with pd.ExcelWriter(output, engine=&quot;openpyxl&quot;) as writer:
+    df.to_excel(writer, sheet_name=&quot;Dati&quot;, index=False)
+    summary.to_excel(writer, sheet_name=&quot;Kopsavilkums&quot;, index=False)</code></pre></div>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-xlsx">Kopēt</button></div>
+<pre><code id="c-xlsx">python lessons/11_automation_flask/03_excel_report.py</code></pre></div>
+<p>Atver <code>output/lesson11/report.xlsx</code>. Ja fails jau pastāv, pirms atkārtotas palaišanas pārdēvē iepriekšējo atskaiti.</p>
+<p><a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/00_automation_quickstart.ipynb">00 Colab</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/01_excel_report_automation.ipynb">01 Excel Colab</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_excel_report.py">Excel skripts</a>. Sagaidāms: 9 rindas, 70 EUR.</p>
+<div class="exercise l11-lab" id="report">
+<h3>Atskaite no izvēlētajiem mēnešiem</h3>
+<label for="months">Mēneši</label><select id="months"><option value="1">Janvāris</option><option value="2">Janvāris + februāris</option><option value="3">Visi trīs</option></select>
+<pre class="output" id="report-out" role="status" aria-live="polite"></pre>
+<p class="muted">Simulācija ar mācību datiem. Tā nemaina failus tavā datorā.</p></div>
+<details class="l11-more" id="bonus-office"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 5 min</span><span>Kāpēc atskaitei vajag divas Excel lapas?</span></summary>
+<p>Lapā “Dati” atlasi rindas ar <code>books</code> un salīdzini tās ar vienu rindu lapā “Kopsavilkums”. Sākotnējās rindas palīdz atrast kļūdu arī tad, ja kolēģim nosūti tikai kopsavilkumu. Ar <code>openpyxl</code> vari formatēt šūnas un saglabāt formulas. Formulas aprēķina pati izklājlapu programma.</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Trīs rindas dod 30 EUR. Pārējās kategorijas ir <code>food</code> 30 EUR un <code>transport</code> 10 EUR.</p></details>
+<p>Tālākai izpētei · Excel formatēšana · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_office_automation_bonus.ipynb">Colab 04</a> · <a href="https://openpyxl.readthedocs.io/en/stable/tutorial.html">Darbs ar šūnām</a>. Word un PowerPoint dokumentiem var izmantot python-docx un python-pptx.</p></details>
+<p>Kā izvēlēties citu rezultāta failu, katru reizi nelabojot Python kodu?</p>
+<div class="exercise l11-quiz" data-answer="1" data-explanation="concat savieno rindas."><strong>Kā apvienot visu trīs mēnešu rindas vienā tabulā?</strong>
+<label class="checkline"><input type="radio" name="l11q2" value="0"> groupby</label>
+<label class="checkline"><input type="radio" name="l11q2" value="1"> concat</label>
+<label class="checkline"><input type="radio" name="l11q2" value="2"> glob</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-excel"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="cli">
+<h2>4. Komandrindas argumenti</h2>
+<p>Komandrindas argumenti ir vērtības, ko nodod programmai palaišanas brīdī. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_argparse_demo.py">Sveiciena piemērā</a> maini <code>--count</code>. Tad apskati, kādas izvēles piedāvā atskaites skripts. <code>argparse</code> izveido palīdzības tekstu un pārbauda argumentus.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-args">Kopēt</button></div>
+<pre><code id="c-args">python lessons/11_automation_flask/04_argparse_demo.py --name Anna --count 2
+python lessons/11_automation_flask/05_automated_report.py --help</code></pre></div>
+<p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/05_automated_report.py">05. piemērs</a> izmanto standarta bibliotēku un saglabā <strong>CSV</strong>. Pirmā komanda pārbauda datus un aprēķina summu bez rakstīšanas. Otro izpildi tikai tad, kad vēlies failu.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-cli">Kopēt</button></div>
+<pre><code id="c-cli">python lessons/11_automation_flask/05_automated_report.py --dry-run
+python lessons/11_automation_flask/05_automated_report.py --output output/lesson11/report.csv</code></pre></div>
+<p>Izvēlies nosaukumu, noņem atzīmi un salīdzini abas komandas. Kas notiks, ja pēc nedēļas komandu izpildīsi vēlreiz?</p>
+<div class="exercise l11-lab" id="cli-builder">
+<h3>Izveido komandu</h3>
+<label for="cli-out">Rezultāta fails</label><select id="cli-out"><option value="report.csv">report.csv</option><option value="monthly.csv">monthly.csv</option></select>
+<label><input type="checkbox" id="dry" checked> --dry-run</label>
+<pre class="output" id="cli-builder-out" role="status" aria-live="polite"></pre>
+<p class="muted">Simulācija ar mācību datiem. Tā nemaina failus tavā datorā.</p></div>
+<div class="exercise l11-quiz" data-answer="2" data-explanation="Dry-run aprēķina, bet nemaina failus."><strong>Ko dara --dry-run?</strong>
+<label class="checkline"><input type="radio" name="l11q3" value="0"> Dzēš avotu</label>
+<label class="checkline"><input type="radio" name="l11q3" value="1"> Izveido datubāzi</label>
+<label class="checkline"><input type="radio" name="l11q3" value="2"> Pārbauda bez rakstīšanas</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-cli"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="schedule">
+<h2>5. Uzdevumu plānošana un uzticamība</h2>
+<p>Plānotājs noteiktā laikā palaiž jau pārbaudītu komandu. Vispirms izpildi to pats. Skripts ar <code>logging</code> paziņo rezultātu terminālī. Veiksmes gadījumā tas atgriež izejas kodu 0, bet datu vai faila kļūdas gadījumā — 1. Plānotājā norādi pilnus ceļus, darba mapi un vietu žurnālam.</p>
+<div class="exercise l11-lab" id="scheduler">
+<h3>Nākamās izpildes piemēri</h3>
+<label for="cadence">Grafiks</label><select id="cadence"><option value="daily">Katru dienu 08:00</option><option value="weekly">Pirmdien 08:00</option><option value="hourly">Katru stundu</option></select>
+<pre class="output" id="scheduler-out" role="status" aria-live="polite"></pre>
+<p class="muted">Simulācija ar mācību datiem. Tā nemaina failus tavā datorā.</p></div>
+<details><summary>Windows Task Scheduler / Linux cron / macOS launchd</summary>
+<p>Task Scheduler: Create Basic Task → trigger → Start a program → absolūts .venv Python ceļš; argumentos skripts; Start in: repo sakne. Linux: crontab -e, piem. 0 8 * * * /abs/python /abs/report.py --dry-run. macOS: launchd ar ProgramArguments un StartCalendarInterval. Pārbaudi žurnālu un atļaujas; dators var būt izslēgts. Laiki ir sistēmas lokālie.</p></details>
+<details class="l11-more" id="repeat"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 6 min</span><span>Kas notiek, ja skriptu palaiž divreiz?</span></summary>
+<p>Pārbaudi <code>--dry-run</code>, pēc tam izveido <code>report.csv</code>. Atkārto rakstīšanu ar tādu pašu nosaukumu. Salīdzini žurnāla ierakstus. Kā saglabāt abas atskaites?</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Skripts aizsargā esošo failu. Izvēlies citu <code>--output</code>. Parametru <code>--overwrite</code> lieto tikai tad, ja apzināti aizstāj veco rezultātu. Atkārtota apstrāde nedrīkst radīt dublikātus. Glabā rezerves kopiju un neraksti paroles žurnālā.</p></details>
+<p>Tālākai izpētei · <a href="https://docs.python.org/3/howto/argparse.html">Argumentu piemēri</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/report_tools.py">Funkcijas run_report un write_report</a></p></details>
+<h3>No grafika līdz pieprasījumam</h3>
+<p>Pulksten astoņos skripts sagatavoja failu un beidza darbu. Bet vienpadsmitos kolēģis vēlas pats izvēlēties, ko apskatīt. Kā programma varētu gaidīt viņa jautājumu?</p>
+<figure class="l11-figure">
+  <svg viewBox="0 0 800 293" role="img" aria-labelledby="l11-fig2-title l11-fig2-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="l11-fig2-title">Kas sāk darbu?</title>
+    <desc id="l11-fig2-desc">Atskaites skripts no palaišanas līdz beigām izpilda vienu darbu. Palaists Flask serveris gaida, apstrādā divus pieprasījumus un darbojas līdz apturēšanai.</desc>
+    <defs><marker id="l11-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0l10 5-10 5z" fill="#435e79"/></marker></defs>
+    <text class="label" x="20" y="24" text-anchor="start">Atskaites skripts</text>
+<path class="edge " d="M246 76H286" marker-end="url(#l11-arrow-2)"/>
+<path class="edge " d="M513 76H553" marker-end="url(#l11-arrow-2)"/>
+<rect class="input" x="20" y="44" width="226" height="64" rx="12"/>
+<text class="label" x="133.0" y="70.0" text-anchor="middle">Palaiž</text>
+<text class="small" x="133.0" y="92.0" text-anchor="middle">Cilvēks vai plānotājs</text>
+<rect class="work" x="287" y="44" width="226" height="64" rx="12"/>
+<text class="label" x="400.0" y="81.0" text-anchor="middle">Sagatavo atskaiti</text>
+<rect class="output" x="554" y="44" width="226" height="64" rx="12"/>
+<text class="label" x="667.0" y="81.0" text-anchor="middle">Beidz darbu</text>
+<text class="label" x="20" y="157" text-anchor="start">Flask serveris</text>
+<path class="edge " d="M160 211H175" marker-end="url(#l11-arrow-2)"/>
+<path class="edge " d="M315 211H330" marker-end="url(#l11-arrow-2)"/>
+<path class="edge " d="M470 211H485" marker-end="url(#l11-arrow-2)"/>
+<path class="edge " d="M625 211H640" marker-end="url(#l11-arrow-2)"/>
+<rect class="input" x="20" y="179" width="140" height="64" rx="12"/>
+<text class="label" x="90.0" y="205.0" text-anchor="middle">Palaiž</text>
+<text class="small" x="90.0" y="227.0" text-anchor="middle">Gaida</text>
+<rect class="work" x="175" y="179" width="140" height="64" rx="12"/>
+<text class="label" x="245.0" y="205.0" text-anchor="middle">1. pieprasījums</text>
+<text class="small" x="245.0" y="227.0" text-anchor="middle">1. atbilde</text>
+<rect class="work" x="330" y="179" width="140" height="64" rx="12"/>
+<text class="label" x="400.0" y="216.0" text-anchor="middle">Gaida</text>
+<rect class="work" x="485" y="179" width="140" height="64" rx="12"/>
+<text class="label" x="555.0" y="205.0" text-anchor="middle">2. pieprasījums</text>
+<text class="small" x="555.0" y="227.0" text-anchor="middle">2. atbilde</text>
+<rect class="output" x="640" y="179" width="140" height="64" rx="12"/>
+<text class="label" x="710.0" y="205.0" text-anchor="middle">Gaida</text>
+<text class="small" x="710.0" y="227.0" text-anchor="middle">Aptur ar Ctrl+C</text>
+<path class="edge " d="M20 276H780" marker-end="url(#l11-arrow-2)"/>
+<text class="small" x="400" y="265" text-anchor="middle">Laiks</text>
+  </svg>
+  <figcaption><strong>Kas sāk darbu?</strong> Atskaites komanda atbrīvo termināli pēc darba beigām. Serveris turpina gaidīt pieprasījumus, līdz to aptur.</figcaption>
+  <ol class="l11-figure-text">
+<li>Atskaite. Cilvēks vai plānotājs palaiž skriptu. Skripts sagatavo atskaiti un beidz darbu.</li>
+<li>Serveris. Palaid serveri, gaidi pieprasījumu, atbildi un atkal gaidi. Atkārto otram pieprasījumam. Ctrl+C aptur serveri.</li></ol>
+</figure>
+
+<div class="exercise l11-quiz" data-answer="0" data-explanation="Vispirms pārbaudi komandu."><strong>Kas jāpārbauda pirms grafika?</strong>
+<label class="checkline"><input type="radio" name="l11q4" value="0"> Skripts darbojas manuāli</label>
+<label class="checkline"><input type="radio" name="l11q4" value="1"> Jāatver interneta ports</label>
+<label class="checkline"><input type="radio" name="l11q4" value="2"> Jāizdzēš avoti</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-schedule"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="client">
+<h2>6. No klienta līdz serverim</h2>
+<p>8. nodarbībā ieguvām HTML, 9. nodarbībā ar <code>requests.get()</code> pieprasījām JSON. Toreiz rakstījām klientu. Tagad rakstīsim arī Python programmu, kas atbildēs uz šādiem pieprasījumiem.</p>
+<h3>Kur darbojas lietotne?</h3>
+<p>Klients lūdz resursu ar HTTP pieprasījumu. Tīmekļa serveris nodod pieprasījumu Flask. Flask ir Python ietvars, kas pēc adreses ceļa un HTTP metodes atrod atbilstošo funkciju. Tās rezultātu Flask pārvērš atbildē. Serveris nosūta klientam statusu, galvenes un saturu.</p>
+<figure class="l11-figure">
+  <svg viewBox="0 0 800 446" role="img" aria-labelledby="l11-fig3-title l11-fig3-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="l11-fig3-title">Kur darbojas katra daļa?</title>
+    <desc id="l11-fig3-desc">Klients pa HTTP sazinās ar lokālo serveri. Flask izvēlas Python funkciju. Panelī funkcija lasa SQLite datus un sagatavo HTML vai JSON atbildi.</desc>
+    <defs><marker id="l11-arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0l10 5-10 5z" fill="#435e79"/></marker></defs>
+    <path class="edge " d="M310 66H490" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M490 88H310" marker-end="url(#l11-arrow-3)"/>
+<text class="small" x="400" y="56" text-anchor="middle">HTTP pieprasījums</text>
+<text class="small" x="400" y="112" text-anchor="middle">HTTP atbilde</text>
+<path class="edge " d="M290 77H310"/>
+<path class="edge " d="M630 105V129" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M630 191V219" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M512 253H296" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M296 275H512" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M630 301V324H494V345" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M630 324H704V345" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M494 406V428H789V77H770" marker-end="url(#l11-arrow-3)"/>
+<path class="edge " d="M704 406V428"/>
+<rect class="input" x="20" y="49" width="290" height="56" rx="12"/>
+<text class="label" x="165.0" y="71.0" text-anchor="middle">Klients</text>
+<text class="small" x="165.0" y="93.0" text-anchor="middle">Pārlūks vai Python klients</text>
+<rect class="input" x="490" y="49" width="280" height="56" rx="12"/>
+<text class="label" x="630.0" y="82.0" text-anchor="middle">Lokālais tīmekļa serveris</text>
+<rect class="work" x="490" y="129" width="280" height="62" rx="12"/>
+<text class="label" x="630.0" y="154.0" text-anchor="middle">Flask</text>
+<text class="small" x="630.0" y="176.0" text-anchor="middle">Izvēlas maršruta funkciju</text>
+<rect class="work" x="490" y="219" width="280" height="82" rx="12"/>
+<text class="label" x="630.0" y="243.0" text-anchor="middle">Python funkcija</text>
+<text class="small" x="630.0" y="265.0" text-anchor="middle">Panelī atlasa uzdevumus</text>
+<text class="small" x="630.0" y="287.0" text-anchor="middle">index() vai api_tasks()</text>
+<rect class="data" x="20" y="232" width="276" height="66" rx="12"/>
+<text class="label" x="158.0" y="259.0" text-anchor="middle">SQLite · tasks.db</text>
+<text class="small" x="158.0" y="281.0" text-anchor="middle">Paneļa dati</text>
+<text class="code" x="392" y="243" text-anchor="middle">SELECT</text>
+<text class="small" x="392" y="296" text-anchor="middle">Rindas</text>
+<rect class="output" x="390" y="345" width="208" height="61" rx="12"/>
+<text class="label" x="494.0" y="369.5" text-anchor="middle">Jinja</text>
+<text class="small" x="494.0" y="391.5" text-anchor="middle">Izveido HTML</text>
+<rect class="output" x="628" y="345" width="152" height="61" rx="12"/>
+<text class="label" x="704.0" y="369.5" text-anchor="middle">Flask</text>
+<text class="small" x="704.0" y="391.5" text-anchor="middle">Izveido JSON</text>
+  </svg>
+  <figcaption><strong>Kur darbojas katra daļa?</strong> Klients un serveris var darboties vienā datorā. Katram pieprasījumam serveris nosūta vienu HTTP atbildi.</figcaption>
+  <ol class="l11-figure-text">
+<li>Pārlūks vai Python klients nosūta HTTP pieprasījumu lokālajam serverim. Flask izvēlas maršruta funkciju.</li>
+<li>Panelī Python ar SELECT atlasa rindas no SQLite datubāzes tasks.db.</li>
+<li>Lapas maršruts izmanto Jinja, lai izveidotu HTML. API maršruts izveido JSON. Serveris nosūta klientam statusu, galvenes un saturu.</li></ol>
+</figure>
+
+<p><strong>Pirmajā piemērā</strong> funkcija uzreiz atdos sveicienu. <strong>Gala piemērā</strong> funkcija vispirms nolasīs uzdevumus no SQLite. Pēc adreses klients saņems vai nu lapu cilvēkam (HTML), vai datus programmai (JSON). Pārlūks var atvērt abus.</p>
+<p>Adresē <code>http://127.0.0.1:5000/</code> skaitļi <code>127.0.0.1</code> apzīmē tavu datoru, <code>5000</code> ir ports, kurā serveris gaida pieprasījumus, un <code>/</code> ir sākumlapas ceļš. Arī skatoties Teams, šī adrese ved uz tavu datoru. GitHub Pages parāda kursa materiālus, bet nepalaiž Flask.</p>
+<details class="l11-more" id="http"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 5 min</span><span>Ko pārlūks patiesībā saņem?</span></summary>
+<p>Pēc lokālās palaišanas atver pārlūka izstrādātāja rīkus, izvēlies <strong>Network</strong> un atsvaidzini lapu. Atver dokumenta pieprasījumu. Sadaļā <strong>Headers</strong> atrodi metodi, statusu un <code>Content-Type</code>. Sadaļā <strong>Response</strong> apskati saturu. Atkārto ar paneļa API.</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Gan HTML, gan JSON var saņemt statusu 200. Atšķiras satura tips <code>text/html</code> vai <code>application/json</code>. CSS failam var būt savs pieprasījums.</p></details>
+<p>Tālākai izpētei · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">MDN · HTTP pieprasījuma un atbildes uzbūve</a></p></details>
+<div class="exercise l11-quiz" data-answer="1" data-explanation="Flask ir servera Python ietvars."><strong>Kur darbojas Flask?</strong>
+<label class="checkline"><input type="radio" name="l11q5" value="0"> Pārlūka HTML</label>
+<label class="checkline"><input type="radio" name="l11q5" value="1"> Python procesā</label>
+<label class="checkline"><input type="radio" name="l11q5" value="2"> SQLite failā</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-client"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="hello">
+<h2>7. Pirmā Flask lietotne</h2>
+<p>Atver projekta sakni un VS Code izvēlies to pašu Python vidi, kurā instalēsi Flask. Ja veido jaunu failu, nosauc to, piemēram, <code>mana_lapa.py</code>. Nosaukums <code>flask.py</code> traucētu importēt bibliotēku.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-install">Kopēt</button></div>
+<pre><code id="c-install">python -m pip install flask</code></pre></div>
+<div class="code-box">
+<div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-hello">Kopēt</button></div>
+<pre><code id="c-hello">from flask import Flask
 app = Flask(__name__)
 
-@app.route(&quot;/&quot;)
+@app.route("/")
 def index():
-    return &quot;&lt;h1&gt;Sveika, pasaule!&lt;/h1&gt;&quot;
+    return "&lt;h1&gt;Sveika, pasaule!&lt;/h1&gt;"
 
-if __name__ == &quot;__main__&quot;:
-    app.run(host=&quot;127.0.0.1&quot;, port=5000)
-</code></pre></div><div class="code-box"><div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-run">Kopēt</button></div><pre><code id="c-run">python lessons/11_automation_flask/06_hello_flask.py</code></pre></div><p>Atver <code>http://127.0.0.1:5000/</code>. Maini tekstu, apturi ar Ctrl+C un palaid no jauna. Ja ports aizņemts, apturi iepriekšējo serveri. Development serveri nepublicē internetā.</p><div class="exercise l11-quiz" data-answer="1" data-explanation="Dekorators reģistrē maršrutu."><strong>Ko nosaka @app.route('/')?</strong><label class="checkline"><input type="radio" name="l11q6" value="0"> Datubāzes tabulu</label><label class="checkline"><input type="radio" name="l11q6" value="1"> Maršrutu un tā funkciju</label><label class="checkline"><input type="radio" name="l11q6" value="2"> Excel kolonnu</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-hello"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="routes"><h2>8. Maršruti, URL parametri un HTTP statusi</h2><p>Ceļa parametrs ir URL daļa, query parametrs seko ?. 200 — veiksmīgi; 400 — nederīga ievade; 404 — nav maršruta/resursa; 405 — neatļauta metode.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-routes">Kopēt</button></div><pre><code id="c-routes">from flask import request
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000)
+</code></pre></div>
+<ol>
+<li><strong>Palaižot</strong> izteiksme <code>Flask(__name__)</code> izveido lietotni. Moduļa nosaukums palīdz Flask atrast resursus.</li>
+<li><strong>Reģistrējot</strong> dekorators <code>@app.route("/")</code> saista ceļu ar funkciju <code>index</code>. Funkcijas ķermenis vēl gaida.</li>
+<li><strong>Palaižot failu tieši</strong>, nosacījums ar <code>__main__</code> ļauj izpildīt <code>app.run()</code>. Terminālis paliek aizņemts, kamēr darbojas serveris.</li>
+<li><strong>Atverot lapu</strong>, Flask izsauc <code>index()</code>. Pārlūks saņem HTML un parāda virsrakstu.</li></ol>
+<div class="l11-run">
+<h3>Kā palaist un pārbaudīt</h3>
+<p>Avots · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/06_hello_flask.py">06_hello_flask.py</a>. Pirms servera maiņas apturi iepriekšējo ar <kbd>Ctrl+C</kbd>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-run">Kopēt</button></div>
+<pre><code id="c-run">python lessons/11_automation_flask/06_hello_flask.py</code></pre></div>
+<p>Atver <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener"><code>http://127.0.0.1:5000/</code></a>. Redzēsi “Sveika, pasaule!”. Atsvaidzini lapu un terminālī atrodi divus <code>GET /</code> ierakstus.</p></div>
+<p>Nomaini sveicienu, saglabā failu, apturi serveri ar <kbd>Ctrl+C</kbd>, palaid vēlreiz un atsvaidzini lapu. Izstrādes serveri izmanto tikai lokāli.</p>
+<details><summary>Lapa neatveras? Pārbaudi termināli, failu un portu</summary>
+<ul>
+<li><code>ModuleNotFoundError</code> — pārbaudi <code>python -m pip show flask</code> un VS Code izvēlēto vidi.</li>
+<li>Ja savienojums neizdodas, pārbaudi, vai serveris joprojām darbojas. Kopē adresi no termināļa.</li>
+<li><code>Address already in use</code> — apturi iepriekšējo serveri vai izmanto zemāk redzamo komandu ar portu 5001.</li>
+<li>404 — pārbaudi palaistā faila nosaukumu un ceļu aiz porta. 500 — izlasi kļūdu terminālī. Ja redzi <code>TemplateNotFound</code>, pārbaudi faila nosaukumu un mapi <code>templates</code> blakus lietotnei.</li></ul>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-port">Kopēt</button></div>
+<pre><code id="c-port">python -m flask --app lessons/11_automation_flask/06_hello_flask.py run --host 127.0.0.1 --port 5001</code></pre></div>
+<p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/instructor/lesson11_flask_cheatsheet.md">Flask špikeris</a> · Ja instalācija kavē darbu, izmanto <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">Colab 02</a> vai nākamo simulatoru.</p></details>
+<details class="l11-more" id="bonus-decorators"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 4 min</span><span>Kad darbojas dekorators, kad pati funkcija?</span></summary>
+<p>Python funkciju var nodot citai funkcijai. Dekorators reģistrē saistību starp ceļu un funkciju. Ievieto <code>print("Sākums")</code> pirms dekoratora un <code>print("Pieprasījums")</code> funkcijas iekšienē pirms <code>return</code>. Pēc pārstartēšanas atver sākumlapu divreiz.</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Šajā piemērā bez automātiskas pārlādes redzēsi vienu “Sākums” un divus “Pieprasījums”. <code>@app.get("/")</code> turpmākajos piemēros ir saīsinājums maršrutam ar GET metodi.</p></details>
+<p>Tālākai izpētei · <a href="https://flask.palletsprojects.com/en/stable/lifecycle/">Flask · sagatavošana un pieprasījumi</a></p></details>
+<p>Ja vienā programmā būs vairākas funkcijas, kā norādīsim, kuru izsaukt?</p>
+<div class="exercise l11-quiz" data-answer="1" data-explanation="Dekorators reģistrē maršrutu."><strong>Ko nosaka @app.route('/')?</strong>
+<label class="checkline"><input type="radio" name="l11q6" value="0"> Datubāzes tabulu</label>
+<label class="checkline"><input type="radio" name="l11q6" value="1"> Maršrutu un tā funkciju</label>
+<label class="checkline"><input type="radio" name="l11q6" value="2"> Excel kolonnu</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-hello"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="routes">
+<h2>8. Maršruti, URL parametri un HTTP statusi</h2>
+<p>Ceļā <code>/hello/Anna</code> daļa <code>Anna</code> kļūst par funkcijas argumentu. Adresē <code>/search?q=Rīga</code> ceļš ir <code>/search</code>. Aiz jautājuma zīmes sākas vaicājums. Tā vērtību nolasa no <code>request.args</code>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>07. piemērs · līdz servera palaišanai</span><button type="button" data-copy="c-routes">Kopēt</button></div>
+<pre><code id="c-routes">from flask import Flask, request
 from markupsafe import escape
+app = Flask(__name__)
+
+@app.get(&quot;/&quot;)
+def index():
+    return &quot;&lt;h1&gt;Flask maršruti&lt;/h1&gt;&quot;
 
 @app.get(&quot;/hello/&lt;name&gt;&quot;)
 def hello(name):
-    return f&quot;Sveiks, {escape(name)}!&quot;
+    return f&quot;&lt;h1&gt;Sveiks, {escape(name)}!&lt;/h1&gt;&quot;
 
 @app.get(&quot;/search&quot;)
 def search():
-    return {&quot;q&quot;: request.args.get(&quot;q&quot;, &quot;&quot;)}</code></pre></div><div class="exercise l11-lab" id="route"><h3>Maršruta simulators</h3><label for="url">GET URL</label><select id="url"><option value="/">/</option><option value="/hello/Anna">/hello/Anna</option><option value="/api/tasks">/api/tasks</option><option value="/api/tasks?completed=0">/api/tasks?completed=0</option><option value="/api/tasks?completed=abc">/api/tasks?completed=abc</option><option value="/missing">/missing</option></select><pre class="output" id="route-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><div class="exercise l11-quiz" data-answer="2" data-explanation="404 Not Found."><strong>Kāds statuss neesošam maršrutam?</strong><label class="checkline"><input type="radio" name="l11q7" value="0"> 200</label><label class="checkline"><input type="radio" name="l11q7" value="1"> 400</label><label class="checkline"><input type="radio" name="l11q7" value="2"> 404</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-routes"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="jinja"><h2>9. HTML veidnes un Jinja</h2><p>Python sagatavo datus, Jinja veidne tos attēlo. templates/ mape atrodas blakus lietotnei. {{ name }} ievieto vērtību; {% for %} cikls atkārto HTML. HTML veidnēs Jinja pēc noklusējuma aizsargā speciālās rakstzīmes (autoescape).</p><div class="code-box"><div class="code-toolbar"><span>Jinja / HTML</span><button type="button" data-copy="c-template">Kopēt</button></div><pre><code id="c-template">&lt;ul&gt;
+    return {&quot;q&quot;: request.args.get(&quot;q&quot;, &quot;&quot;)}</code></pre></div>
+<p><code>escape</code> ļauj parādīt vārdu kā tekstu arī tad, ja tajā ir HTML īpašās rakstzīmes. Ja nav parametra <code>q</code>, meklēšanas funkcija atgriež tukšu virkni laukā <code>q</code>.</p>
+<div class="l11-run">
+<h3>Kā palaist un pārbaudīt</h3>
+<p>Avots · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/07_flask_routes.py">07_flask_routes.py</a>. Pirms servera maiņas apturi iepriekšējo ar <kbd>Ctrl+C</kbd>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-run-routes">Kopēt</button></div>
+<pre><code id="c-run-routes">python lessons/11_automation_flask/07_flask_routes.py</code></pre></div>
+<p>Atver <a href="http://127.0.0.1:5000/hello/Anna" target="_blank" rel="noopener"><code>http://127.0.0.1:5000/hello/Anna</code></a>. Sagaidi “Sveiks, Anna!”. Pēc tam izmēģini <code>/search?q=Rīga</code> un <code>/missing</code>.</p></div>
+<p>Vispirms izmēģini 07. piemēru. Pēc tam salīdzini ar uzdevumu paneli no 11. sadaļas. Ko katrā adresē nozīmē cipars 1?</p>
+<figure class="l11-figure">
+  <svg viewBox="0 0 800 423" role="img" aria-labelledby="l11-fig5-title l11-fig5-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="l11-fig5-title">No adreses līdz funkcijai.</title>
+    <desc id="l11-fig5-desc">Abiem pieprasījumiem metode ir GET. Pirmajā vieninieks ir daļa no ceļa un kļūst par veselu skaitli. Otrajā tas atrodas vaicājuma parametrā un sākumā ir virkne.</desc>
+    <defs><marker id="l11-arrow-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0l10 5-10 5z" fill="#435e79"/></marker></defs>
+    <path class="edge " d="M315 66V96" marker-end="url(#l11-arrow-5)"/>
+<path class="edge " d="M423 235V265" marker-end="url(#l11-arrow-5)"/>
+<path class="edge " d="M628 235V265" marker-end="url(#l11-arrow-5)"/>
+<rect class="input" x="20" y="16" width="116" height="50" rx="12"/>
+<text class="code" x="78.0" y="46.0" text-anchor="middle">GET</text>
+<rect class="work" x="152" y="16" width="326" height="50" rx="12"/>
+<text class="code" x="315.0" y="46.0" text-anchor="middle">/api/tasks/1</text>
+<rect class="data" x="152" y="96" width="326" height="66" rx="12"/>
+<text class="label" x="315.0" y="123.0" text-anchor="middle">Ceļa parametrs</text>
+<text class="small" x="315.0" y="145.0" text-anchor="middle">task_id = 1 (vesels skaitlis)</text>
+<rect class="output" x="510" y="96" width="270" height="66" rx="12"/>
+<text class="label" x="645.0" y="134.0" text-anchor="middle">Viens uzdevums</text>
+<path class="edge " d="M478 129H510" marker-end="url(#l11-arrow-5)"/>
+<rect class="input" x="20" y="185" width="116" height="50" rx="12"/>
+<text class="code" x="78.0" y="215.0" text-anchor="middle">GET</text>
+<rect class="work" x="152" y="185" width="340" height="50" rx="12"/>
+<text class="code" x="322.0" y="215.0" text-anchor="middle">/api/tasks</text>
+<rect class="data" x="507" y="185" width="273" height="50" rx="12"/>
+<text class="code" x="643.5" y="215.0" text-anchor="middle">?completed=1</text>
+<rect class="work" x="152" y="265" width="340" height="66" rx="12"/>
+<text class="label" x="322.0" y="292.0" text-anchor="middle">Ceļš</text>
+<text class="small" x="322.0" y="314.0" text-anchor="middle">Flask izvēlas api_tasks()</text>
+<rect class="data" x="507" y="265" width="273" height="66" rx="12"/>
+<text class="label" x="643.5" y="292.0" text-anchor="middle">Vaicājuma parametrs</text>
+<text class="small" x="643.5" y="314.0" text-anchor="middle">Virkne “1” → skaitlis 1</text>
+<path class="edge " d="M643 331V352" marker-end="url(#l11-arrow-5)"/>
+<rect class="output" x="507" y="352" width="273" height="53" rx="12"/>
+<text class="label" x="643.5" y="383.5" text-anchor="middle">Pabeigto uzdevumu saraksts</text>
+  </svg>
+  <figcaption><strong>No adreses līdz funkcijai.</strong> HTTP metode ir norādīta blakus adresei. Jautājuma zīme sāk vaicājuma daļu.</figcaption>
+  <ol class="l11-figure-text">
+<li>GET /api/tasks/1. Maršruts /api/tasks/&lt;int:task_id&gt; nodod funkcijai skaitli task_id=1 un atlasa vienu uzdevumu.</li>
+<li>GET /api/tasks?completed=1. Maršruts ir /api/tasks. request.args.get(&quot;completed&quot;) dod virkni &quot;1&quot;, ko Python pirms atlases pārvērš par skaitli. Atlase atgriež pabeigtos uzdevumus.</li></ol>
+</figure>
+
+<div class="exercise l11-lab" id="route">
+  <h3>Maršruta simulators</h3>
+  <p>Pirms izvēles paredzi, kura funkcija saņems <code>Anna</code> no ceļa un kura nolasīs <code>Rīga</code> no vaicājuma parametra. Katra grupa atbilst atsevišķai Flask lietotnei. Atbildes šeit attēlo JavaScript.</p>
+  <label for="url">Piemēra pieprasījums</label>
+  <select id="url">
+    <optgroup label="06_hello_flask.py">
+      <option value="hello-home">GET /</option>
+    </optgroup>
+    <optgroup label="07_flask_routes.py">
+      <option value="routes-home">GET /</option>
+      <option value="hello-name">GET /hello/Anna</option>
+      <option value="search">GET /search?q=Rīga</option>
+      <option value="search-empty">GET /search</option>
+      <option value="missing">GET /missing</option>
+    </optgroup>
+    <optgroup label="08_flask_json_api.py">
+      <option value="api-list">GET /api/tasks</option>
+      <option value="api-one">GET /api/tasks/1</option>
+      <option value="api-missing">GET /api/tasks/99</option>
+    </optgroup>
+    <optgroup label="task_dashboard/app.py">
+      <option value="dash-list">GET /api/tasks</option>
+      <option value="dash-active">GET /api/tasks?completed=0</option>
+      <option value="dash-done">GET /api/tasks?completed=1</option>
+      <option value="dash-invalid">GET /api/tasks?completed=abc</option>
+      <option value="dash-missing">GET /api/tasks/99</option>
+      <option value="dash-post">POST /api/tasks</option>
+    </optgroup>
+  </select>
+  <pre class="output" id="route-out" tabindex="0">06_hello_flask.py
+GET /
+Ceļš: /
+Parametri: nav
+Funkcija: index()
+HTTP 200 OK
+Content-Type: text/html; charset=utf-8
+
+&lt;h1&gt;Sveika, pasaule!&lt;/h1&gt;</pre>
+  <p id="route-status" role="status"></p>
+</div>
+
+<details class="l11-more" id="statuses"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 5 min</span><span>Kāpēc serveris atbild ar 400, 404 vai 405?</span></summary>
+<p>Izvēlies simulatorā paneļa <code>completed=abc</code>, <code>/api/tasks/99</code> un <code>POST /api/tasks</code>. Kur jālabo vērtība, kur jāatrod cits ieraksts un kur jāmaina metode?</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>400 nozīmē nederīgu filtru. 404 saņemam gan par neesošu ierakstu, gan nezināmu ceļu. 405 nozīmē, ka ceļš pastāv, bet metode nav atļauta. Pārlūka adreses josla nosūta GET. POST šeit pārbauda simulators vai testa klients.</p></details>
+<p>Tālākai izpētei · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/test_app.py">Pārbaudes test_errors un test_json_and_filter</a></p></details>
+<p>Vienu sveicienu var ierakstīt funkcijā. Kā ērti uzrakstīt veselu lapu ar mainīga garuma sarakstu?</p>
+<div class="exercise l11-quiz" data-answer="2" data-explanation="404 Not Found."><strong>Ko atbildēs 07. piemērs uz GET /missing?</strong>
+<label class="checkline"><input type="radio" name="l11q7" value="0"> 200</label>
+<label class="checkline"><input type="radio" name="l11q7" value="1"> 400</label>
+<label class="checkline"><input type="radio" name="l11q7" value="2"> 404</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-routes"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="jinja">
+<h2>9. HTML veidnes un Jinja</h2>
+<p>Python sagatavo sarakstu, bet Jinja pēc veidnes izveido HTML. Šoreiz vispirms izmantojam 09. piemēru, jo vēlamies parādīt lapu cilvēkam. Pēc tam pievērsīsimies 08. piemēram ar JSON.</p>
+<h3>1. Nodod datus veidnei</h3>
+<div class="code-box">
+<div class="code-toolbar"><span>09. piemērs · līdz servera palaišanai</span><button type="button" data-copy="c-render">Kopēt</button></div>
+<pre><code id="c-render">from flask import Flask, render_template
+app = Flask(__name__)
+
+@app.get(&quot;/&quot;)
+def index():
+    return render_template(&quot;hello.html&quot;, names=[&quot;Anna&quot;, &quot;Jānis&quot;, &quot;Līga&quot;])</code></pre></div>
+<p>Parametra nosaukums <code>names</code> būs pieejams arī veidnē. Flask meklē <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/templates/hello.html">templates/hello.html</a> blakus Python failam.</p>
+<h3>2. Atkārto vienu saraksta elementu katram vārdam</h3>
+<div class="code-box">
+<div class="code-toolbar"><span>Jinja / HTML</span><button type="button" data-copy="c-template">Kopēt</button></div>
+<pre><code id="c-template">&lt;ul&gt;
 {% for name in names %}
   &lt;li&gt;Sveiks, {{ name }}!&lt;/li&gt;
 {% endfor %}
-&lt;/ul&gt;</code></pre></div><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-render">Kopēt</button></div><pre><code id="c-render">return render_template(&quot;hello.html&quot;, names=[&quot;Anna&quot;, &quot;Jānis&quot;])</code></pre></div><div class="exercise l11-lab" id="jinja-lab"><h3>Veidnes attēlojums</h3><label for="names">Vārdi, atdalīti ar komatu</label><input id="names" value="Anna, Jānis" maxlength="100"><ul id="preview"></ul><pre class="output" id="jinja-lab-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><div class="exercise l11-quiz" data-answer="0" data-explanation="Flask meklē templates mapē."><strong>Kur glabāt HTML veidni?</strong><label class="checkline"><input type="radio" name="l11q8" value="0"> templates/</label><label class="checkline"><input type="radio" name="l11q8" value="1"> Python instalācijas mapē</label><label class="checkline"><input type="radio" name="l11q8" value="2"> CSV failā</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-jinja"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="api"><h2>10. Izveido savu JSON API</h2><p>Flask automātiski serializē atgrieztu dict vai list JSON formātā. Tas ir pretējs virziens 9. nodarbības requests.get un response.json.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-api">Kopēt</button></div><pre><code id="c-api">@app.get(&quot;/api/tasks&quot;)
+&lt;/ul&gt;</code></pre></div>
+<p><code>{% for %}</code> sāk ciklu, <code>{{ name }}</code> ievieto pašreizējo vārdu un <code>{% endfor %}</code> beidz ciklu.</p>
+<div class="l11-run">
+<h3>Kā palaist un pārbaudīt</h3>
+<p>Avots · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/09_flask_templates.py">09_flask_templates.py</a>. Pirms servera maiņas apturi iepriekšējo ar <kbd>Ctrl+C</kbd>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-run-jinja">Kopēt</button></div>
+<pre><code id="c-run-jinja">python lessons/11_automation_flask/09_flask_templates.py</code></pre></div>
+<p>Atver <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener"><code>http://127.0.0.1:5000/</code></a>. Zem “Sveicieni!” būs trīs saraksta elementi.</p></div>
+<p>Pievieno ceturto vārdu. Kurā vietā mainās HTML? Simulācijā sarakstu veido JavaScript, lokālajā piemērā darbu dara Jinja serverī.</p>
+<div class="exercise l11-lab" id="jinja-lab">
+<h3>Veidnes attēlojums</h3>
+<label for="names">Vārdi, atdalīti ar komatu</label><input id="names" value="Anna, Jānis, Līga" maxlength="100">
+<ul id="preview"></ul>
+<pre class="output" id="jinja-lab-out" role="status" aria-live="polite"></pre>
+<p class="muted">Simulācija ar mācību datiem. Tā nemaina failus tavā datorā.</p></div>
+<details class="l11-more" id="template-source"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 5 min</span><span>Vai pārlūks redz Jinja kodu?</span></summary>
+<p>Lokālajā Python sarakstā pievieno vārdu <code>"Anna &amp; Jānis"</code>. Pārstartē serveri un apskati lapas pirmkodu. Meklē simbolu <code>&amp;</code> un cikla sākumu.</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Flask HTML veidnēs Jinja pēc noklusējuma kodē īpašās rakstzīmes. Pirmkodā redzēsi <code>&amp;amp;</code>, lapā — <code>&amp;</code>. Cikls jau ir izpildīts serverī.</p></details>
+<p>Tālākai izpētei · <a href="https://flask.palletsprojects.com/en/stable/tutorial/templates/">Flask veidnes</a> · <a href="https://jinja.palletsprojects.com/en/stable/templates/#for">Jinja cikli</a></p></details>
+<div class="exercise l11-quiz" data-answer="0" data-explanation="Flask meklē templates mapē."><strong>Kur glabāt HTML veidni?</strong>
+<label class="checkline"><input type="radio" name="l11q8" value="0"> templates/</label>
+<label class="checkline"><input type="radio" name="l11q8" value="1"> Python instalācijas mapē</label>
+<label class="checkline"><input type="radio" name="l11q8" value="2"> CSV failā</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-jinja"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="api">
+<h2>10. Izveido savu JSON API</h2>
+<p>Kā atdot datus Excel atskaites skriptam vai citai programmai? 9. nodarbībā klients saņēma JSON. Tagad paši izveidosim API. Kad Flask maršruta funkcija atgriež sarakstu vai vārdnīcu, Flask to pārveido JSON atbildē.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>08. piemērs · saraksta maršruts</span><button type="button" data-copy="c-api">Kopēt</button></div>
+<pre><code id="c-api">from flask import Flask, abort
+app = Flask(__name__)
+TASKS = [{&quot;id&quot;: 1, &quot;title&quot;: &quot;CSV&quot;, &quot;completed&quot;: False},
+         {&quot;id&quot;: 2, &quot;title&quot;: &quot;JSON&quot;, &quot;completed&quot;: True}]
+
+@app.get(&quot;/api/tasks&quot;)
 def tasks():
-    return [{&quot;id&quot;: 1, &quot;completed&quot;: False}]</code></pre></div><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-request">Kopēt</button></div><pre><code id="c-request">import requests
-response = requests.get(&quot;http://127.0.0.1:5000/api/tasks&quot;, timeout=5)
+    return TASKS</code></pre></div>
+<div class="l11-run">
+<h3>Kā palaist un pārbaudīt</h3>
+<p>Avots · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/08_flask_json_api.py">08_flask_json_api.py</a>. Pirms servera maiņas apturi iepriekšējo ar <kbd>Ctrl+C</kbd>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-run-api">Kopēt</button></div>
+<pre><code id="c-run-api">python lessons/11_automation_flask/08_flask_json_api.py</code></pre></div>
+<p>Atver <a href="http://127.0.0.1:5000/api/tasks" target="_blank" rel="noopener"><code>http://127.0.0.1:5000/api/tasks</code></a>. Saņemsi divus ierakstus. Pilnā faila otrs maršruts <code>/api/tasks/1</code> dod vienu objektu. Adrese <code>/</code> šajā programmā dod 404.</p></div>
+<h3>Klients otrā terminālī</h3>
+<p>Atstāj serveri darbojamies. Tajā pašā Python vidē vajadzības gadījumā izpildi <code>python -m pip install requests</code>. Saglabā šo klienta kodu citā failā un palaid to. Kāds būs <code>response.json()</code> rezultāta tips?</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-request">Kopēt</button></div>
+<pre><code id="c-request">import requests
+response = requests.get("http://127.0.0.1:5000/api/tasks", timeout=5)
 response.raise_for_status()
-print(response.json())</code></pre></div><p>requests jāinstalē atsevišķi, ja nav pieejams. <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">Flask test client Colab</a> darbojas bez servera porta.</p><div class="exercise l11-quiz" data-answer="1" data-explanation="Flask serializē dict kā JSON."><strong>Kādu formātu klients saņem no dict?</strong><label class="checkline"><input type="radio" name="l11q9" value="0"> SQLite</label><label class="checkline"><input type="radio" name="l11q9" value="1"> JSON</label><label class="checkline"><input type="radio" name="l11q9" value="2"> Python source</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-api"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="sqlite"><h2>11. Flask un SQLite</h2><p>10. nodarbībā izveidojām tasks tabulu. Šodien atsevišķā datubāzē ielādējam tos pašus piecus mācību uzdevumus. Flask nolasa, Jinja attēlo, JSON API atgriež tos pašus ierakstus. Filtram izmanto parametrizētu SQL.</p><div class="l11-flow" role="img" aria-label="SQLite → Python list / dict → Flask → HTML vai JSON"><strong>SQLite</strong><span aria-hidden="true">→</span><strong>Python list / dict</strong><span aria-hidden="true">→</span><strong>Flask</strong><span aria-hidden="true">→</span><strong>HTML vai JSON</strong></div><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-sql">Kopēt</button></div><pre><code id="c-sql">db.execute(&quot;SELECT * FROM tasks WHERE completed=?&quot;, (completed,))</code></pre></div><div class="code-box"><div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-dashboard">Kopēt</button></div><pre><code id="c-dashboard">python lessons/11_automation_flask/task_dashboard/app.py</code></pre></div><div class="exercise l11-lab" id="dashboard"><h3>Uzdevumu panelis — 5 kopā, 3 pabeigti</h3><label for="task-filter">Filtrs</label><select id="task-filter"><option value="all">Visi</option><option value="0">Aktīvie</option><option value="1">Pabeigtie</option></select><ul id="task-list"></ul><pre class="output" id="dashboard-out" role="status" aria-live="polite"></pre><p class="muted">Simulācija ar mācību datiem; Python serveris vai failu sistēma netiek izmantota.</p></div><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/app.py">Lietotne</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/database.py">Datu slānis</a>. Datubāze glabājas output/lesson11/tasks.db. Sākumā tikai lasām.</p><div class="exercise l11-quiz" data-answer="0" data-explanation="Parametri pasargā vaicājuma struktūru."><strong>Kāpēc SQL izmanto ? parametru?</strong><label class="checkline"><input type="radio" name="l11q10" value="0"> Lai atdalītu ievadi no SQL sintakses</label><label class="checkline"><input type="radio" name="l11q10" value="1"> Lai izdzēstu tabulu</label><label class="checkline"><input type="radio" name="l11q10" value="2"> Lai palaistu Flask</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-sqlite"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="practice"><h2>12. Patstāvīgais darbs un noslēguma projekts</h2><p>Izvēlies A (atskaite) vai B (Flask). A: 3 CSV, viena grupēšana, rezultāts ārpus ievades mapes. B: divi maršruti, HTML un JSON no vieniem datiem. Pārbaudi vienu kļūdas gadījumu.</p><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/11_automation_flask/README.md">Uzdevumi un kontrolrezultāti</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_lesson11_independent_practice.ipynb">Patstāvīgais notebook</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/README.md">Noslēguma projekts</a>.</p><details><summary>Pašpārbaude un paraugi</summary><p>A: 9 rindas, 70 EUR; <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/05_automated_report.py">atskaites skripts</a>. B: <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/app.py">dashboard</a> atgriež 5 uzdevumus; aktīvie ID 1, 4. Vispirms mēģini pats.</p></details><p>Mini-projektam Flask nav obligāts. Parādi ievadi, rezultātu, palaišanas komandu un kļūdas pārbaudi.</p><div class="exercise l11-quiz" data-answer="1" data-explanation="Strādājoša CLI programma arī ir derīga."><strong>Vai noslēguma projektam obligāti vajag Flask?</strong><label class="checkline"><input type="radio" name="l11q11" value="0"> Jā</label><label class="checkline"><input type="radio" name="l11q11" value="1"> Nē</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson11-practice"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section><section id="bonus"><h2>Papildtēmas — pēc izvēles</h2><p>Neietilpst obligātajā progresā. Plānošana un drošība arī 5. sadaļā.</p><details id="bonus-office"><summary>Python un MS Office</summary><p>Pandas apstrādā tabulas; openpyxl ļauj formatēt šūnas, veidot lapas un saglabāt formulas (neaprēķina tās). python-docx un python-pptx ir papildu bibliotēkas dokumentiem un slaidiem. <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/04_office_automation_bonus.ipynb">Excel formatēšanas notebook</a>.</p></details><details id="bonus-decorators"><summary>Dekoratori</summary><p>Funkcijas Python ir objekti; @app.route reģistrē funkciju Flask maršrutēšanas tabulā. Tas nav cikls vai klases definīcija.</p></details><details id="bonus-oop"><summary>Objektorientētā programmēšana</summary><p>Klase apvieno datus un uzvedību. Objekts ir klases instance. __init__ inicializē atribūtus; metode saņem self. Mantošana ļauj specializēt uzvedību. Polimorfisms: vienāds metodes vārds dažādiem objektiem. Šis ir tikai ievads.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-oop">Kopēt</button></div><pre><code id="c-oop">class Report:
+print(response.json())</code></pre></div>
+<p>Saņemsi Python sarakstu ar divām vārdnīcām. Maini adresi uz <code>/api/tasks/1</code> un salīdzini tipu. Šī programma glabā datus atmiņā un neizmanto <code>completed</code> filtru. Nākamajā panelī datus lasīsim no SQLite.</p>
+<p>Lūk, kā panelī attēlosim vienu un to pašu uzdevumu. Attēlā izvēlēti trīs lauki.</p>
+<figure class="l11-figure">
+  <svg viewBox="0 0 800 335" role="img" aria-labelledby="l11-fig6-title l11-fig6-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="l11-fig6-title">Vieni dati, divi skati.</title>
+    <desc id="l11-fig6-desc">Uzdevums ar ID 1 un Python vērtību False HTML sarakstā ir aktīvs, savukārt JSON laukā vērtība ir false.</desc>
+    <defs><marker id="l11-arrow-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0l10 5-10 5z" fill="#435e79"/></marker></defs>
+    <path class="edge " d="M400 139V169H202V195" marker-end="url(#l11-arrow-6)"/>
+<path class="edge " d="M400 169H598V195" marker-end="url(#l11-arrow-6)"/>
+<rect class="work" x="202" y="14" width="396" height="125" rx="12"/>
+<text class="label" x="400.0" y="48.5" text-anchor="middle">Python vārdnīca</text>
+<text class="code" x="400.0" y="70.5" text-anchor="middle">{&quot;id&quot;: 1,</text>
+<text class="code" x="400.0" y="92.5" text-anchor="middle"> &quot;title&quot;: &quot;Read API docs&quot;,</text>
+<text class="code" x="400.0" y="114.5" text-anchor="middle"> &quot;completed&quot;: False}</text>
+<rect class="output" x="20" y="195" width="364" height="124" rx="12"/>
+<text class="label" x="202.0" y="229.0" text-anchor="middle">Jinja → HTML</text>
+<text class="code" x="202.0" y="251.0" text-anchor="middle">&lt;li&gt;</text>
+<text class="code" x="202.0" y="273.0" text-anchor="middle">  Read API docs · Aktīvs</text>
+<text class="code" x="202.0" y="295.0" text-anchor="middle">&lt;/li&gt;</text>
+<rect class="output" x="416" y="195" width="364" height="124" rx="12"/>
+<text class="label" x="598.0" y="229.0" text-anchor="middle">Flask → JSON</text>
+<text class="code" x="598.0" y="251.0" text-anchor="middle">{&quot;id&quot;: 1,</text>
+<text class="code" x="598.0" y="273.0" text-anchor="middle"> &quot;title&quot;: &quot;Read API docs&quot;,</text>
+<text class="code" x="598.0" y="295.0" text-anchor="middle"> &quot;completed&quot;: false}</text>
+  </svg>
+  <figcaption><strong>Vieni dati, divi skati.</strong> Jinja izmanto loģisko vērtību, lai izvēlētos uzrakstu. JSON saglabā tās loģisko tipu.</figcaption>
+  <ol class="l11-figure-text">
+<li>Python vārdnīca satur id=1, title=&quot;Read API docs&quot; un completed=False.</li>
+<li>HTML saraksta elements rāda “Read API docs” un statusu “Aktīvs”.</li>
+<li>JSON objektā lauks &quot;completed&quot; ir false. Klients šo vērtību var apstrādāt programmā.</li></ol>
+</figure>
+
+<details class="l11-more" id="bonus-testing"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 6 min</span><span>Kā pārbaudīt lietotni bez servera palaišanas?</span></summary>
+<p>Atver 02. piezīmju grāmatu. <code>app.test_client()</code> izsauc īsto Flask lietotni tajā pašā Python procesā. Maini <code>completed=0</code> uz <code>completed=1</code> vienā testa pieprasījumā. Salīdzini statusu un ID. Saglabā sākotnējo pārbaudi ar <code>assert</code>.</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Šajā piezīmju grāmatā ir divi uzdevumi un darbojas filtrs. Aktīvs ir ID 1, pabeigts ir ID 2. Atsevišķais 08. skripts atdod abus arī tad, ja pievieno filtru. Paneļa testos izmanto pagaidu datubāzi.</p></details>
+<p>Tālākai izpētei · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/02_flask_requests_responses.ipynb">Colab 02</a> · <a href="https://flask.palletsprojects.com/en/stable/testing/#sending-requests-with-the-test-client">Flask testa pieprasījumi</a></p></details>
+<div class="exercise l11-quiz" data-answer="1" data-explanation="Flask serializē dict kā JSON."><strong>Kādu formātu klients saņem no dict?</strong>
+<label class="checkline"><input type="radio" name="l11q9" value="0"> SQLite</label>
+<label class="checkline"><input type="radio" name="l11q9" value="1"> JSON</label>
+<label class="checkline"><input type="radio" name="l11q9" value="2"> Python source</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-api"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="sqlite">
+<h2>11. Flask un SQLite</h2>
+<p>10. nodarbībā strādājām ar tabulu <code>tasks</code>. Tagad vienu datu avotu izmantos divi maršruti. Vai, pārslēdzot filtru, mainīsies arī kopējais uzdevumu skaits?</p>
+<div class="l11-run">
+<h3>Kā palaist un pārbaudīt</h3>
+<p>Avots · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/app.py">task_dashboard/app.py</a>. Pirms servera maiņas apturi iepriekšējo ar <kbd>Ctrl+C</kbd>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Terminālis · no repozitorija saknes</span><button type="button" data-copy="c-dashboard">Kopēt</button></div>
+<pre><code id="c-dashboard">python lessons/11_automation_flask/task_dashboard/app.py</code></pre></div>
+<p>Atver <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener"><code>http://127.0.0.1:5000/</code></a>. Sākumā redzēsi 5 uzdevumus. Izvēlies “Aktīvie”, tad citā cilnē atver <code>/api/tasks?completed=0</code>. Salīdzini ID.</p></div>
+<h3>Kur meklēt atbilstošo kodu?</h3>
+<dl class="l11-map">
+<dt><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/app.py">app.py</a> · palaišana un maršruti</dt>
+<dd><code>create_app()</code> izveido lietotni, izsauc <code>initialize()</code> un reģistrē maršrutus. Katram saraksta pieprasījumam <code>filter_tasks()</code> nolasa un pārbauda filtru.</dd>
+<dt><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/database.py">database.py</a> · dati</dt>
+<dd>Palaižot lietotni, no <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/api_todos_sample.json">pieciem JSON ierakstiem</a> sagatavo atsevišķu <code>output/lesson11/tasks.db</code>. Atkārtoti ID nedublējas. Paneļa maršruti tikai lasa. Funkcija <code>list_tasks()</code> atdod vārdnīcu sarakstu.</dd>
+<dt><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/templates/index.html">templates/index.html</a> un <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/static/style.css">static/style.css</a> · lapa</dt>
+<dd>Funkcija <code>index()</code> nodod Jinja filtrēto sarakstu un visas tabulas statistiku. Pārlūks saņem HTML un atsevišķi pieprasa CSS noformējumam.</dd>
+<dt><code>api_tasks()</code> · JSON</dt>
+<dd>API izmanto to pašu atlases funkciju. HTML lapai nav jāizsauc pašas lietotnes API. Katram pieprasījumam ir sava atbilde.</dd>
+</dl>
+<h3>Izseko vienam pieprasījumam</h3>
+<p>Izvēlies “Aktīvie” un seko četrām pogām. Serveris no adreses saņem tekstu <code>"0"</code>, pārbauda to un SQL vaicājumam nodod skaitli <code>0</code>. Salīdzini ar <code>completed=abc</code> <a href="#route">maršrutu simulatorā</a>. Kur apstājas nederīgais API pieprasījums?</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Fragments · database.py · list_tasks() ar filtru</span><button type="button" data-copy="c-sql">Kopēt</button></div>
+<pre><code id="c-sql">rows = db.execute(
+    &quot;SELECT * FROM tasks WHERE completed=? ORDER BY id&quot;,
+    (completed,),
+).fetchall()</code></pre></div>
+<div class="exercise l11-lab" id="dashboard">
+  <h3>Uzdevumu panelis</h3>
+  <p>Statistika par visu tabulu — 5 uzdevumi, 3 pabeigti, 2 aktīvi. Kuri ID paliks, ja izvēlēsies “Aktīvie”? Izvēlies filtru un salīdzini abus rezultātus.</p>
+  <label for="task-filter">Filtrs</label>
+  <select id="task-filter">
+    <option value="all">Visi</option>
+    <option value="0">Aktīvie</option>
+    <option value="1">Pabeigtie</option>
+  </select>
+  <p id="dashboard-status" role="status">Atlasītas 5 rindas.</p>
+  <figure class="l11-figure">
+  <svg viewBox="0 0 800 489" role="img" aria-labelledby="l11-fig4-title l11-fig4-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="l11-fig4-title">Viena pieprasījuma ceļš.</title>
+    <desc id="l11-fig4-desc">GET /api/tasks bez filtra atlasa visas piecas rindas un atgriež JSON ar statusu 200. Nederīgs filtrs izraisa 400 pirms SQL atlases.</desc>
+    <defs><marker id="l11-arrow-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0l10 5-10 5z" fill="#435e79"/></marker></defs>
+    <rect class="input" x="11" y="16" width="158" height="43" rx="12"/>
+<text class="label" x="90.0" y="42.5" text-anchor="middle">Klients</text>
+<rect class="work" x="206" y="16" width="158" height="43" rx="12"/>
+<text class="label" x="285.0" y="42.5" text-anchor="middle">Flask</text>
+<rect class="work" x="429" y="16" width="158" height="43" rx="12"/>
+<text class="label" x="508.0" y="42.5" text-anchor="middle">Python funkcijas</text>
+<rect class="data" x="632" y="16" width="158" height="43" rx="12"/>
+<text class="label" x="711.0" y="42.5" text-anchor="middle">SQLite</text>
+<path class="edge guide" d="M90 59V471"/>
+<path class="edge guide" d="M285 59V471"/>
+<path class="edge guide" d="M508 59V471"/>
+<path class="edge guide" d="M711 59V471"/>
+<g data-step="request">
+<path class="edge " d="M90 110H285" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="187" y="79" text-anchor="middle">GET /api/tasks</text>
+<text class="code" x="187" y="98" text-anchor="middle" data-dash-label="query">Bez filtra</text></g>
+<g data-step="filter">
+<path class="edge " d="M285 153H508" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="397" y="142" text-anchor="middle">Izsauc filter_tasks()</text>
+<path class="edge " d="M508 165H569V196H508" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="496" y="191" text-anchor="end" data-dash-label="conversion">Nav completed → None</text></g>
+<g data-step="sql">
+<path class="edge " d="M508 246H711" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="609" y="215" text-anchor="middle" data-dash-label="where">Bez WHERE</text>
+<text class="code" x="609" y="234" text-anchor="middle" data-dash-label="parameter">Parametri ()</text>
+<path class="edge return" d="M711 281H508" marker-end="url(#l11-arrow-4)"/>
+<text class="small" x="609" y="270" text-anchor="middle" data-dash-label="rows">ID 1, 2, 3, 4, 5</text></g>
+<g data-step="response">
+<path class="edge return" d="M508 317H285" marker-end="url(#l11-arrow-4)"/>
+<text class="small" x="397" y="306" text-anchor="middle">Vārdnīcu saraksts</text>
+<path class="edge return" d="M285 353H90" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="187" y="342" text-anchor="middle">200 · JSON</text></g>
+<path class="edge " d="M90 398H285" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="187" y="386" text-anchor="middle">?completed=abc</text>
+<path class="edge " d="M285 398H508" marker-end="url(#l11-arrow-4)"/>
+<text class="small" x="397" y="386" text-anchor="middle">Pārbauda filtru</text>
+<path class="edge return" d="M508 435H285" marker-end="url(#l11-arrow-4)"/>
+<text class="code" x="397" y="424" text-anchor="middle">abort(400) pirms SQL</text>
+<path class="edge return" d="M285 471H90" marker-end="url(#l11-arrow-4)"/>
+<text class="small" x="187" y="460" text-anchor="middle">400 · JSON kļūda</text>
+  </svg>
+  <figcaption><strong>Viena pieprasījuma ceļš.</strong> Lasi no augšas uz leju. Salīdzini sekmīgo atbildi ar nederīga filtra kļūdu.</figcaption>
+  <ol class="l11-figure-text">
+<li data-dash-label="request-text">Klients nosūta GET /api/tasks. Flask izsauc api_tasks(), kas izmanto filter_tasks().</li>
+<li data-dash-label="filter-text">Bez parametra completed Python izmanto None. list_tasks() atlasa visas rindas bez WHERE.</li>
+<li data-dash-label="response-text">SQLite atgriež ID 1, 2, 3, 4, 5. Klients saņem 200 ar application/json.</li>
+<li>Ar completed=abc filtra pārbaude izsauc abort(400) pirms SQL atlases. Atbilde satur kļūdas aprakstu JSON formātā.</li></ol>
+</figure>
+<div class="l11-steps" role="group" aria-label="Pieprasījuma soļi">
+    <button type="button" data-lab-step="request" aria-pressed="true" aria-controls="dashboard-step">1. Pieprasījums</button>
+    <button type="button" data-lab-step="filter" aria-pressed="false" aria-controls="dashboard-step">2. Filtrs</button>
+    <button type="button" data-lab-step="sql" aria-pressed="false" aria-controls="dashboard-step">3. SQL atlase</button>
+    <button type="button" data-lab-step="response" aria-pressed="false" aria-controls="dashboard-step">4. Atbilde</button>
+  </div>
+  <p id="dashboard-step" role="status">Katrs no abiem GET pieprasījumiem izsauc savu maršruta funkciju.</p>
+  <h4>SQLite vaicājums sarakstam</h4>
+  <pre class="output" id="dashboard-sql" tabindex="0">SELECT * FROM tasks ORDER BY id
+SQL parametri: ()
+Atlasītās rindas: 5</pre>
+  <div class="l11-results">
+    <div>
+      <h4>Pārlūkā redzamais HTML saraksts</h4>
+      <p><code id="dashboard-html-url">GET /</code></p>
+      <ul id="task-list">
+        <li>1. Read API docs — Aktīvs</li>
+        <li>2. Install requests — Pabeigts</li>
+        <li>3. Save JSON — Pabeigts</li>
+        <li>4. Check status — Aktīvs</li>
+        <li>5. Write a function — Pabeigts</li>
+      </ul>
+    </div>
+    <div>
+      <h4>JSON dati</h4>
+      <p><code id="dashboard-json-url">GET /api/tasks</code></p>
+      <pre class="output" id="dashboard-out" tabindex="0">JSON pārskatam ieslēdz JavaScript.</pre>
+    </div>
+  </div>
+  <p class="muted">Simulācija izmanto piecus sākotnējos mācību uzdevumus. HTML maršruts papildus atlasa visus uzdevumus, lai aprēķinātu kopējo statistiku.</p>
+</div>
+
+<details class="l11-more" id="sqlite-row"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 7 min</span><span>Kā datubāzes rinda kļūst par JSON objektu?</span></summary>
+<p>Izseko ID 1. SQLite laukā <code>completed</code> glabājas 0. Kāpēc <code>database.py</code> izsauc <code>bool()</code>? Atrodi, kur <code>user_id</code> kļūst par <code>userId</code>. Izskaiti jautājuma zīmes SQL vaicājumā.</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Python iegūst <code>False</code>, JSON klientam nonāk <code>false</code>. Vienam vietturim vajag vienu vērtību. Komats izveido viena elementa kortežu <code>(0,)</code>. Ievadi nodod atsevišķi no SQL teksta.</p></details>
+<p>Tālākai izpētei · <a href="https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">sqlite3 parametri</a> · <a href="../10-sqlite/index.html">10. nodarbība</a></p></details>
+<div class="exercise l11-quiz" data-answer="0" data-explanation="Parametri pasargā vaicājuma struktūru."><strong>Kāpēc SQL izmanto ? parametru?</strong>
+<label class="checkline"><input type="radio" name="l11q10" value="0"> Lai atdalītu ievadi no SQL sintakses</label>
+<label class="checkline"><input type="radio" name="l11q10" value="1"> Lai izdzēstu tabulu</label>
+<label class="checkline"><input type="radio" name="l11q10" value="2"> Lai palaistu Flask</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-sqlite"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="practice">
+<h2>12. Patstāvīgais darbs un noslēguma projekts</h2>
+<p><strong>40 minūtes · viens risinājums pēc izvēles.</strong> Sāc ar mazāko strādājošo versiju. Vispirms paredzi rezultātu, tad pārbaudi to ar piemēru un kļūdainu ievadi.</p>
+<div class="grid-two">
+<div class="panel">
+<h3>A · Izdevumu atskaite</h3>
+<p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/11_automation_flask/starter.py">Sākuma fails</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/03_lesson11_independent_practice.ipynb">Colab 03</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/tree/main/datasets/lesson11">CSV faili</a></p>
+<p>Apvieno trīs failus un saskaiti izdevumus katrā kategorijā. Saglabā rezultātu ārpus ievades mapes. Izmēģini tukšu mapi vai kļūdainu rindu.</p>
+<details><summary>Mājiens un pārbaude</summary>
+<p>Izmanto vārdnīcu vai <code>groupby</code>. No 9 rindām iegūsi 30 EUR grāmatām, 30 pārtikai un 10 transportam. Kopā 70 EUR. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/05_automated_report.py">Salīdzini ar piemēru</a>.</p></details>
+<p>Papildus vari izveidot Excel failu vai ieviest <code>--dry-run</code>.</p></div>
+<div class="panel">
+<h3>B · Mana Flask lietotne</h3>
+<p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/06_hello_flask.py">Sākuma fails</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/08_flask_json_api.py">JSON piemērs</a></p>
+<p>Izveido vismaz trīs savus ierakstus. Adresē <code>/</code> parādi HTML sarakstu, bet <code>/api/items</code> atdod tos pašus ierakstus JSON formātā. Pārbaudi <code>/missing</code>.</p>
+<details><summary>Mājiens un pārbaude</summary>
+<p>Definē vienu sarakstu abām funkcijām. Reģistrē abus maršrutus pirms <code>app.run()</code>. Salīdzini ierakstus. Nezināmajam ceļam sagaidi 404. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/task_dashboard/app.py">Paneļa paraugs</a>.</p></details>
+<p>Papildus vari izmantot Jinja, SQLite vai filtru.</p></div></div>
+<p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/11_automation_flask/README.md">Pilnie uzdevumi</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/README.md">Mini-projektu izvēle</a> · <a href="../12-final-project/index.html">12. nodarbība</a></p>
+<p>Nākamajai reizei sagatavo palaišanas komandu, divus rezultātus un vienu kļūdas piemēru. Paskaidro, ko mainīji pats. Mini-projektam Flask nav obligāts.</p>
+<div class="exercise l11-quiz" data-answer="1" data-explanation="Strādājoša CLI programma arī ir derīga."><strong>Vai noslēguma projektam obligāti vajag Flask?</strong>
+<label class="checkline"><input type="radio" name="l11q11" value="0"> Jā</label>
+<label class="checkline"><input type="radio" name="l11q11" value="1"> Nē</label><button type="button">Pārbaudīt</button>
+<p class="feedback" role="status" aria-live="polite"></p></div>
+<label class="checkline"><input type="checkbox" data-progress="lesson11-practice"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label>
+</section>
+<section id="bonus">
+<h2>Papildtēmas — pēc izvēles</h2>
+<p>Šīs tēmas neietekmē progresu. Atgriezies pie interesējošā jautājuma un atver tā skaidrojumu.</p>
+<ul>
+<li><a href="#bonus-office">Kāpēc atskaitei vajag divas Excel lapas?</a></li>
+<li><a href="#repeat">Kas notiek, ja skriptu palaiž divreiz?</a></li>
+<li><a href="#http">Ko pārlūks patiesībā saņem?</a></li>
+<li><a href="#bonus-decorators">Kad darbojas dekorators, kad pati funkcija?</a></li>
+<li><a href="#statuses">Kāpēc serveris atbild ar 400, 404 vai 405?</a></li>
+<li><a href="#template-source">Vai pārlūks redz Jinja kodu?</a></li>
+<li><a href="#bonus-testing">Kā pārbaudīt lietotni bez servera palaišanas?</a></li>
+<li><a href="#sqlite-row">Kā datubāzes rinda kļūst par JSON objektu?</a></li></ul>
+<details class="l11-more" id="bonus-deployment"><summary><span class="advanced-kicker">Padziļināti — pēc izvēles · 5 min</span><span>Kas mainās, ja lietotni publicē internetā?</span></summary>
+<p>Salīdzini GitHub Pages ar lokālo paneli. Kas izpildīs Python kodu, kur glabāsies datubāze un kam būs tiesības to lasīt?</p>
+<details><summary>Pārbaudi sevi</summary>
+<p>Publiskai Flask lietotnei vajag servera vidi, piemēram, WSGI serveri, HTTPS un atbilstošu piekļuves kontroli. Konfigurāciju un paroles glabā ārpus publiskā koda. Izstrādes serveri un atkļūdotāju nepublicē.</p></details>
+<p>Tālākai izpētei · <a href="https://flask.palletsprojects.com/en/stable/deploying/">Flask izvietošanas pārskats</a></p></details>
+<details id="bonus-oop"><summary>Objektorientētā programmēšana</summary>
+<p>Klase apvieno datus un uzvedību. Objekts ir klases instance. __init__ inicializē atribūtus; metode saņem self. Mantošana ļauj specializēt uzvedību. Polimorfisms: vienāds metodes vārds dažādiem objektiem. Izveido otru Report objektu ar citiem datiem. Vai pirmā objekta summa mainās? Salīdzini ar <a href="../12-final-project/index.html">12. nodarbības piemēru</a>.</p>
+<div class="code-box">
+<div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-oop">Kopēt</button></div>
+<pre><code id="c-oop">class Report:
     def __init__(self, totals):
         self.totals = totals
 
     def total(self):
         return sum(self.totals.values())
 
-report = Report({&quot;food&quot;: 30, &quot;books&quot;: 30})
-print(report.total())</code></pre></div></details><details id="bonus-post"><summary>HTML formas un POST</summary><p>GET lasa, POST nosūta datus izmaiņām. Izmanto request.form, validāciju, parametrus, commit un redirect. Publiskām lietotnēm vajag CSRF aizsardzību un autentifikāciju. Šīs nodarbības dashboard apzināti ir read-only.</p></details><details id="bonus-frameworks"><summary>Flask, Django un FastAPI</summary><p>Flask: viegls ietvars, brīva struktūra. Django: ORM, admin, plašāka struktūra. FastAPI: API un automātiska OpenAPI dokumentācija. Visiem vajag drošu izvietošanu.</p></details><details id="bonus-deployment"><summary>No localhost līdz internetam</summary><p>Izstrādes serveris nav produkcijas serveris. WSGI serveris, reverse proxy, HTTPS, domēns, konfigurācija un piekļuves kontrole ir atsevišķas tēmas. Neatver debug serveri publiski.</p></details><details id="bonus-testing"><summary>Testēšana un drošība</summary><p>Flask test_client pārbauda statusu, JSON un HTML bez tīkla. Lieto Jinja autoescape, SQL parametrus, validāciju un vides mainīgos. Testē ar pagaidu datubāzi.</p></details><p><a href="https://flask.palletsprojects.com/en/stable/quickstart/">Flask</a> · <a href="https://docs.python.org/3/library/argparse.html">argparse</a> · <a href="https://openpyxl.readthedocs.io/">openpyxl</a></p></section><nav class="lesson-nav" aria-label="Nodarbību navigācija"><a href="../10-sqlite/index.html">← 10. nodarbība</a><a href="../12-final-project/index.html">12. nodarbība →</a></nav></article></div></main><footer class="footer"><div class="shell">RTU · Python programmēšanas pamati · <a href="https://github.com/ValRCS/Python_RTU_2026_27">Kursa repozitorijs</a> · 2026/27</div></footer><script src="../../assets/js/main.js" defer></script><script src="../../assets/js/lesson11.js" defer></script></body></html>
+report = Report({"food": 30, "books": 30})
+print(report.total())</code></pre></div></details>
+<details id="bonus-post"><summary>HTML formas un POST</summary>
+<p>GET lasa, POST nosūta datus izmaiņām. Izmanto request.form, validāciju, parametrus, commit un redirect. Publiskām lietotnēm vajag CSRF aizsardzību un autentifikāciju. Šajā panelī datus tikai lasām. Kāpēc POST saņem 405? Salīdzini ar <a href="https://flask.palletsprojects.com/en/stable/quickstart/#http-methods">Flask metožu piemēru</a>.</p></details>
+<details id="bonus-frameworks"><summary>Flask, Django un FastAPI</summary>
+<p>Flask: viegls ietvars, brīva struktūra. Django: ORM, admin, plašāka struktūra. FastAPI: API un automātiska OpenAPI dokumentācija. Salīdzini, kā pirmo maršrutu definē <a href="https://flask.palletsprojects.com/en/stable/quickstart/">Flask</a>, <a href="https://docs.djangoproject.com/en/stable/intro/tutorial01/">Django</a> un <a href="https://fastapi.tiangolo.com/tutorial/first-steps/">FastAPI</a>. Kur katrā piemērā atrodama funkcija, kas izveido atbildi?</p></details>
+</section>
+<nav class="lesson-nav" aria-label="Nodarbību navigācija"><a href="../10-sqlite/index.html">← 10. nodarbība</a><a href="../12-final-project/index.html">12. nodarbība →</a></nav></article></div></main>
+<footer class="footer">
+<div class="shell">RTU · Python programmēšanas pamati · <a href="https://github.com/ValRCS/Python_RTU_2026_27">Kursa repozitorijs</a> · 2026/27</div></footer>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/lesson11.js" defer></script></body></html>
