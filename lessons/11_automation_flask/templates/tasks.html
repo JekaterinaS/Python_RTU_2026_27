@@ -9,10 +9,11 @@
 	<main>
 		<h1>Tasks</h1>
 
-		<form method="post">
+		<form method="post" action="{{ url_for('add_task') }}">
 			<label for="task">New task</label>
 			<input id="task" name="task" type="text" required>
-			<button type="submit">Add task</button>
+			<button type="submit" name="add_task">Add task</button>
+			<button type="submit" name="delete_last" formaction="{{ url_for('delete_last') }}" formnovalidate>Delete Last</button>
 		</form>
 
 		{% if tasks %}
