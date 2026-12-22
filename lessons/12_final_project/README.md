@@ -1,14 +1,18 @@
-# 12. nodarbība — Noslēguma mini-projekti un atkārtojums
+# 12. nodarbība — No Python skripta līdz lietotnei
 **Datums:** 2026. gada 22. decembris, 17:45–21:40.
 
 [Interaktīvā lapa](https://valrcs.github.io/Python_RTU_2026_27/lessons/12-final-project/) · [Projekti](../../projects/README.md) · [Uzdevumi](../../exercises/12_final_project/README.md) · [Dzīvā programmēšana](live_coding/README.md).
+
+## Ar ko sākt?
+
+Izvēlies vienu ceļu. A — seko [septiņiem soļiem](live_coding/README.md). B — papildini piemēru ar filtru vai diagrammu. C — izveido savu risinājumu. Noslēguma projektu iesniedz tikai tad, ja to paredz grupas prasības. Pēc darba izvēlies [nākamo soli](https://valrcs.github.io/Python_RTU_2026_27/lessons/12-final-project/#road).
 
 ## Sasniedzamie rezultāti
 - Definēt praktisku problēmu, ievadi, izvadi un pārbaudāmu rezultātu.
 - Izvēlēties atbilstošus rīkus no 1.–11. nodarbības; izveidot minimālu strādājošu programmu.
 - Sadalīt kodu funkcijās, validēt datus, pārbaudīt normālu un kļūdainu ievadi.
 - Dokumentēt palaišanu un demonstrēt rezultātu.
-- Izskaidrot turpmākos mācīšanās virzienus; OOP praktiskais papildinājums pēc izvēles.
+- Izskaidrot turpmākos mācīšanās virzienus; izveidot vienu klases instanci un izsaukt metodi.
 
 ## Viens piemērs četrās versijās
 No repozitorija saknes (macOS/Linux, ja nepieciešams, lieto python3). V1/V3 neprasa pip. V2 un V4 ir paplašinājumi.
@@ -32,6 +36,10 @@ python lessons/12_final_project/01_expense_summary.py datasets/expenses_invalid.
 - [Datu apstrādes cikls](01_complete_data_pipeline.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb)
 - [Testēšana un atkļūdošana](02_testing_and_debugging.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb)
 - [Projekta darba burtnīca](03_final_project_workbook.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb)
+- [Vides temati medijos](04_real_world_data_analysis.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/04_real_world_data_analysis.ipynb)
+
+04 ir izvēles pilotpētījums ar astoņu reālu publikāciju manuāli anotētiem metadatiem. Tiešsaistes meklēšanai vajag savu Guardian API atslēgu. Pēc noklusējuma tīkla pieprasījumu nav.
+
 01 izmanto iekļautu kursa CSV kopiju, nevis dzīvu API. Pagaidu faili tiek iztīrīti; saglabā savu atskaiti atsevišķi, ja vajag. Pārējiem notebook ārējas pakotnes nav nepieciešamas; lokālajam Jupyter kodolam nepieciešams ipykernel. Colab, ja pakotņu trūkst, izpildi `%pip install pandas openpyxl matplotlib`.
 
 ## Pārbaudes

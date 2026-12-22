@@ -12,10 +12,12 @@ class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.copy_ids = [], [], []
-        self.progress = self.quizzes = 0
+        self.progress = self.quizzes = self.notes = 0
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "details" and values.get("class") in {"deeper", "explore"}:
+            self.notes += 1
         if "id" in values:
             self.ids.append(values["id"])
         for attr in ("href", "src"):
@@ -32,6 +34,8 @@ parser = PageParser()
 parser.feed(PAGE.read_text(encoding="utf-8"))
 duplicates = [k for k, v in Counter(parser.ids).items() if v > 1]
 assert not duplicates, duplicates
+assert parser.notes >= 25
+assert {"review", "practice", "demo", "road", "evolution", "format-view", "scenario"} <= set(parser.ids)
 assert parser.progress == 12 and parser.quizzes == 12
 assert set(parser.copy_ids) <= set(parser.ids)
 for link in parser.links:

@@ -16,5 +16,4 @@ Atveriet `docs/index.html` lokāli vai izmantojiet `python -m http.server 8000 -
 
 **10. nodarbība:** SQLite, 12 sadaļas, 30 jautājumi, seši JavaScript modeļi (assets/js/lesson10.js). Īstos SQL vaicājumus izpilda Python; pārlūka modeļi izmanto fiktīvus datus.
 
-**12. nodarbība:** 12 sadaļas un viktorīnas; zināšanu karte, projektu filtrs, arhitektūras modelis, izdevumu panelis, kļūdu un testu laboratorijas, lokāli saglabāts projekta kontrolsaraksts. JavaScript ir simulācija; Python piemēri, notebook un Flask atrodas `../lessons/12_final_project/`.
-
+**12. nodarbība — No Python skripta līdz lietotnei.** 12 sadaļas ar pašpārbaudēm, sešu posmu skriptu salīdzinājums, viena pirkuma attēlojumi, rīku izvēle un kļūdu laboratorija. Atsevišķi pieejami projektu nosacījumi. Python piemēri, piecas piezīmju grāmatiņas un Flask atrodas `../lessons/12_final_project/`. JavaScript demonstrācijas Python kodu neizpilda.

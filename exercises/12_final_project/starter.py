@@ -3,7 +3,9 @@ import csv
 from decimal import Decimal
 from pathlib import Path
 
-SAMPLE = Path(__file__).resolve().parents[2] / "datasets" / "expenses.csv"
+SAMPLE = Path(__file__).with_name("expenses.csv")
+if not SAMPLE.is_file():
+    SAMPLE = Path(__file__).resolve().parents[2] / "datasets" / "expenses.csv"
 
 def read_rows():
     with SAMPLE.open(encoding="utf-8", newline="") as stream:

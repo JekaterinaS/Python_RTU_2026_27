@@ -8,3 +8,8 @@
 - Demonstrācija: problēma, palaišana, 2 piemēri, robežgadījums, izskaidrojums. Neprasīt Flask vai GitHub kontu.
 - Neizvietot Flask izstrādes serveri publiski; nepublicēt privātus datus. Atkārtots imports tikai atsevišķā mācību DB.
 
+## Ja kāds atpaliek
+
+- [Patstāvīgi palaižami soļi](../lessons/12_final_project/live_coding/README.md) — 01–03 dod 530, 04 dod food 380, 05 pāriet uz 3500, 06 uz bojāto paraugu, 07 parāda objektu.
+- 20.15 — A seko, B paplašina, C veido savu. 20.40 — sāc pārbaudes. 20.50 — izskaidro rezultātu.
+- 21.05 — astoņi turpmākie virzieni, MI testa pārbaude un 30 dienu plāns. Ja grupai paredzēti vērtējami darbi, izmanto [alternatīvo grafiku](2026-12-22_lesson12_instructor_plan.md).

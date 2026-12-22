@@ -1,64 +1,1242 @@
 <!doctype html>
-<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Noslēguma Python mini-projekti, atkārtojums un turpmākā attīstība"><title>12. nodarbība — Mini-projekti un atkārtojums | Python pamati · RTU</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/lesson12.css"></head><body>
-<header class="site-header"><div class="shell nav"><a class="brand" href="../../index.html">⌘ Python pamati <small>RTU · 2026/27</small></a><button class="menu-toggle" aria-expanded="false" aria-controls="site-menu">☰ Izvēlne</button><nav id="site-menu" aria-label="Galvenā navigācija"><a href="../../index.html">Sākums</a><a href="../../index.html#nodarbibas">Nodarbības</a><a href="../../resources/index.html">Resursi</a><a href="../../resources/git-vscode.html">Git ceļvedis</a></nav></div></header>
-<main id="main"><div class="shell lesson-layout"><aside class="toc" aria-label="Nodarbības saturs"><strong>12. nodarbība</strong><p id="progress-count" class="muted">0 / 12 sadaļas atzīmētas</p><a href="#review">1. Ko mēs esam apguvuši?</a><a href="#problem">2. No problēmas līdz programmai</a><a href="#choose">3. Kā izvēlēties mini-projektu?</a><a href="#mvp">4. Minimālais strādājošais risinājums</a><a href="#pipeline">5. Pilns datu apstrādes cikls</a><a href="#structure">6. Programmas struktūra</a><a href="#debug">7. Kļūdu apstrāde un atkļūdošana</a><a href="#testing">8. Programmas testēšana</a><a href="#docs">9. Dokumentācija un reproducējamība</a><a href="#practice">10. Patstāvīgais mini-projekts</a><a href="#demo">11. Projekta demonstrēšana</a><a href="#road">12. Kurp tālāk ar Python?</a></aside><article class="lesson-content lesson12 data-lesson">
-<figure class="lesson-hero"><a href="../../assets/img/lesson12-final-project-riga.svg"><img src="../../assets/img/lesson12-final-project-riga.svg" alt="Stilizēta Vecrīgas un Daugavas panorāma ar datu apstrādes, glabāšanas un rezultātu plūsmu"></a></figure><span class="eyebrow">2026. gada 22. decembris · 17:45–21:40</span><h1>Mini-projekti un atkārtojums</h1><p class="lead">No pirmās programmas līdz savam pārbaudāmam risinājumam.</p><div class="panel"><strong>Sasniedzamais rezultāts:</strong> definēt praktisku problēmu, izveidot mazu programmu, to pārbaudīt, dokumentēt un demonstrēt. Izvēlies piemērotus rīkus, nevis visas apgūtās tehnoloģijas.</div><p class="notice">Pārlūka laboratorijas ir JavaScript simulācijas; Python skripti un notebook jāpalaiž savā vidē. Flask nav obligāts.</p>
-<div class="panel"><h2>Materiāli nodarbībai</h2><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/README.md">Python piemēri un instalācija</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/README.md">Projekti</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/README.md">Uzdevumi</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/README.md">Dzīvā programmēšana</a></p><ol><li>Kursa atkārtojums — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb">Colab</a></li><li>Pilns datu cikls — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Colab</a></li><li>Testēšana un atkļūdošana — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb">Colab</a></li><li>Projekta darba burtnīca — <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb">GitHub</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb">Colab</a></li></ol></div>
-<section id="review"><h2>1. Ko mēs esam apguvuši?</h2><p>Četri posmi: 1.–4. pamati; 5.–7. programmas struktūra un dati; 8.–11. praktiskas lietotnes; 12. patstāvīgs risinājums. Atver tēmu, paredzi rezultātu, pārbaudi atbildi un atgriezies iepriekšējā nodarbībā.</p><div class="exercise"><h3>Python zināšanu karte</h3><label for="topic-select">Izvēlies tēmu</label><select id="topic-select"><option value="0">1. Python pamati</option><option value="1">2. Datu tipi</option><option value="2">3. Cikli un virknes</option><option value="3">4. Kolekcijas</option><option value="4">5. Funkcijas</option><option value="5">6. Faili un CSV</option><option value="6">7. Jupyter un JSON</option><option value="7">8. Web scraping</option><option value="8">9. REST API</option><option value="9">10. SQLite</option><option value="10">11. Automatizācija un Flask</option></select><p id="topic-desc"></p><div class="code-box"><div class="code-toolbar"><span id="topic-lang">Python</span><button type="button" data-copy="topic-code">Kopēt</button></div><pre><code id="topic-code"></code></pre></div><p id="topic-question"></p><details id="topic-details"><summary>Atbilde</summary><p id="topic-answer"></p></details><p><a id="topic-link" href="../01-introduction/index.html">Atvērt nodarbību</a></p><label class="checkline"><input id="topic-known" type="checkbox"> Es saprotu šo tēmu</label><p id="topic-count" role="status"></p><progress id="topic-progress" max="11" value="0"></progress></div><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb">Atkārtojuma notebook</a>.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Izvēlies tikai nepieciešamos rīkus."><strong>Kas ir noslēguma projekta mērķis?</strong><label class="checkline"><input type="radio" name="l12q0" value="0"> Izmantot visas bibliotēkas</label><label class="checkline"><input type="radio" name="l12q0" value="1"> Atrisināt saprotamu problēmu</label><label class="checkline"><input type="radio" name="l12q0" value="2"> Rakstīt pēc iespējas vairāk koda</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-review"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="problem"><h2>2. No problēmas līdz programmai</h2><p>Apraksti problēmu vienā teikumā. Nosaki ievadi, izvadi, ierobežojumus un pārbaudāmu kritēriju. Piemērs: no izdevumu CSV iegūt kopsummu un summas pa kategorijām.</p><div class="l12-flow" role="img" aria-label="Problēma → Prasības → Sadalīšana → Realizācija → Pārbaude → Uzlabojumi"><strong>Problēma</strong><span aria-hidden="true">→</span><strong>Prasības</strong><span aria-hidden="true">→</span><strong>Sadalīšana</strong><span aria-hidden="true">→</span><strong>Realizācija</strong><span aria-hidden="true">→</span><strong>Pārbaude</strong><span aria-hidden="true">→</span><strong>Uzlabojumi</strong></div><p>Funkcionāla prasība: aprēķināt kopsummu. Papildu prasība: izveidot Excel. Pieņemšanas kritērijs: 10 ieraksti, 35.00 EUR. Pēc pārbaudes atgriezies pie prasībām vai koda.</p><details><summary>Prasību piemērs</summary><p>Ievade: UTF-8 CSV ar category un amount_eur. Izvade: termināļa kopsavilkums. Kļūdainas rindas: norādīt rindas numuru, nepieskaitīt nepareizo summu. Avotu nemainīt.</p></details><div class="exercise l12-quiz" data-answer="0" data-explanation="Kritērijam jābūt pārbaudāmam."><strong>Ko nozīmē pieņemšanas kritērijs?</strong><label class="checkline"><input type="radio" name="l12q1" value="0"> Pārbaudāms sagaidāmais rezultāts</label><label class="checkline"><input type="radio" name="l12q1" value="1"> Vienmēr Flask</label><label class="checkline"><input type="radio" name="l12q1" value="2"> Faila nosaukums</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-problem"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="choose"><h2>3. Kā izvēlēties mini-projektu?</h2><p>A: standarta bibliotēka; B: papildus dati vai bibliotēkas; C: vairāku komponentu integrācija. Līmenis nav atzīme. Pabeigts A projekts ir vērtīgāks par nepabeigtu C.</p><div class="exercise"><label for="project-level">Atlasīt līmeni</label><select id="project-level"><option value="all">Visi</option><option value="A">A — pamata</option><option value="B">B — vidējs</option><option value="C">C — paplašināts</option></select><div class="grid-two" id="project-cards"><article class="panel l12-project" data-level="A"><h3>Izdevumu analizators <small>(A)</small></h3><p>CSV, dict, funkcijas</p><p><strong>Minimums:</strong> 10 rindas, kopsumma un kategorijas</p><p><strong>Bonuss:</strong> Pievieno kategorijas filtru</p></article><article class="panel l12-project" data-level="A"><h3>Tekstu analizators <small>(A)</small></h3><p>pathlib, str, dict</p><p><strong>Minimums:</strong> Vārdu/rindu skaits un biežumi</p><p><strong>Bonuss:</strong> Saglabā CSV rezultātu</p></article><article class="panel l12-project" data-level="A–B"><h3>Uzdevumu saraksts <small>(A–B)</small></h3><p>JSON vai SQLite</p><p><strong>Minimums:</strong> Pievieno un apskata saglabātus uzdevumus</p><p><strong>Bonuss:</strong> Atzīmē pabeigtos</p></article><article class="panel l12-project" data-level="B"><h3>Excel atskaite <small>(B)</small></h3><p>Pandas, openpyxl</p><p><strong>Minimums:</strong> Apvieno trīs CSV; grupē; eksportē</p><p><strong>Bonuss:</strong> Pievieno diagrammu</p></article><article class="panel l12-project" data-level="B"><h3>Latvijas laikapstākļi <small>(B)</small></h3><p>REST API, Pandas</p><p><strong>Minimums:</strong> Analizē vismaz divas pilsētas no kursa parauga</p><p><strong>Bonuss:</strong> Izvēles dzīvs API ar timeout</p></article><article class="panel l12-project" data-level="B"><h3>Tīmekļa datu apkopotājs <small>(B)</small></h3><p>BeautifulSoup, CSV</p><p><strong>Minimums:</strong> Izgūst datus no lokāla HTML parauga</p><p><strong>Bonuss:</strong> Atļauts tīmekļa avots</p></article><article class="panel l12-project" data-level="B–C"><h3>Recepšu datubāze <small>(B–C)</small></h3><p>JSON, SQLite</p><p><strong>Minimums:</strong> Importē datus, vaicājumi un grupēšana</p><p><strong>Bonuss:</strong> Parametrizēts filtrs</p></article><article class="panel l12-project" data-level="C"><h3>Flask datu panelis <small>(C)</small></h3><p>Flask, SQLite, Jinja</p><p><strong>Minimums:</strong> HTML un JSON no vieniem datiem</p><p><strong>Bonuss:</strong> Filtrs un HTTP testi</p></article></div><p id="project-count" role="status"></p></div><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/README.md">Pilns projektu katalogs un izvēles vadlīnijas</a>. Var izvēlēties arī savu ideju.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Svarīga ir funkcionalitāte un izpratne."><strong>Kurš projekts ir labāks?</strong><label class="checkline"><input type="radio" name="l12q2" value="0"> Nepabeigts C ar daudzām bibliotēkām</label><label class="checkline"><input type="radio" name="l12q2" value="1"> Pabeigts, saprotams A</label><label class="checkline"><input type="radio" name="l12q2" value="2"> Tas, kuram garākais kods</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-choose"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="mvp"><h2>4. Minimālais strādājošais risinājums</h2><p>MVP (minimum viable product) šeit nozīmē mazāko pilnībā strādājošo versiju. Sākumā aprēķins no trim vērtībām, pēc tam CSV, validācija un dokumentācija. Vēlāk izvēlies Excel, SQLite vai tīmekli, ja tas noder.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-mvp">Kopēt</button></div><pre><code id="c-mvp">amounts = [215, 150, 165]
-print(sum(amounts), 'centi')</code></pre></div><details><summary>Kontrolrezultāts</summary>530 centi. Naudas aprēķinam piemēra projektā izmantojam veselus centus, nevis float.</details><div class="exercise"><h3>Arhitektūras veidotājs</h3><div class="grid-two"><div><label for="arch-source">Ievade</label><select id="arch-source"><option value="csv">CSV</option><option value="json">JSON</option><option value="api">REST API</option><option value="html">HTML</option></select></div><div><label for="arch-process">Apstrāde</label><select id="arch-process"><option value="python">Python</option><option value="pandas">Pandas</option></select></div><div><label for="arch-storage">Glabāšana</label><select id="arch-storage"><option value="none">Atmiņā</option><option value="file">CSV/JSON</option><option value="sqlite">SQLite</option></select></div><div><label for="arch-output">Izvade</label><select id="arch-output"><option value="cli">Terminālis</option><option value="excel">Excel</option><option value="plot">Diagramma</option><option value="flask">Flask</option></select></div></div><div class="l12-flow" id="arch-flow" aria-label="Izvēlētā arhitektūra"></div><pre id="arch-out" class="output" role="status"></pre><p class="muted">Konceptuāls modelis. Kombinācijai pašam jāizveido datu pārveidošana un jāinstalē tikai vajadzīgās pakotnes.</p></div><div class="exercise l12-quiz" data-answer="1" data-explanation="Vispirms panāc darbojošos minimumu."><strong>Kas ir MVP?</strong><label class="checkline"><input type="radio" name="l12q3" value="0"> Maksimāli sarežģīta sistēma</label><label class="checkline"><input type="radio" name="l12q3" value="1"> Vismazākā strādājošā versija</label><label class="checkline"><input type="radio" name="l12q3" value="2"> Tikai diagramma</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-mvp"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="pipeline"><h2>5. Pilns datu apstrādes cikls</h2><p>Vienu datu kopu var apstrādāt četros veidos. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses.csv">Kursa expenses.csv</a> satur 10 rindas. Kopsumma 35.00 EUR.</p><div class="l12-flow" role="img" aria-label="CSV → Validācija → Grupēšana → SQLite / Excel → Rezultāts"><strong>CSV</strong><span aria-hidden="true">→</span><strong>Validācija</strong><span aria-hidden="true">→</span><strong>Grupēšana</strong><span aria-hidden="true">→</span><strong>SQLite / Excel</strong><span aria-hidden="true">→</span><strong>Rezultāts</strong></div><div class="exercise"><h3>Izdevumu paneļa simulācija</h3><label for="expense-filter">Kategorija</label><select id="expense-filter"><option value="all">Visas</option><option value="books">Grāmatas</option><option value="food">Pārtika</option><option value="household">Mājsaimniecība</option><option value="transport">Transports</option><option value="unknown">Nezināma</option></select><p id="expense-total" role="status"></p><div id="expense-bars" class="l12-bars"></div><pre id="expense-json" class="output"></pre><p class="muted">JavaScript modelis ar kursa datiem; reālo SQL un Flask izpilda lokāli.</p></div><div class="grid-two"><article class="panel"><h3>V1 · Python</h3><p>Bez pip; CSV un vārdnīca</p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_expense_summary.py">Python kods</a></article><article class="panel"><h3>V2 · Pandas</h3><p>Excel atskaite</p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_expense_report.py">Python kods</a></article><article class="panel"><h3>V3 · SQLite</h3><p>Atkārtojams imports</p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_expense_database.py">Python kods</a></article><article class="panel"><h3>V4 · Flask</h3><p>HTML un JSON, tikai lasīšana</p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_dashboard/app.py">Python kods</a></article></div><div class="code-box"><div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-run">Kopēt</button></div><pre><code id="c-run">python lessons/12_final_project/01_expense_summary.py
-python -m pip install -r lessons/12_final_project/requirements-analysis.txt
-python lessons/12_final_project/02_expense_report.py
-python lessons/12_final_project/03_expense_database.py
-python -m pip install -r lessons/12_final_project/expense_dashboard/requirements.txt
-python lessons/12_final_project/expense_dashboard/app.py</code></pre></div><p>V4: atver <code>http://127.0.0.1:5000/</code>; Ctrl+C aptur serveri. V2/V3 pārraksta tikai savus mācību rezultātus <code>output/lesson12/</code>, ne avotus. V3 imports ir atkārtojams bez rindu dublēšanās.</p><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Pilnais notebook</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Colab</a>.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Veseli centi ļauj precīzi summēt šī piemēra naudas vērtības."><strong>Kāpēc summas glabāt centos?</strong><label class="checkline"><input type="radio" name="l12q4" value="0"> Lai izmantotu vairāk atmiņas</label><label class="checkline"><input type="radio" name="l12q4" value="1"> Lai izvairītos no float noapaļošanas kļūdām</label><label class="checkline"><input type="radio" name="l12q4" value="2"> Lai SQL nebūtu vajadzīgs</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-pipeline"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="structure"><h2>6. Programmas struktūra</h2><p>Atdali datu lasīšanu, aprēķinu un izvadi. Funkcija saņem argumentu un atgriež vērtību; tests to izsauc bez termināļa vai tīmekļa servera.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-function">Kopēt</button></div><pre><code id="c-function">def calculate_total(amounts):
+<html lang="lv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="No trim pirkumiem līdz Excel atskaitei, datubāzei un Flask panelim. Patstāvīgs darbs un turpmākās mācības.">
+    <title>12. nodarbība — No Python skripta līdz lietotnei | RTU</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/lesson12.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="../../index.html">⌘ Python pamati <small>RTU · 2026/27</small>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-menu">☰ Izvēlne</button>
+        <nav id="site-menu" aria-label="Galvenā navigācija">
+          <a href="../../index.html">Sākums</a>
+          <a href="../../index.html#nodarbibas">Nodarbības</a>
+          <a href="../../resources/index.html">Resursi</a>
+          <a href="../../resources/git-vscode.html">Git ceļvedis</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="shell lesson-layout">
+        <aside class="toc" aria-label="Nodarbības saturs">
+          <strong>12. nodarbība</strong>
+          <p id="progress-count" class="muted">0 / 12 sadaļas atzīmētas</p>
+          <a href="#review">1. Ko mēs esam apguvuši?</a>
+          <a href="#problem">2. No problēmas līdz risinājumam</a>
+          <a href="#mvp">3. No vienkārša skripta līdz funkcijām</a>
+          <a href="#records">4. No saraksta līdz strukturētiem datiem</a>
+          <a href="#files">5. No datiem līdz atskaitei</a>
+          <a href="#pipeline">6. Viena problēma — četri risinājumi</a>
+          <a href="#structure">7. Kā organizēt lielāku programmu?</a>
+          <a href="#debug">8. Kā pārliecināties, ka programma darbojas?</a>
+          <a href="#docs">9. Kā padarīt programmu lietojamu citiem?</a>
+          <a href="#practice">10. Praktiskais darbs un projektu idejas</a>
+          <a href="#work">11. No mācību piemēra līdz reālai lietotnei</a>
+          <a href="#road">12. Kurp tālāk ar Python?</a>
+        </aside>
+        <article class="lesson-content lesson12 data-lesson">
+          <figure class="lesson-hero">
+            <a href="../../assets/img/lesson12-riga.png">
+              <img src="../../assets/img/lesson12-riga.png" alt="Vecrīga pāri Daugavai. Python pamati savieno datu analīzi, tīmekli, API un automatizāciju.">
+            </a>
+          </figure>
+          <span class="eyebrow">2026. gada 22. decembris · 17:45–21:40</span>
+          <h1>No Python skripta līdz lietotnei</h1>
+          <p class="lead">Cik iztērējām pārtikai? Sāksim ar trim pirkumiem un izveidosim atskaiti, kuru var pārbaudīt, saglabāt un apskatīt pārlūkā.</p>
+          <p>Vari sekot piemēram, to papildināt vai izvēlēties savu ideju. Atveramās sadaļas vari izlaist. Noslēguma projekta prasības attiecas tikai uz grupām, kurās tas paredzēts.</p>
+          <div class="start">
+            <a href="#mvp">Sākt ar skriptu</a>
+            <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Palaist Colab</a>
+            <a href="#practice">Praktiskais darbs</a>
+            <a href="#road">Kurp tālāk?</a>
+          </div>
+          <details>
+            <summary>Visi materiāli un palaišanas instrukcijas</summary>
+            <p>
+              <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/README.md">Python piemēri</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/README.md">Dzīvā programmēšana</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/README.md">Uzdevumi</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/README.md">Idejas</a>
+            </p>
+            <ol>
+              <li>
+                <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb">Atkārtojums</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb">Atvērt Colab</a>
+              </li>
+              <li>
+                <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Skripts un datu apstrāde</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Atvērt Colab</a>
+              </li>
+              <li>
+                <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb">Testi un atkļūdošana</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb">Atvērt Colab</a>
+              </li>
+              <li>
+                <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb">Praktiskā darba burtnīca</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb">Atvērt Colab</a>
+              </li>
+              <li>
+                <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/04_real_world_data_analysis.ipynb">Papildus · Vides temati medijos</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/04_real_world_data_analysis.ipynb">Atvērt Colab</a>
+              </li>
+            </ol>
+          </details>
+          <p class="muted">Lapas demonstrācijas darbojas ar JavaScript. Python kodu palaid savā datorā vai Colab. Flask servera piemērs paredzēts vietējai palaišanai.</p>
+          <section id="review">
+            <h2>1. Ko mēs esam apguvuši?</h2>
+            <p>11. nodarbībā trīs mēnešu failos bija deviņi pirkumi par 70 EUR. Šodien izmantosim citu piemēru. Sāksim ar trim pirkumiem un sekosim tiem līdz pārlūka skatam.</p>
+            <div class="l12-flow">
+              <strong>1.–4. Dati un cikli</strong>
+              <span aria-hidden="true">→</span>
+              <strong>5.–7. Funkcijas un faili</strong>
+              <span aria-hidden="true">→</span>
+              <strong>8.–11. Datu avoti un lietotnes</strong>
+              <span aria-hidden="true">→</span>
+              <strong>12. Savs risinājums</strong>
+            </div>
+            <p>Izvēlies vienu pazīstamu tēmu un vienu, kuru gribi atkārtot. Pirms atbildes atvēršanas paredzi rezultātu.</p>
+            <div class="exercise">
+              <h3>Python zināšanu karte</h3>
+              <label for="topic-select">Izvēlies tēmu</label>
+              <select id="topic-select">
+                <option value="0">1. Python pamati</option>
+                <option value="1">2. Datu tipi</option>
+                <option value="2">3. Cikli un virknes</option>
+                <option value="3">4. Kolekcijas</option>
+                <option value="4">5. Funkcijas</option>
+                <option value="5">6. Faili un CSV</option>
+                <option value="6">7. Jupyter un JSON</option>
+                <option value="7">8. Web scraping</option>
+                <option value="8">9. REST API</option>
+                <option value="9">10. SQLite</option>
+                <option value="10">11. Automatizācija un Flask</option>
+              </select>
+              <p id="topic-desc"></p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span id="topic-lang">Python</span>
+                  <button type="button" data-copy="topic-code">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="topic-code"></code>
+                </pre>
+              </div>
+              <p id="topic-question"></p>
+              <details id="topic-details">
+                <summary>Atbilde</summary>
+                <p id="topic-answer"></p>
+              </details>
+              <p>
+                <a id="topic-link" href="../01-introduction/index.html">Atvērt nodarbību</a>
+              </p>
+              <label class="checkline">
+                <input id="topic-known" type="checkbox"> Es saprotu šo tēmu</label>
+              <p id="topic-count" role="status"></p>
+              <progress id="topic-progress" max="11" value="0"></progress>
+            </div>
+            <p>
+              <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb">Atkārtojuma darba lapa</a> · <a href="../11-automation-flask/index.html#practice">Iepriekšējais praktiskais darbs</a>
+            </p>
+            <div class="exercise l12-quiz" data-answer="1" data-explanation="Rezultātu salīdzina ar zināmu piemēru.">
+              <strong>Kas jāsaglabā, mainot tikai atskaites izskatu?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q0" value="0"> Faila paplašinājums</label>
+              <label class="checkline">
+                <input type="radio" name="l12q0" value="1"> Aprēķina rezultāts tiem pašiem datiem</label>
+              <label class="checkline">
+                <input type="radio" name="l12q0" value="2"> Visi mainīgo nosaukumi</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-review"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="problem">
+            <h2>2. No problēmas līdz risinājumam</h2>
+            <p>Kolēģe katru nedēļu vēlas uzzināt, cik iztērēts kopā un cik katrā kategorijā. Kā tu pārbaudīsi viņas atskaiti ar roku?</p>
+            <div class="l12-flow">
+              <strong>Ievade</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Pārbaude</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Aprēķins</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Izvade</strong>
+            </div>
+            <table class="l12-table">
+              <thead>
+                <tr>
+                  <th>Pirkums</th>
+                  <th>Kategorija</th>
+                  <th>Centi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Maize</td>
+                  <td>food</td>
+                  <td>215</td>
+                </tr>
+                <tr>
+                  <td>Biļete</td>
+                  <td>transport</td>
+                  <td>150</td>
+                </tr>
+                <tr>
+                  <td>Piens</td>
+                  <td>food</td>
+                  <td>165</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>Vispirms saskaiti visus trīs pirkumus. Tad atsevišķi saskaiti pārtikas izdevumus.</p>
+            <details>
+              <summary>Pārbaudi aprēķinu</summary>215 + 150 + 165 = 530 centi. Pārtikai iztērēti 380 centi, transportam 150. Kategoriju summām kopā jādod 530.</details>
+            <details class="deeper">
+              <summary>Padziļināti · Ko iekļaut pirmajā versijā?</summary>
+              <p>Vienojies par ievadi, mērvienību un pārbaudāmu rezultātu. Pirmā versija ir gatava, kad vari parādīt pareizu kopsummu. Pirms Excel pievienošanas noskaidro, kam vajag failu un kā to izmantos.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="0" data-explanation="Skaitli var neatkarīgi aprēķināt ar roku.">
+              <strong>Kuru prasību var pārbaudīt ar šiem datiem?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q1" value="0"> Pārtikas izdevumi ir 380 centi</label>
+              <label class="checkline">
+                <input type="radio" name="l12q1" value="1"> Ērta sistēma</label>
+              <label class="checkline">
+                <input type="radio" name="l12q1" value="2"> Moderns izskats</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-problem"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="mvp">
+            <h2>3. No vienkārša skripta līdz funkcijām</h2>
+            <p>Atver tukšu <code>izdevumi.py</code> vai <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">datu apstrādes piezīmju grāmatiņu</a>. Izpildi piemērus pa vienam. Visas summas ir centos.</p>
+            <h3>Ko mainīt, kad pirkumu ir simtiem?</h3>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-1">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-1">bread = 215
+ticket = 150
+milk = 165
+print(bread + ticket + milk)</code>
+              </pre>
+            </div>
+            <p>Viens saraksts ļauj apstrādāt arī ceturto pirkumu, nemainot ciklu. Izseko mainīgajam <code>total</code>. Tā vērtība mainās no 0 uz 215, 365 un 530.</p>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-2">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-2">amounts = [215, 150, 165]
+total = 0
+for amount in amounts:
+    total += amount
+print(total)</code>
+              </pre>
+            </div>
+            <h3>Kā to pašu aprēķināt citai nedēļai?</h3>
+            <p>Nosauc aprēķinu. Funkcija atdod skaitli ar <code>return</code>, tādēļ to varēsim izmantot gan testā, gan atskaitē. <code>assert</code> pārtrauc izpildi, ja pārbaude neizdodas.</p>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-3">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-3">def calculate_total(amounts):
     return sum(amounts)
 
-assert calculate_total([250, 350]) == 600
-assert calculate_total([]) == 0</code></pre></div><div class="code-box"><div class="code-toolbar"><span>Mapes</span><button type="button" data-copy="c-tree">Kopēt</button></div><pre><code id="c-tree">my_project/
-    main.py
-    expense_tools.py
-    test_expense_tools.py
-    README.md
-    requirements.txt  # tikai ja vajag
-    data/             # ievade
-    output/           # rezultāti</code></pre></div><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_tools.py">Kopīgās funkcijas</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_dashboard/database.py">SQL datu slānis</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/README.md">Dzīvā programmēšana</a>.</p><div class="exercise l12-quiz" data-answer="0" data-explanation="return padara rezultātu pieejamu citam kodam."><strong>Kāpēc atdalīt aprēķinu no print?</strong><label class="checkline"><input type="radio" name="l12q5" value="0"> Funkciju ir vieglāk atkārtoti lietot un testēt</label><label class="checkline"><input type="radio" name="l12q5" value="1"> print ir aizliegts</label><label class="checkline"><input type="radio" name="l12q5" value="2"> Moduļi ir obligāti katram skriptam</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-structure"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="debug"><h2>7. Kļūdu apstrāde un atkļūdošana</h2><p>SyntaxError: nederīga sintakse; runtime exception: izņēmums izpildes laikā; loģikas kļūda: programma darbojas, bet rezultāts nepareizs. Nolasi traceback pēdējo rindu, atrodi koda vietu, reproducē ar mazu ievadi, salabo un pārbaudi.</p><div class="exercise"><h3>Kļūdu laboratorija</h3><label for="bug-select">Kļūdas veids</label><select id="bug-select"><option value="types">Datu tipi</option><option value="logic">Loģika</option><option value="empty">Tukši dati</option><option value="syntax">Sintakse</option><option value="file">Nav faila</option></select><pre class="code-box l12-pre" id="bug-code"></pre><pre class="output" id="bug-result" role="status"></pre><button id="bug-fix" type="button">Parādīt labojumu</button><p id="bug-explanation"></p></div><p>VS Code: breakpoint, Run and Debug, Step Over, Variables. Pārbaudi aktīvo Python vidi un darba direktoriju, ja modulis vai fails nav atrasts.</p><details><summary>Ārēju datu validācijas politika</summary><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses_invalid.csv">expenses_invalid.csv</a>: 2 derīgas rindas (5.75 EUR), 4 noraidītas. NaN, tukša vērtība, abc, negatīva summa. Atmaksas citā projektā var būt atļautas; definē politiku. Šajā piemērā tās noraida, paziņo rindas numuru un CLI atgriež kodu 2.</p><div class="code-box"><div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-invalid">Kopēt</button></div><pre><code id="c-invalid">python lessons/12_final_project/01_expense_summary.py datasets/expenses_invalid.csv</code></pre></div></details><div class="exercise l12-quiz" data-answer="1" data-explanation="Salīdzini sagaidāmo un faktisko."><strong>Vai programma bez izņēmumiem vienmēr ir pareiza?</strong><label class="checkline"><input type="radio" name="l12q6" value="0"> Jā</label><label class="checkline"><input type="radio" name="l12q6" value="1"> Nē, iespējama loģikas kļūda</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-debug"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="testing"><h2>8. Programmas testēšana</h2><p>Tests definē sagaidāmo rezultātu pirms programmas palaišanas. Pārbaudi normālu ievadi, tukšu ievadi un kļūdainus datus. Assert nav ievades validācija, jo optimizētā režīmā to var izlaist.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-test">Kopēt</button></div><pre><code id="c-test">import unittest
 
-def total(amounts):
-    return sum(amounts)
+amounts = [215, 150, 165]
+print(calculate_total(amounts))
+assert calculate_total([]) == 0</code>
+              </pre>
+            </div>
+            <p>Pievieno 100 centus un paredzi jauno rezultātu. Tad atjauno sākuma datus. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/01_variables.py">01_variables.py</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/02_loop.py">02_loop.py</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/03_function.py">03_function.py</a>
+            </p>
+            <details class="deeper">
+              <summary>Padziļināti · Cikls vai sum()?</summary>
+              <p>Lieto <code>sum()</code>, ja skaitļi jau ir sagatavoti. Ciklā vari arī skaitīt nederīgās rindas. Tukšam sarakstam <code>sum([])</code> dod 0. Vidējai vērtībai tukšā sarakstā gan nav definēta dalītāja.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Kā pārbaudīt ātrumu?</summary>
+              <p>Izmēģini <code>python -m timeit "sum(range(1000000))"</code>. Salīdzini divas vienādi definētas darbības vienā datorā. Rezultāts raksturo šo eksperimentu.</p>
+            </details>
+            <div class="exercise">
+              <h3>Salīdzini programmas posmus</h3>
+              <label for="evolution">Izvēlies posmu</label>
+              <select id="evolution">
+                <option value="0">Trīs pirkumi</option>
+                <option value="1">Mainīgs pirkumu skaits</option>
+                <option value="2">Atkārtots aprēķins</option>
+                <option value="3">Kategorijas</option>
+                <option value="4">Pilns CSV fails</option>
+                <option value="5">Bojātas rindas</option>
+              </select>
+              <p id="change" role="status"></p>
+              <pre class="code-box l12-pre" id="changes"></pre>
+              <p>Dzeltenā krāsā izceltas jaunās rindas. <a id="step-file" href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/01_variables.py">Pilns skripts</a>
+              </p>
+            </div>
+            <div class="exercise l12-quiz" data-answer="1" data-explanation="Funkcija atgriež skaitli. print atgriež None.">
+              <strong>Kura izteiksme ļauj aprēķinam pieskaitīt vēl 100 centus?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q2" value="0"> print(530) + 100</label>
+              <label class="checkline">
+                <input type="radio" name="l12q2" value="1"> calculate_total(amounts) + 100</label>
+              <label class="checkline">
+                <input type="radio" name="l12q2" value="2"> amounts + 100</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-mvp"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="records">
+            <h2>4. No saraksta līdz strukturētiem datiem</h2>
+            <p>No skaitļa 215 vien nevar uzzināt pirkuma veidu. Katrā vārdnīcā sasaistīsim kategoriju ar summu.</p>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-4">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-4">records = [
+    {"category": "food", "amount_cents": 215},
+    {"category": "transport", "amount_cents": 150},
+    {"category": "food", "amount_cents": 165},
+]
 
-class TestTotal(unittest.TestCase):
-    def test_normal(self):
-        self.assertEqual(total([250, 350]), 600)
 
-    def test_empty(self):
-        self.assertEqual(total([]), 0)
+def summarize(records):
+    totals = {}
+    for row in records:
+        key = row["category"]
+        totals[key] = totals.get(key, 0) + row["amount_cents"]
+    return totals
 
-if __name__ == '__main__':
-    unittest.main()</code></pre></div><div class="exercise"><h3>Testu simulācija</h3><label for="test-impl">Implementācija</label><select id="test-impl"><option value="correct">sum(values)</option><option value="wrong">sum(values) + 1</option></select><button id="run-tests" type="button">Palaist simulāciju</button><pre id="test-out" class="output" role="status"></pre></div><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/test_expense_tools.py">Reālie unittest testi</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb">Testēšanas notebook</a>. Flask test_client pārbauda HTTP 200/405 un filtrus bez servera.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Pārbaudes palīdz atrast slēptas kļūdas."><strong>Ko pārbauda robežgadījums?</strong><label class="checkline"><input type="radio" name="l12q7" value="0"> Tikai parasto ievadi</label><label class="checkline"><input type="radio" name="l12q7" value="1"> Ievadi pie īpašas robežas, piem., tukšu sarakstu</label><label class="checkline"><input type="radio" name="l12q7" value="2"> Tikai interneta ātrumu</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-testing"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="docs"><h2>9. Dokumentācija un reproducējamība</h2><p>README: problēma, Python versija, instalēšana, palaišana, ievade un izvade, testi un ierobežojumi. Ja vajag trešo pušu pakotnes, pieraksti atkarības. Izmanto atsevišķu .venv; nepublicē paroles, privātus failus vai .venv.</p><div class="code-box"><div class="code-toolbar"><span>Terminālis</span><button type="button" data-copy="c-venv">Kopēt</button></div><pre><code id="c-venv">python -m venv .venv
-# Aktivizē atbilstoši savai OS (skat. uzstādīšanas ceļvedi)
-python -m pip install -r requirements.txt
-python main.py</code></pre></div><p>Ja nav ārēju pakotņu, requirements.txt nav nepieciešams. GitHub publicēšana nav obligāta. Pārbaudi, vai cits cilvēks var palaist projektu no tīras mapes.</p><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/TEMPLATE.md">README sagatave</a> · <a href="../../resources/git-vscode.html">Git un VS Code</a>.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Citai personai jāspēj atkārtot rezultātu."><strong>Ko vajag reproducējamībai?</strong><label class="checkline"><input type="radio" name="l12q8" value="0"> Tikai ekrānattēlu</label><label class="checkline"><input type="radio" name="l12q8" value="1"> Palaišanas instrukcijas, datus un atkarības</label><label class="checkline"><input type="radio" name="l12q8" value="2"> Obligāti publisku GitHub kontu</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-docs"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="practice"><h2>10. Patstāvīgais mini-projekts</h2><p>Izvēlies projektu, uzraksti minimumu, pārbaudi, uzlabo. Ja nav savas idejas, izmanto izdevumu starteri vai teksta analizatoru. Pirmais kontrolpunkts: 10 rindas, 35.00 EUR. Nepieciešamas vismaz divas ievades pārbaudes un viens robežgadījums.</p><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/README.md">Uzdevumi un kontrolrezultāti</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/starter.py">Sākuma kods</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb">Darba burtnīca Colab</a>.</p><div class="exercise"><h3>Mana projekta gatavība</h3><progress id="project-progress" max="10" value="0"></progress><p id="check-count" role="status"></p><label class="checkline"><input type="checkbox" data-project-check="0"> Problēma definēta</label><label class="checkline"><input type="checkbox" data-project-check="1"> Programmu var palaist</label><label class="checkline"><input type="checkbox" data-project-check="2"> Saprotami nosaukumi un funkcijas</label><label class="checkline"><input type="checkbox" data-project-check="3"> Paredzētais rezultāts</label><label class="checkline"><input type="checkbox" data-project-check="4"> Divi ievades piemēri</label><label class="checkline"><input type="checkbox" data-project-check="5"> Kļūdas vai robežgadījums</label><label class="checkline"><input type="checkbox" data-project-check="6"> README ar palaišanas instrukciju</label><label class="checkline"><input type="checkbox" data-project-check="7"> Varu izskaidrot kodu</label><label class="checkline"><input type="checkbox" data-project-check="8"> Nav paroļu vai privātu datu</label><label class="checkline"><input type="checkbox" data-project-check="9"> Gatavs demonstrācijai</label><button type="button" id="reset-checks">Atiestatīt projekta kontrolsarakstu</button><p class="muted">Saglabājas šajā pārlūkā; nav vērtējums un netiek nosūtīts pasniedzējam.</p></div><div class="exercise l12-quiz" data-answer="0" data-explanation="MVP vispirms."><strong>Ko darīt, ja C projekts neizdodas?</strong><label class="checkline"><input type="radio" name="l12q9" value="0"> Samazināt tvērumu līdz strādājošai versijai</label><label class="checkline"><input type="radio" name="l12q9" value="1"> Atmest visus testus</label><label class="checkline"><input type="radio" name="l12q9" value="2"> Pievienot vairāk bibliotēku</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-practice"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="demo"><h2>11. Projekta demonstrēšana</h2><p>3 minūšu demonstrācija: problēma (30 s), palaišana un divi piemēri (90 s), koda lēmums un robežgadījums (45 s), nākamais uzlabojums (15 s). Lielai grupai: atlasītas demonstrācijas, pāru pārbaude vai iesniegta dokumentācija.</p><table class="l12-table"><thead><tr><th>Kritērijs</th><th>Ieteiktais svars</th></tr></thead><tbody><tr><td>Funkcionalitāte</td><td>30%</td></tr><tr><td>Izpratne un skaidrojums</td><td>25%</td></tr><tr><td>Koda struktūra</td><td>15%</td></tr><tr><td>Testi un kļūdas</td><td>15%</td></tr><tr><td>Dokumentācija</td><td>10%</td></tr><tr><td>Demonstrācija</td><td>5%</td></tr></tbody></table><p class="notice">Pašvērtējuma piemērs, ne oficiāla atzīmju skala. Vērtēšanu saskaņo ar kursa organizatoru.</p><p>Izmanto MI rīkus kā palīgus tikai atbilstoši kursa nosacījumiem; pārbaudi ģenerēto kodu, norādi palīdzību un spēj izskaidrot savu risinājumu.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Parādi, kā risinājums darbojas."><strong>Kas jārāda demonstrācijā?</strong><label class="checkline"><input type="radio" name="l12q10" value="0"> Tikai slaidi</label><label class="checkline"><input type="radio" name="l12q10" value="1"> Strādājoša programma un pārbaudes</label><label class="checkline"><input type="radio" name="l12q10" value="2"> Tikai koda rindu skaits</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-demo"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<section id="road"><h2>12. Kurp tālāk ar Python?</h2><p>Turpini ar sev noderīgu projektu. Nākamās tēmas nav obligātas instalēšanas prasības noslēguma nodarbībā.</p><div class="l12-road"><article class="panel"><h3>Datu analīze</h3><p>Pandas, NumPy</p><a href="https://pandas.pydata.org/docs/">Dokumentācija</a></article><article class="panel"><h3>Web izstrāde</h3><p>Flask, Django, FastAPI</p><a href="https://docs.djangoproject.com/">Dokumentācija</a></article><article class="panel"><h3>Automatizācija</h3><p>Office, Playwright</p><a href="https://playwright.dev/python/">Dokumentācija</a></article><article class="panel"><h3>Datu inženierija</h3><p>SQL, ETL</p><a href="https://docs.python.org/3/library/sqlite3.html">Dokumentācija</a></article><article class="panel"><h3>MI un mašīnmācīšanās</h3><p>scikit-learn, PyTorch</p><a href="https://scikit-learn.org/stable/">Dokumentācija</a></article><article class="panel"><h3>Darbvirsmas lietotnes</h3><p>Tkinter, PySide</p><a href="https://docs.python.org/3/library/tkinter.html">Dokumentācija</a></article><article class="panel"><h3>Programmatūras izstrāde</h3><p>Git, testi, OOP</p><a href="https://docs.python.org/3/tutorial/">Dokumentācija</a></article></div><details><summary>Objektorientētā programmēšana — praktisks papildinājums</summary><p>Klase ir objekta veidne; instance ir konkrēts objekts. __init__ inicializē, self apzīmē instanci. Kapsulēšana apvieno datus un metodes; _cents ir konvencija, ne stingra privātuma robeža. Mantošana specializē klasi, polimorfisms ļauj vienādi izsaukt dažādu objektu metodes.</p><div class="code-box"><div class="code-toolbar"><span>Python</span><button type="button" data-copy="c-oop">Kopēt</button></div><pre><code id="c-oop">class Report:
-    def __init__(self, cents):
-        self._cents = tuple(cents)
 
-    def render(self):
-        return str(sum(self._cents))
+totals = summarize(records)
+print(totals)
+print(sum(totals.values()))</code>
+              </pre>
+            </div>
+            <p>Ja kategorija vēl nav sastapta, <code>get(key, 0)</code> dod sākuma vērtību 0. Kad pienāk piens, pārtikas summa pieaug no 215 līdz 380. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/04_categories.py">04_categories.py</a>
+            </p>
+            <details class="deeper">
+              <summary>Padziļināti · Filtrēšana ar saraksta izteiksmi</summary>
+              <p>Izmēģini <code>[r["amount_cents"] for r in records if r["category"] == "food"]</code>. Iegūsi <code>[215, 165]</code>. Kā mainīsies rezultāts, ja atlasīsi grāmatas?</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · defaultdict un Counter</summary>
+              <p>Pēc <code>from collections import defaultdict, Counter</code> vari sākt ar <code>totals = defaultdict(int)</code> un pieskaitīt ar <code>totals[key] += row["amount_cents"]</code>. Savukārt <code>Counter(r["category"] for r in records)</code> skaita pirkumus. Divi pārtikas pirkumi kopā izmaksā 380 centus.</p>
+            </details>
+            <div class="exercise">
+              <h3>Izseko vienam pirkumam</h3>
+              <label for="format-view">Kā izskatās maizes pirkums?</label>
+              <select id="format-view">
+                <option>CSV</option>
+                <option>Python dict</option>
+                <option>Pandas DataFrame</option>
+                <option>SQLite</option>
+                <option>JSON</option>
+                <option>HTML</option>
+              </select>
+              <pre class="output" id="representation" aria-live="polite"></pre>
+              <p id="format-note"></p>
+            </div>
+            <div class="exercise l12-quiz" data-answer="1" data-explanation="Otro argumentu izmanto, ja atslēgas trūkst.">
+              <strong>Ko atgriež totals.get("books", 0), ja grāmatas nav pirktas?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q3" value="0"> None</label>
+              <label class="checkline">
+                <input type="radio" name="l12q3" value="1"> 0</label>
+              <label class="checkline">
+                <input type="radio" name="l12q3" value="2"> KeyError</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-records"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="files">
+            <h2>5. No datiem līdz atskaitei</h2>
+            <p>Pirmās trīs rindas failā <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses.csv">expenses.csv</a> jau pazīsti. Visās desmit rindās kopā ir 3500 centi. Saglabā CSV blakus <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/05_csv.py">05_csv.py</a> vai izmanto <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Colab ar iebūvētiem datiem</a>. Skripts prot atrast arī repozitorija kopiju.</p>
+            <p>Faila laukus saņemam kā tekstu. Šis fragments pieņem, ka summas jau pārbaudītas. Funkciju <code>summarize</code> pārņemam no iepriekšējā soļa.</p>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-5">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-5">import csv
+from decimal import Decimal
+from pathlib import Path
 
-class DetailedReport(Report):
-    def render(self):
-        return f'{len(self._cents)} rindas: {super().render()}'
+path = Path(__file__).with_name("expenses.csv")
+if not path.exists():
+    path = Path(__file__).resolve().parents[4] / "datasets" / "expenses.csv"
 
-for report in [Report([250, 350]), DetailedReport([250, 350])]:
-    print(report.render())</code></pre></div><p><a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/05_oop_bonus.py">Izpildāms piemērs</a>. Vienkāršam projektam funkcijas bieži ir pietiekamas.</p></details><details><summary>Python un MI</summary><p>Atšķir klasisku mašīnmācīšanos no valodas modeļiem; pārbaudi rezultātus un datu privātumu.</p></details><details><summary>Darbvirsmas GUI</summary><p>Tkinter var izveidot logu bez HTTP servera.</p></details><details><summary>Django un FastAPI</summary><p>Django piedāvā plašāku struktūru, FastAPI orientējas uz API; Flask ir viegls sākums.</p></details><details><summary>Procesu automatizācija</summary><p>Playwright pārlūkam, openpyxl Excel, python-docx dokumentiem. Ievēro atļaujas.</p></details><details><summary>Profesionālā vide</summary><p>Git, Ruff, uv un CI palīdz uzturēt projektus, bet nav nepieciešami katram iesācēja skriptam.</p></details><details><summary>Veiktspēja</summary><p>Mēri ar timeit un cProfile pirms optimizācijas.</p></details><details><summary>MI palīgi</summary><p>Pārbaudi piedāvāto kodu, izmanto testus, nepārsūti privātus datus.</p></details><p><a href="https://github.com/ValRCS/Python_RTU_2024_25/tree/main/topic_16_road_ahead">2024/25 Road Ahead piemēri</a> · <a href="https://docs.python.org/3/">Python dokumentācija</a> · <a href="https://digitalasprasmes.lv/module_nva/python.php">Kursa apraksts</a>.</p><div class="exercise l12-quiz" data-answer="1" data-explanation="Mērķtiecīga prakse nostiprina prasmes."><strong>Kā vislabāk turpināt?</strong><label class="checkline"><input type="radio" name="l12q11" value="0"> Uzreiz instalēt visas bibliotēkas</label><label class="checkline"><input type="radio" name="l12q11" value="1"> Izvēlēties mazu praktisku projektu un pakāpeniski mācīties</label><label class="checkline"><input type="radio" name="l12q11" value="2"> Nekad neatgriezties pie pamatiem</label><button type="button">Pārbaudīt</button><p class="feedback" role="status" aria-live="polite"></p></div><label class="checkline"><input type="checkbox" data-progress="lesson12-road"> Es saprotu šo sadaļu un esmu izmēģinājis piemērus.</label></section>
-<nav class="lesson-nav"><a href="../11-automation-flask/index.html">← 11. nodarbība</a><a href="../../index.html">Visas nodarbības →</a></nav></article></div></main><footer class="footer"><div class="shell">RTU · Python programmēšanas pamati · <a href="https://github.com/ValRCS/Python_RTU_2026_27">Kursa repozitorijs</a> · 2026/27</div></footer><script src="../../assets/js/main.js" defer></script><script src="../../assets/js/lesson12.js" defer></script></body></html>
+records = []
+with path.open(encoding="utf-8-sig", newline="") as stream:
+    for row in csv.DictReader(stream):
+        cents = int(Decimal(row["amount_eur"]) * 100)
+        records.append({"category": row["category"], "amount_cents": cents})
+
+
+print(summarize(records))</code>
+              </pre>
+            </div>
+            <p>Salīdzini ar savu rezultātu. Grāmatām iztērēti 1560, pārtikai 1350, mājsaimniecībai 290 un transportam 300 centi.</p>
+            <h3>Ko darīt, ja cena nav skaitlis?</h3>
+            <p>Lejupielādē <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses_invalid.csv">expenses_invalid.csv</a> un <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/06_validation.py">06_validation.py</a> vienā mapē. Pirms palaišanas atzīmē, kuras rindas pieņemtu. Programma ziņo par četrām kļūdām un saskaita divas derīgas summas, kopā 575 centus. Šajā piemērā atmaksas neapstrādājam.</p>
+            <details class="deeper">
+              <summary>Padziļināti · CSV, JSON vai Excel?</summary>
+              <p>CSV der vienai tabulai. JSON saglabā arī ligzdotus sarakstus. Excel darbgrāmatā kolēģe var saņemt gan sākotnējos datus, gan kopsavilkumu atsevišķās lapās.</p>
+            </details>
+            <details class="deeper">
+              <summary>Padziļināti · Failu ceļi un UTF-8</summary>
+              <p>Skriptā <code>Path(__file__).with_name("expenses.csv")</code> meklē blakus skriptam. Jupyter vidē pārbaudi <code>Path.cwd()</code>. Kodējums <code>utf-8-sig</code> nolasa arī UTF-8 failu ar sākuma marķieri BOM.</p>
+            </details>
+            <details class="deeper">
+              <summary>Padziļināti · Kāpēc veseli centi?</summary>
+              <p>Decimāldaļas, piemēram, 0.1, binārajā float bieži var saglabāt tikai aptuveni. Lasām <code>Decimal("2.15")</code> no teksta. Pirms <code>int()</code> pārbaudām, vai summa ir galīga un atbilst veseliem centiem. Citādi 2.159 tiktu klusi saīsināts.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Datu kvalitātes politika</summary>
+              <p>V1 ziņo par nederīgajām rindām un rāda daļēju rezultātu ar izejas kodu 2. V2 un V3 apstājas pirms atskaites vai datubāzes pārrakstīšanas, ja konstatē kļūdas. Salīdzini <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_tools.py">load_expenses un parse_cents</a>.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="2" data-explanation="Nezināma summa var mainīt atskaites ticamību.">
+              <strong>Ko darīt ar tukšu cenu?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q4" value="0"> Vienmēr ievietot nulli</label>
+              <label class="checkline">
+                <input type="radio" name="l12q4" value="1"> Pārrakstīt avotu</label>
+              <label class="checkline">
+                <input type="radio" name="l12q4" value="2"> Paziņot rindas numuru un piemērot saskaņoto kārtību</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-files"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="pipeline">
+            <h2>6. Viena problēma — četri risinājumi</h2>
+            <p>Kopīgais modulis nolasa un pārbauda CSV. Izvēlies, kur vajag rezultātu. Excel un SQLite var veidot neatkarīgi. Mūsu Flask panelim vajag SQLite datubāzi.</p>
+            <div class="branch">
+              <strong>CSV → expense_tools.py</strong>
+              <div>
+                <span>V1 → Terminālis</span>
+                <span>V2 → Excel</span>
+                <span>V3 → SQLite ↓<br>V4 → HTML un JSON</span>
+              </div>
+            </div>
+            <p>Lokāli izpako <a href="https://github.com/ValRCS/Python_RTU_2026_27/archive/refs/heads/main.zip">kursa ZIP</a> un atver termināli mapē, kur redzamas <code>lessons</code> un <code>datasets</code>. Izmanto savu Python vidi un vajadzības gadījumā raksti <code>python3</code>. V1 un V3 pietiek ar standarta bibliotēku.</p>
+            <details class="version">
+              <summary>V1 · Terminālis · Gribu ātri pārbaudīt citu failu.</summary>
+              <p>Kopīgo moduli papildina komandrindas argumenti (5., 6. un 11. nodarbība). <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_expense_summary.py">Pilns kods</a>
+              </p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Python fragments</span>
+                  <button type="button" data-copy="sample-6">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-6">records, errors = load_expenses(args.csv)
+for category, cents in summarize(records).items():
+    print(category, euros(cents))</code>
+                </pre>
+              </div>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Terminālis</span>
+                  <button type="button" data-copy="sample-7">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-7">python lessons/12_final_project/01_expense_summary.py</code>
+                </pre>
+              </div>
+              <p>10 rindas, kopā 35.00 EUR. Pievieno komandai datasets/expenses_invalid.csv un salīdzini kļūdas.</p>
+            </details>
+            <details class="version">
+              <summary>V2 · Excel · Kolēģei vajag failu ar divām lapām.</summary>
+              <p>Pandas grupē tās pašas derīgās rindas (9. un 11. nodarbība). <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_expense_report.py">Pilns kods</a>
+              </p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Python fragments</span>
+                  <button type="button" data-copy="sample-8">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-8">summary = frame.groupby("category", as_index=False)["amount_cents"].sum()</code>
+                </pre>
+              </div>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Terminālis</span>
+                  <button type="button" data-copy="sample-9">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-9">python -m pip install -r lessons/12_final_project/requirements-analysis.txt
+python lessons/12_final_project/02_expense_report.py</code>
+                </pre>
+              </div>
+              <p>output/lesson12/expenses_report.xlsx satur lapas Dati un Kopsavilkums.</p>
+            </details>
+            <details class="version">
+              <summary>V3 · SQLite · Datus vēlos saglabāt un atlasīt vēlāk.</summary>
+              <p>Ielādējam atsevišķus pirkumus. SQL tos grupē vaicājuma laikā (10. nodarbība). <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_expense_database.py">Pilns kods</a>
+              </p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>SQL fragments</span>
+                  <button type="button" data-copy="sample-10">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-10">SELECT category, SUM(amount_cents)
+FROM expenses GROUP BY category;</code>
+                </pre>
+              </div>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Terminālis</span>
+                  <button type="button" data-copy="sample-11">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-11">python lessons/12_final_project/03_expense_database.py</code>
+                </pre>
+              </div>
+              <p>output/lesson12/expenses.db. Atkārtots imports aizstāj mācību tabulas saturu. Pēc divām palaišanām joprojām ir 10 rindas.</p>
+            </details>
+            <details class="version">
+              <summary>V4 · Flask · Vēlos skatīt rezultātu pārlūkā.</summary>
+              <p>Vispirms palaid V3. Abi Flask maršruti lasa šo datubāzi (9.–11. nodarbība). <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_dashboard/app.py">Pilns kods</a>
+              </p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Python fragments</span>
+                  <button type="button" data-copy="sample-12">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-12">@app.get("/api/summary")
+def api_summary():
+    return report()</code>
+                </pre>
+              </div>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Terminālis</span>
+                  <button type="button" data-copy="sample-13">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-13">python -m pip install -r lessons/12_final_project/expense_dashboard/requirements.txt
+python lessons/12_final_project/expense_dashboard/app.py</code>
+                </pre>
+              </div>
+              <p>Atver http://127.0.0.1:5000/ un pēc tam /api/summary?category=food tajā pašā serverī. Pieci pirkumi, 1350 centi. Apturi ar Ctrl+C.</p>
+            </details>
+            <p>Panelī izvēlies pārtiku. Atrodi tos pašus piecus pirkumus CSV failā. Ko iegūsi, atlasot nezināmu kategoriju?</p>
+            <div class="exercise">
+              <h3>Izdevumu paneļa simulācija</h3>
+              <label for="expense-filter">Kategorija</label>
+              <select id="expense-filter">
+                <option value="all">Visas</option>
+                <option value="books">Grāmatas</option>
+                <option value="food">Pārtika</option>
+                <option value="household">Mājsaimniecība</option>
+                <option value="transport">Transports</option>
+                <option value="unknown">Nezināma</option>
+              </select>
+              <p id="expense-total" role="status"></p>
+              <div id="expense-bars" class="l12-bars"></div>
+              <pre id="expense-json" class="output"></pre>
+              <p class="muted">JavaScript modelis ar kursa datiem; reālo SQL un Flask izpilda lokāli.</p>
+            </div>
+            <div class="exercise">
+              <h3>Kuru rīku izvēlēties?</h3>
+              <label for="scenario">Situācija</label>
+              <select id="scenario">
+                <option>Iknedēļas CSV kopsumma terminālī</option>
+                <option>50 Excel failu apvienošana</option>
+                <option>Datu glabāšana un SQL vaicājumi</option>
+                <option>Atskaites apskate pārlūkā</option>
+                <option>Ārēja pakalpojuma JSON dati</option>
+              </select>
+              <label for="tool-choice">Tava izvēle</label>
+              <select id="tool-choice">
+                <option>csv</option>
+                <option>Pandas un openpyxl</option>
+                <option>SQLite</option>
+                <option>Flask</option>
+                <option>HTTP klients</option>
+              </select>
+              <button id="advise">Pārbaudīt izvēli</button>
+              <p id="advice" role="status"></p>
+            </div>
+            <details class="explore">
+              <summary>Tālākai izpētei · Izveido savu datu plūsmu</summary>
+              <div class="exercise">
+                <h3>Arhitektūras veidotājs</h3>
+                <div class="grid-two">
+                  <div>
+                    <label for="arch-source">Ievade</label>
+                    <select id="arch-source">
+                      <option value="csv">CSV</option>
+                      <option value="json">JSON</option>
+                      <option value="api">REST API</option>
+                      <option value="html">HTML</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="arch-process">Apstrāde</label>
+                    <select id="arch-process">
+                      <option value="python">Python</option>
+                      <option value="pandas">Pandas</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="arch-storage">Glabāšana</label>
+                    <select id="arch-storage">
+                      <option value="none">Atmiņā</option>
+                      <option value="file">CSV/JSON</option>
+                      <option value="sqlite">SQLite</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="arch-output">Izvade</label>
+                    <select id="arch-output">
+                      <option value="cli">Terminālis</option>
+                      <option value="excel">Excel</option>
+                      <option value="plot">Diagramma</option>
+                      <option value="flask">Flask</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="l12-flow" id="arch-flow" aria-label="Izvēlētā arhitektūra"></div>
+                <pre id="arch-out" class="output" role="status"></pre>
+                <p class="muted">Konceptuāls modelis. Kombinācijai pašam jāizveido datu pārveidošana un jāinstalē tikai vajadzīgās pakotnes.</p>
+              </div>
+            </details>
+            <details class="deeper">
+              <summary>Padziļināti · Kā filtrs sasniedz datubāzi?</summary>
+              <p>Flask nolasa category, un <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_dashboard/database.py">query_summary</a> nodod vērtību atsevišķi no SQL teksta ar <code>WHERE category = ?</code>. HTML un JSON izmanto vienu aprēķinu. Pārbaudi arī nezināmu kategoriju.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="1" data-explanation="V4 lasa expenses.db.">
+              <strong>Kas vispirms vajadzīgs mūsu Flask panelim?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q5" value="0"> Excel atskaite</label>
+              <label class="checkline">
+                <input type="radio" name="l12q5" value="1"> V3 izveidota datubāze</label>
+              <label class="checkline">
+                <input type="radio" name="l12q5" value="2"> Publisks serveris</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-pipeline"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="structure">
+            <h2>7. Kā organizēt lielāku programmu?</h2>
+            <p>Ja vienu aprēķinu izmanto vairākas programmas, pārvieto to uz moduli. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_tools.py">expense_tools.py</a> glabā funkcijas, bet <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_expense_summary.py">01_expense_summary.py</a> apstrādā komandrindas argumentus un izdrukā rezultātu.</p>
+            <div class="l12-flow">
+              <strong>load_expenses()</strong>
+              <span aria-hidden="true">→</span>
+              <strong>summarize()</strong>
+              <span aria-hidden="true">→</span>
+              <strong>euros()</strong>
+              <span aria-hidden="true">→</span>
+              <strong>print()</strong>
+            </div>
+            <h3>Tu jau lieto objektus</h3>
+            <p>
+              <code>"Rīga".upper()</code> izsauc virknes metodi. Arī saraksta <code>append()</code> ir metode. Klase apraksta, kādi dati un darbības būs mūsu pirkuma objektam.</p>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-14">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-14">class Expense:
+    def __init__(self, category, cents):
+        self.category = category
+        self.cents = cents
+
+    def euros(self):
+        return self.cents / 100
+
+
+bread = Expense("food", 215)
+print(bread.category, bread.euros())</code>
+              </pre>
+            </div>
+            <p>
+              <code>bread</code> ir viena klasei <code>Expense</code> piederoša instance. <code>__init__</code> piešķir atribūtus, <code>self</code> apzīmē šo konkrēto objektu. Izveido biļeti par 150 centiem. Ko atgriezīs tās metode <code>euros()</code>? <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/07_object.py">07_object.py</a>
+            </p>
+            <p>Vienreizējai CSV atskaitei pietiek ar vārdnīcām un funkcijām. Klase noder, kad katram objektam ir savi dati un vienādas darbības.</p>
+            <details class="deeper">
+              <summary>Padziļināti · Iekapsulēšana un kompozīcija</summary>
+              <p>Klase var pārbaudīt summu izveides brīdī un piedāvāt metodes darbam ar to. Nosaukums <code>_cents</code> apzīmē iekšēju atribūtu pēc vienošanās. Atskaite, kurā glabājas vairāki Expense objekti, ir kompozīcijas piemērs.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Mantošana un polimorfisms</summary>
+              <p>
+                <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/05_oop_bonus.py">Report un DetailedReport</a> piedāvā vienu metodi <code>render()</code>. Apakšklase ar <code>super().render()</code> izmanto pamata versiju un pievieno rindu skaitu. Palaid piemēru un salīdzini abas izdrukas.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Datu klases un tipu norādes</summary>
+              <p>Izmēģini <code>from dataclasses import dataclass</code>, pirms klases raksti <code>@dataclass</code> un aizstāj savu __init__ ar laukiem <code>category: str</code> un <code>cents: int</code>. Tipu norādes pašas summas nepārbauda.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="0" data-explanation="Katram pirkumam ir savas atribūtu vērtības.">
+              <strong>Ko šajā piemērā apzīmē self?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q6" value="0"> Konkrēto pirkuma objektu</label>
+              <label class="checkline">
+                <input type="radio" name="l12q6" value="1"> Visu CSV failu</label>
+              <label class="checkline">
+                <input type="radio" name="l12q6" value="2"> Klases nosaukumu</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-structure"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="debug">
+            <h2>8. Kā pārliecināties, ka programma darbojas?</h2>
+            <span id="testing"></span>
+            <p>Pirms palaišanas pieraksti gaidīto rezultātu. Ja programma apstājas, izlasi kļūdas pēdējo rindu un atrodi savu failu izsaukumu ķēdē. Ja rezultāts ir aplams, samazini piemēru līdz dažām rindām.</p>
+            <div class="exercise">
+              <h3>Kļūdu laboratorija</h3>
+              <label for="bug-select">Kļūdas veids</label>
+              <select id="bug-select">
+                <option value="types">Datu tipi</option>
+                <option value="logic">Loģika</option>
+                <option value="empty">Tukši dati</option>
+                <option value="syntax">Sintakse</option>
+                <option value="file">Nav faila</option>
+              </select>
+              <pre class="code-box l12-pre" id="bug-code"></pre>
+              <pre class="output" id="bug-result" role="status"></pre>
+              <button id="bug-fix" type="button">Rādīt mājienu</button>
+              <p id="bug-explanation"></p>
+            </div>
+            <p>Atgriezies pie <code>calculate_total</code> un pārbaudi parastu ievadi, vienu pirkumu un tukšu sarakstu. <code>assert</code> palīdz pārbaudīt pieņēmumus. Ārējo datu pārbaudei lieto <code>if</code> un kļūdas apstrādi, jo optimizācijas režīmā assert var izlaist.</p>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Python</span>
+                <button type="button" data-copy="sample-15">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-15">assert calculate_total([215, 150, 165]) == 530
+assert calculate_total([215]) == 215
+assert calculate_total([]) == 0</code>
+              </pre>
+            </div>
+            <p>Simulatorā apzināti izvēlies kļūdaino funkciju un salīdzini trīs pārbaužu rezultātus.</p>
+            <div class="exercise">
+              <h3>Testu simulācija</h3>
+              <label for="test-impl">Implementācija</label>
+              <select id="test-impl">
+                <option value="correct">sum(values)</option>
+                <option value="wrong">sum(values) + 1</option>
+              </select>
+              <button id="run-tests" type="button">Palaist simulāciju</button>
+              <pre id="test-out" class="output" role="status"></pre>
+            </div>
+            <p>
+              <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/02_testing_and_debugging.ipynb">Izlabo kļūdas un palaid unittest</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/test_expense_tools.py">Projekta testi</a>
+            </p>
+            <details class="deeper">
+              <summary>Padziļināti · Atkļūdošana VS Code</summary>
+              <p>Atver 04_categories.py. Uzstādi pārtraukumpunktu uz pieskaitīšanas rindas. Izvēlies Run and Debug un ar Step Over vēro <code>key</code> un <code>totals</code>. Kurā reizē summa pārsniedz 215?</p>
+            </details>
+            <details class="deeper">
+              <summary>Padziļināti · Palaid unittest lokāli</summary>
+              <p>Atver <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/04_testing_live.py">vidējās vērtības testu</a>. Maini 20 uz 21, palaid vēlreiz, izlasi FAIL un atjauno pareizo rezultātu.</p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Terminālis</span>
+                  <button type="button" data-copy="sample-16">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-16">python lessons/12_final_project/live_coding/04_testing_live.py</code>
+                </pre>
+              </div>
+            </details>
+            <details class="deeper">
+              <summary>Padziļināti · Izņēmums vai loģikas kļūda?</summary>
+              <p>Mēģinot summēt virknes, saņemsi TypeError. Ja visus skaitļus izdali ar 2 neatkarīgi no skaita, programma var pabeigt darbu bez kļūdas paziņojuma. Tādēļ izvēlies arī trīs elementu testu.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="1" data-explanation="Trīs elementu piemērā kļūdainais dalītājs ir pamanāms.">
+              <strong>Kā atklāt, ka vidējās vērtības aprēķinā dalītājs vienmēr ir 2?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q7" value="0"> Pārbaudīt tikai divus skaitļus</label>
+              <label class="checkline">
+                <input type="radio" name="l12q7" value="1"> Pārbaudīt trīs skaitļus ar zināmu vidējo</label>
+              <label class="checkline">
+                <input type="radio" name="l12q7" value="2"> Pārdēvēt failu</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-debug"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="docs">
+            <h2>9. Kā padarīt programmu lietojamu citiem?</h2>
+            <p>Iedod kolēģim īsu instrukciju un pārbaudi, vai viņš spēj atkārtot rezultātu. Piemēram, šādu tekstu var ievietot README failā.</p>
+            <blockquote>Atver izpakotā kursa galveno mapi. Vajadzīgs Python 3. Papildu pakotnes nav jāinstalē. Palaid zemāk redzamo komandu. Programma nolasa datasets/expenses.csv un terminālī izdrukā 10 pirkumu kopsummu 35.00 EUR.</blockquote>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>Terminālis</span>
+                <button type="button" data-copy="sample-17">Kopēt</button>
+              </div>
+              <pre>
+                <code id="sample-17">python lessons/12_final_project/01_expense_summary.py</code>
+              </pre>
+            </div>
+            <p>
+              <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/TEMPLATE.md">README sagatave</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/README.md">Pilnas palaišanas instrukcijas</a>
+            </p>
+            <details class="deeper">
+              <summary>Padziļināti · Ko iekļaut mapē?</summary>
+              <p>Pievieno skriptu, tā importētos moduļus, mācību datus un palaišanas piemēru. Piemēram, V1 izmanto arī expense_tools.py. Izņem paroles, privātos dokumentus un .venv.</p>
+            </details>
+            <details class="deeper">
+              <summary>Padziļināti · Atsevišķa vide Excel piemēram</summary>
+              <p>Izvēlies savai sistēmai atbilstošo komandu pāri un tad palaid V2 instalāciju ar izvēlētās vides Python.</p>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>Windows PowerShell</span>
+                  <button type="button" data-copy="sample-18">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-18">python -m venv .venv
+.\.venv\Scripts\Activate.ps1</code>
+                </pre>
+              </div>
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>macOS / Linux</span>
+                  <button type="button" data-copy="sample-19">Kopēt</button>
+                </div>
+                <pre>
+                  <code id="sample-19">python3 -m venv .venv
+source .venv/bin/activate</code>
+                </pre>
+              </div>
+            </details>
+            <div class="exercise l12-quiz" data-answer="0" data-explanation="Pārbaude atklāj trūkstošus failus un atkarības.">
+              <strong>Kā pārbaudīt README?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q8" value="0"> Palaist pēc norādēm tīrā mapē</label>
+              <label class="checkline">
+                <input type="radio" name="l12q8" value="1"> Pievienot tikai ekrānattēlu</label>
+              <label class="checkline">
+                <input type="radio" name="l12q8" value="2"> Pārsūtīt savu .venv</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-docs"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="practice">
+            <h2>10. Praktiskais darbs un projektu idejas</h2>
+            <p>
+              <strong>40 minūtes. Izvēlies vienu ceļu.</strong> Sāc ar <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/03_final_project_workbook.ipynb">darba burtnīcu bez instalēšanas</a> vai <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/starter.py">starter.py</a> un <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses.csv">expenses.csv</a> vienā mapē. Izvēlies GitHub pogu “Download raw file”.</p>
+            <h3>A · Seko piemēram</h3>
+            <p>Pabeidz <code>group_totals</code>. Pārbaudi pārtikas izdevumus (1350 centi) un visu kategoriju summu (3500). Pievieno trīs jaunus pirkumus un paredzi rezultātu.</p>
+            <h3>B · Paplašini piemēru</h3>
+            <p>Izveido filtru vai diagrammu. Pārbaudi, ka transportam ir divi ieraksti par 300 centiem un nezināmai kategorijai nav ierakstu.</p>
+            <h3>C · Izveido savu risinājumu</h3>
+            <p>Izvēlies problēmu, vienu nelielu ievadi un pārbaudi. Drīksti turpināt 11. nodarbības darbu. Sāc ar vienu funkciju un tikai pēc pārbaudes pievieno saskarni.</p>
+            <p>5 minūtēs pieraksti gaidīto rezultātu. 20 minūtes velti kodam, 10 pārbaudēm un 5 skaidrojumam. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/README.md">Uzdevumi ar mājieniem</a>
+            </p>
+            <span id="choose"></span>
+            <h3>Idejas savam darbam</h3>
+            <p>Filtrs norāda idejas sarežģītību. Jebkuru no tām vari sākt ar mazu piemēru.</p>
+            <div class="exercise">
+              <label for="project-level">Atlasīt līmeni</label>
+              <select id="project-level">
+                <option value="all">Visi</option>
+                <option value="A">A — pamata</option>
+                <option value="B">B — vidējs</option>
+                <option value="C">C — paplašināts</option>
+              </select>
+              <div class="grid-two" id="project-cards">
+                <article class="panel l12-project" data-level="A">
+                  <h3>Izdevumu analizators <small>(A)</small>
+                  </h3>
+                  <p>CSV, dict, funkcijas</p>
+                  <p>
+                    <strong>Minimums:</strong> 10 rindas, kopsumma un kategorijas</p>
+                  <p>
+                    <strong>Bonuss:</strong> Pievieno kategorijas filtru</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses.csv">CSV</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/exercises/12_final_project/starter.py">Sākuma kods</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="A">
+                  <h3>Tekstu analizators <small>(A)</small>
+                  </h3>
+                  <p>pathlib, str, dict</p>
+                  <p>
+                    <strong>Minimums:</strong> Vārdu/rindu skaits un biežumi</p>
+                  <p>
+                    <strong>Bonuss:</strong> Saglabā CSV rezultātu</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/rainis.txt">Rainis</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/veidenbaums.txt">Veidenbaums</a> · <a href="../03-loops-strings/index.html">Virknes</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="A–B">
+                  <h3>Uzdevumu saraksts <small>(A–B)</small>
+                  </h3>
+                  <p>JSON vai SQLite</p>
+                  <p>
+                    <strong>Minimums:</strong> Pievieno un apskata saglabātus uzdevumus</p>
+                  <p>
+                    <strong>Bonuss:</strong> Atzīmē pabeigtos</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/api_todos_sample.json">JSON</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/11_automation_flask/10_flask_todo_app.py">11. nodarbības kods</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="B">
+                  <h3>Excel atskaite <small>(B)</small>
+                  </h3>
+                  <p>Pandas, openpyxl</p>
+                  <p>
+                    <strong>Minimums:</strong> Apvieno trīs CSV; grupē; eksportē</p>
+                  <p>
+                    <strong>Bonuss:</strong> Pievieno diagrammu</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/lesson11/jan.csv">jan</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/lesson11/feb.csv">feb</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/lesson11/mar.csv">mar</a> · <a href="../11-automation-flask/index.html#excel">Excel piemērs</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="B">
+                  <h3>Latvijas laikapstākļi <small>(B)</small>
+                  </h3>
+                  <p>REST API, Pandas</p>
+                  <p>
+                    <strong>Minimums:</strong> Atrodi siltāko no četrām stundām</p>
+                  <p>
+                    <strong>Bonuss:</strong> Salīdzini ar otras pilsētas mērījumiem</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/api_weather_sample.json">Mērījumi</a> · <a href="../09-rest-apis/index.html">API piemēri</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="B">
+                  <h3>Tīmekļa datu apkopotājs <small>(B)</small>
+                  </h3>
+                  <p>BeautifulSoup, CSV</p>
+                  <p>
+                    <strong>Minimums:</strong> Izgūst datus no lokāla HTML parauga</p>
+                  <p>
+                    <strong>Bonuss:</strong> Atļauts tīmekļa avots</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/book_catalog.html">Grāmatu HTML</a> · <a href="../08-html-scraping/index.html">Datu ieguve</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="B–C">
+                  <h3>Recepšu datubāze <small>(B–C)</small>
+                  </h3>
+                  <p>JSON, SQLite</p>
+                  <p>
+                    <strong>Minimums:</strong> Importē datus, vaicājumi un grupēšana</p>
+                  <p>
+                    <strong>Bonuss:</strong> Parametrizēts filtrs</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/api_recipes_sample.json">Receptes</a> · <a href="../10-sqlite/index.html">SQL piemēri</a>
+                  </p>
+                </article>
+                <article class="panel l12-project" data-level="C">
+                  <h3>Flask datu panelis <small>(C)</small>
+                  </h3>
+                  <p>Flask, SQLite, Jinja</p>
+                  <p>
+                    <strong>Minimums:</strong> HTML un JSON no vieniem datiem</p>
+                  <p>
+                    <strong>Bonuss:</strong> Filtrs un HTTP testi</p>
+                  <p>
+                    <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/expense_dashboard/app.py">Flask kods</a> · <a href="#pipeline">V3 un V4</a>
+                  </p>
+                </article>
+              </div>
+              <p id="project-count" role="status"></p>
+            </div>
+            <p>
+              <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/README.md">Projektu katalogs</a> · <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/04_real_world_data_analysis.ipynb">Papildu pētījums par vides tematiem medijos</a>
+            </p>
+            <div class="exercise">
+              <h3>Mana darba pašpārbaude</h3>
+              <progress id="project-progress" max="10" value="0"></progress>
+              <p id="check-count" role="status"></p>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="0"> Problēma definēta</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="1"> Programmu var palaist</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="2"> Saprotami nosaukumi un funkcijas</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="3"> Paredzētais rezultāts</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="4"> Divi ievades piemēri</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="5"> Kļūdas vai robežgadījums</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="6"> Varu paskaidrot, kā palaist kodu</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="7"> Varu izskaidrot kodu</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="8"> Nav paroļu vai privātu datu</label>
+              <label class="checkline">
+                <input type="checkbox" data-project-check="9"> Varu parādīt savu rezultātu</label>
+              <button type="button" id="reset-checks">Atiestatīt kontrolsarakstu</button>
+              <p class="muted">Saglabājas šajā pārlūkā; nav vērtējums un netiek nosūtīts pasniedzējam.</p>
+            </div>
+            <details id="demo" class="explore">
+              <summary>Ja kursā paredzēts noslēguma projekts</summary>
+              <p>Precizē iesniegšanas kārtību savā grupā. Sagatavo kodu vai piezīmju grāmatiņu, publisku datu paraugu un palaišanas aprakstu. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/TEMPLATE.md">Sagatave</a>
+              </p>
+              <p>3 minūšu demonstrācija: problēma (30 s), palaišana un divi piemēri (90 s), koda lēmums un robežgadījums (45 s), nākamais uzlabojums (15 s). Lielai grupai: atlasītas demonstrācijas, pāru pārbaude vai iesniegta dokumentācija.</p>
+              <table class="l12-table">
+                <thead>
+                  <tr>
+                    <th>Kritērijs</th>
+                    <th>Ieteiktais svars</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Funkcionalitāte</td>
+                    <td>30%</td>
+                  </tr>
+                  <tr>
+                    <td>Izpratne un skaidrojums</td>
+                    <td>25%</td>
+                  </tr>
+                  <tr>
+                    <td>Koda struktūra</td>
+                    <td>15%</td>
+                  </tr>
+                  <tr>
+                    <td>Testi un kļūdas</td>
+                    <td>15%</td>
+                  </tr>
+                  <tr>
+                    <td>Dokumentācija</td>
+                    <td>10%</td>
+                  </tr>
+                  <tr>
+                    <td>Demonstrācija</td>
+                    <td>5%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="notice">Pašvērtējuma piemērs, ne oficiāla atzīmju skala. Vērtēšanu saskaņo ar kursa organizatoru.</p>
+              <p>Izmanto MI rīkus kā palīgus tikai atbilstoši kursa nosacījumiem; pārbaudi ģenerēto kodu, norādi palīdzību un spēj izskaidrot savu risinājumu.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="1" data-explanation="Katram ceļam izvēlies savu pārbaudāmu rezultātu.">
+              <strong>Kas der pirmā rezultāta pārbaudei?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q9" value="0"> Bibliotēku skaits</label>
+              <label class="checkline">
+                <input type="radio" name="l12q9" value="1"> Iepriekš aprēķināta atbilde</label>
+              <label class="checkline">
+                <input type="radio" name="l12q9" value="2"> Faila garums</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-practice"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="work">
+            <h2>11. No mācību piemēra līdz reālai lietotnei</h2>
+            <p>Iedomājies, ka kolēģe rīt palaidīs programmu bez tavas palīdzības. Kā viņa uzzinās, ka viena rinda ir pazudusi? Parādi derīgo un noraidīto rindu skaitu un paskaidro, vai rezultāts ir pilnīgs.</p>
+            <p>Izvēlies vienu jautājumu, kas attiecas uz tavu darbu.</p>
+            <details class="explore">
+              <summary>Tālākai izpētei · Programmas nodošana</summary>
+              <p>Salīdzini Python versijas. Pieraksti vajadzīgās pakotnes un pārbaudi instalāciju tukšā vidē. Ja kolēģim vajadzīga tikai atskaite, var pietikt ar Excel failu.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Automātiska palaišana</summary>
+              <p>Izmanto Task Scheduler vai cron. Norādi pilnu Python un skripta ceļu, darba mapi un žurnāla vietu. Izmēģini komandu manuāli. <a href="../11-automation-flask/index.html#schedule">Plānošanas piemērs</a>
+              </p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Sadarbība ar Git</summary>
+              <p>Izveido atzaru vienai izmaiņai. Pirms apvienošanas palūdz kolēģim pārbaudīt atšķirības un palaist testus. <a href="../../resources/git-vscode.html">Git ceļvedis</a>
+              </p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Privātums un piekļuve</summary>
+              <p>Nomaini īstos pirkumus ar izdomātiem. Piekļuves atslēgas glabā ārpus koda. Pirms kopīgošanas pārbaudi arī notebook šūnu izvadi un žurnālus.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Kad datu ir daudz</summary>
+              <p>Izmēri, kurš posms ir lēns. CSV var lasīt pa daļām, bet SQLite filtrus pārbaudīt ar EXPLAIN QUERY PLAN. Indeksa uzturēšana arī maksā laiku.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Flask publicēšana</summary>
+              <p>Mācību serveri atstāj lokāli. Pirms koplietošanas izvērtē lietotāju tiesības, HTTPS un servera uzturēšanu. <a href="https://flask.palletsprojects.com/en/stable/deploying/">Flask izvietošanas ceļvedis</a>
+              </p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · Uzturēšana un žurnāli</summary>
+              <p>Ar logging pieraksti apstrādāto rindu skaitu un kļūdas veidu. Automātiskajā pārbaudē (CI) importē datus divreiz un pārliecinies, ka summa nedubultojas.</p>
+            </details>
+            <details class="explore">
+              <summary>Tālākai izpētei · MI kā koda recenzents</summary>
+              <p>Iedod tikai izdomātu ievadi. Lūdz ieteikt testu, kurš varētu atklāt kļūdu. Vispirms pats aprēķini atbildi un tad salīdzini to ar programmu.</p>
+            </details>
+            <div class="exercise l12-quiz" data-answer="2" data-explanation="Atkārtoti importējot to pašu failu, sagaidām 10 rindas un 3500 centus.">
+              <strong>Kā noteikt, vai imports nejauši dublē datus?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q10" value="0"> Pārdēvēt datubāzi</label>
+              <label class="checkline">
+                <input type="radio" name="l12q10" value="1"> Apskatīt tikai pirmo rindu</label>
+              <label class="checkline">
+                <input type="radio" name="l12q10" value="2"> Salīdzināt skaitu un summu pēc diviem importiem</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-work"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <section id="road">
+            <h2>12. Kurp tālāk ar Python?</h2>
+            <p>Nosauc vienu atkārtotu darbu, ko gribētu paveikt ātrāk. Izvēlies virzienu un piefiksē, ko vari izmēģināt jau rīt.</p>
+            <div class="l12-road">
+              <details>
+                <summary>Datu analīze</summary>
+                <p>
+                  <strong>CSV un Pandas.</strong> Aprēķini kategoriju īpatsvaru un uzzīmē diagrammu.</p>
+                <p>
+                  <a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/">Pandas</a> · <a href="https://matplotlib.org/stable/tutorials/index.html">Matplotlib</a>
+                </p>
+                <p>Vēlāk — laikrindas.</p>
+              </details>
+              <details>
+                <summary>Automatizācija</summary>
+                <p>
+                  <strong>Faili un cikli.</strong> Apvieno trīs mēnešu tabulas un ieplāno vienu atskaiti.</p>
+                <p>
+                  <a href="https://openpyxl.readthedocs.io/en/stable/tutorial.html">openpyxl</a> · <a href="https://playwright.dev/python/">Playwright</a>
+                </p>
+                <p>Vēlāk — pārlūka automatizācija.</p>
+              </details>
+              <details>
+                <summary>Tīmekļa izstrāde</summary>
+                <p>
+                  <strong>Flask un HTML.</strong> Uzdevumu sarakstam pievieno pabeigto darbu filtru.</p>
+                <p>
+                  <a href="https://flask.palletsprojects.com/en/stable/tutorial/">Flask</a> · <a href="https://docs.djangoproject.com/">Django</a>
+                </p>
+                <p>Vēlāk — fastapi un api shēmas.</p>
+              </details>
+              <details>
+                <summary>MI un mašīnmācīšanās</summary>
+                <p>
+                  <strong>Virknes un tabulas.</strong> Ar roku marķē īsus tekstus un salīdzini klasifikatoru ar vienkāršu likumu.</p>
+                <p>
+                  <a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn</a> · <a href="https://pytorch.org/tutorials/">PyTorch</a>
+                </p>
+                <p>Vēlāk — neironu tīkli.</p>
+              </details>
+              <details>
+                <summary>Digitālās humanitārās zinātnes</summary>
+                <p>
+                  <strong>Teksts un vārdnīcas.</strong> Salīdzini Raiņa un Veidenbauma fragmentus pēc vārdu skaita uz 1000 vārdiem.</p>
+                <p>
+                  <a href="https://docs.python.org/3/library/collections.html#collections.Counter">Counter</a> · <a href="https://korpuss.lv/">Korpusi</a>
+                </p>
+                <p>Vēlāk — lemmatizācija un tekstu korpusi.</p>
+              </details>
+              <details>
+                <summary>Darbvirsmas lietotnes</summary>
+                <p>
+                  <strong>Funkcijas un faili.</strong> Izveido logu, kurā izvēlēties CSV un redzēt kopsummu.</p>
+                <p>
+                  <a href="https://docs.python.org/3/library/tkinter.html">Tkinter</a> · <a href="https://doc.qt.io/qtforpython-6/">Qt for Python</a>
+                </p>
+                <p>Vēlāk — notikumu apstrāde.</p>
+              </details>
+              <details>
+                <summary>Programmatūras izstrāde</summary>
+                <p>
+                  <strong>Moduļi un testi.</strong> Pievieno savam modulim trīs testus un saglabā izmaiņas Git.</p>
+                <p>
+                  <a href="https://docs.python.org/3/library/unittest.html">unittest</a> · <a href="../../resources/git-vscode.html">Git</a>
+                </p>
+                <p>Vēlāk — nepārtrauktā integrācija.</p>
+              </details>
+              <details>
+                <summary>Datu inženierija</summary>
+                <p>
+                  <strong>JSON un SQL.</strong> Ielādē API datus SQLite un pārbaudi atkārtotu importu.</p>
+                <p>
+                  <a href="https://docs.python.org/3/library/sqlite3.html">SQLite</a> · <a href="https://requests.readthedocs.io/en/latest/user/quickstart/">Requests</a>
+                </p>
+                <p>Vēlāk — pakāpeniska datu atjaunošana.</p>
+              </details>
+            </div>
+            <h3>Ko darīt nākamajās 30 dienās?</h3>
+            <ol>
+              <li>
+                <strong>1.–7. diena.</strong> Atkārto divas tēmas no zināšanu kartes un uzraksti vienu funkciju bez parauga.</li>
+              <li>
+                <strong>8.–14. diena.</strong> Izvēlies savu uzdevumu un ar roku pārbaudi trīs datu rindas.</li>
+              <li>
+                <strong>15.–21. diena.</strong> Izveido strādājošu versiju, izmēģini tukšu un kļūdainu ievadi.</li>
+              <li>
+                <strong>22.–30. diena.</strong> Papildini instrukciju un palūdz kādam izmēģināt programmu.</li>
+            </ol>
+            <h3>Kā mācīties kopā ar MI?</h3>
+            <div class="l12-flow">
+              <strong>Formulē</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Pajautā</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Izlasi</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Palaid</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Pārbaudi</strong>
+              <span aria-hidden="true">→</span>
+              <strong>Izskaidro</strong>
+            </div>
+            <blockquote>Man ir funkcija, kas saskaita izdevumus pa kategorijām. Iesaki trīs testus, arī tādu, kas atklāj iepriekšējās summas pārrakstīšanu. Atstāj risinājumu man.</blockquote>
+            <p>Izmēģini ar 215 un 165 centiem vienā kategorijā. Ja saņem 165, atrodi rindu, kurā pazuda pirmais pirkums. Izskaidro labojumu saviem vārdiem.</p>
+            <p>
+              <a href="https://github.com/ValRCS/Python_RTU_2024_25/tree/main/topic_16_road_ahead">Iepriekšējā kursa piemēri</a> · <a href="https://docs.python.org/3/tutorial/">Python ceļvedis</a> · <a href="https://digitalasprasmes.lv/module_nva/python.php">Kursa apraksts</a>
+            </p>
+            <div class="exercise l12-quiz" data-answer="0" data-explanation="Izmanto savu mazo piemēru un izskaidro rezultātu.">
+              <strong>Kā pārbaudīsi pirmo patstāvīgo risinājumu?</strong>
+              <label class="checkline">
+                <input type="radio" name="l12q11" value="0"> Salīdzināšu ar iepriekš zināmu rezultātu</label>
+              <label class="checkline">
+                <input type="radio" name="l12q11" value="1"> Paļaušos uz MI atbildi</label>
+              <label class="checkline">
+                <input type="radio" name="l12q11" value="2"> Pietiks, ja nebūs kļūdas paziņojuma</label>
+              <button type="button">Pārbaudīt</button>
+              <p class="feedback" role="status"></p>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" data-progress="lesson12-v2-road"> Varu izskaidrot šīs sadaļas galveno domu.</label>
+          </section>
+          <p class="notice">
+            <strong>Noslēgumā</strong> pabeidz teikumu “Nākamnedēļ ar Python es …”. Pieraksti pirmo mazo soli un rezultātu, pēc kura zināsi, ka tas izdevies.</p>
+          <nav class="lesson-nav">
+            <a href="../11-automation-flask/index.html">← 11. nodarbība</a>
+            <a href="../../index.html">Visas nodarbības →</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="shell">RTU · Python programmēšanas pamati · <a href="https://github.com/ValRCS/Python_RTU_2026_27">Kursa repozitorijs</a> · 2026/27</div>
+    </footer>
+    <script src="../../assets/js/main.js" defer></script>
+    <script src="../../assets/js/lesson12.js" defer></script>
+  </body>
+</html>

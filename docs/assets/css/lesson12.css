@@ -17,3 +17,24 @@
 .lesson12 select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:600px){.lesson12 .l12-road{grid-template-columns:1fr}}
 
+.lesson-layout:has(.lesson12) .toc{max-height:calc(100vh - 2rem);overflow:auto}
+.lesson12{overflow-wrap:anywhere}
+.lesson12 .start,.lesson12 .branch>div{display:flex;flex-wrap:wrap;gap:.65rem}
+.lesson12 .start a{background:#1d4976;color:white;font-weight:650;border-radius:8px;padding:.45rem .85rem;text-decoration:none}
+.lesson12 .start a:hover{text-decoration:underline}
+.lesson12 .branch{margin:1rem 0;text-align:center;border-radius:12px;background:#eff5fa;padding:1rem}
+.lesson12 .branch span{flex:1 1 125px;background:white;border-top:3px solid #3776ab;border-radius:6px;padding:.7rem;margin-top:.7rem}
+.lesson12 .branch strong{color:#185b92}
+.lesson12 details{padding:.75rem 1rem}
+.lesson12 details.deeper{border-left:4px solid #3776ab}
+.lesson12 details.explore{border-left:4px solid #7957a0;background:#f6f3fa}
+.lesson12 details.version{border-left:4px solid #13785e}
+.lesson12 summary:focus-visible{outline:3px solid var(--focus)}
+.lesson12 .l12-road{align-items:start}
+.lesson12 .l12-road details{margin:0}
+.lesson12 .l12-pre mark{background:#ffe486;color:#162946}
+.lesson12 #changes{max-height:24rem;overflow:auto;line-height:1.55}
+.lesson12 .l12-table{font-size:.92em}
+.lesson12 blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid #13785e;background:#edf8f4}
+@media(max-width:850px){.lesson-layout:has(.lesson12) .toc{max-height:none}}
+@media(max-width:600px){.lesson12 section{padding:1rem}.lesson12 .grid-two{grid-template-columns:1fr}.lesson12 .exercise{padding:.8rem}.lesson12 .l12-table td,.lesson12 .l12-table th{padding:.3rem}}

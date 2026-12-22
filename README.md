@@ -33,7 +33,7 @@ Praktisks **12 nodarbību Python kurss iesācējiem**. Priekšzināšanas progra
 | 9 | REST API un datu apstrāde | [Atvērt](lessons/09_rest_apis/README.md) |
 | 10 | Datu bāzes un SQL | [Atvērt](lessons/10_sqlite/README.md) |
 | 11 | Automatizācija un Flask ievads | [Atvērt](lessons/11_automation_flask/README.md) |
-| 12 | Noslēguma mini-projekti un atkārtojums | [Atvērt](lessons/12_final_project/README.md) |
+| 12 | No Python skripta līdz lietotnei | [Atvērt](lessons/12_final_project/README.md) |
 
 ## Kā strādāsim
 

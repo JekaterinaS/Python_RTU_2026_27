@@ -23,7 +23,7 @@ test("architecture dependencies",()=>{
 test("quiz models and levels",()=>{
   assert.ok(testResults(false).every(r=>r.passed));assert.ok(testResults(true).every(r=>!r.passed));
   assert.equal(matches("A–B","A"),true);assert.equal(matches("B–C","C"),true);assert.equal(matches("A","C"),false);
-  assert.equal(Object.keys(bugs).length,5);
+  assert.equal(Object.keys(bugs).length,10);
 });
 test("all eleven topic links exist",()=>{
   assert.equal(topics.length,11);

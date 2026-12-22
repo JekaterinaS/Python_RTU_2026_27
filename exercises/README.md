@@ -31,5 +31,5 @@ Sāc ar [1. nodarbības uzdevumiem](01_getting_started/README.md), tad turpini a
 - [10. nodarbība — Datu bāzes un SQL](10_sqlite/README.md)
 
 - [11. nodarbība — Automatizācija un Flask](11_automation_flask/README.md)
-- [12. nodarbība — Noslēguma mini-projekti](12_final_project/README.md)
+- [12. nodarbība — No Python skripta līdz lietotnei](12_final_project/README.md)
 
